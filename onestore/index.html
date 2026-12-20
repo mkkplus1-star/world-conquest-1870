@@ -506,6 +506,10 @@ details.mini>summary{min-height:40px;display:flex;align-items:center;cursor:poin
         #ending-modal .ending-share-btn.share{background:#0284c7;color:#fff}
         #ending-modal .ending-share-btn.card{background:#1e293b;color:#a7f3d0;border-color:#059669}
         #ending-modal .ending-share-btn:active{filter:brightness(1.14)}
+        /* 상단 랜덤 버튼 3개 한 줄 정리 (2026-12-21) */
+        .random-row{display:flex;flex-wrap:nowrap;align-items:stretch;gap:clamp(4px,1.5vw,8px)}
+        .random-row button{white-space:nowrap;min-width:0;flex:0 0 auto;padding-left:clamp(5px,1.8vw,12px);padding-right:clamp(5px,1.8vw,12px);font-size:clamp(11px,3.6vw,15px);line-height:1.25;text-align:center}
+        .random-row button:first-child{flex:1 1 auto}
     </style>
 </head>
 <body class="p-2 md:p-4">
@@ -523,7 +527,7 @@ details.mini>summary{min-height:40px;display:flex;align-items:center;cursor:poin
         <div class="space-y-4">
             <!-- 랜덤 선택 -->
             <div class="rounded-2xl border border-amber-500/40 bg-amber-950/30 p-3">
-                <div class="flex flex-wrap gap-2">
+                <div class="random-row">
                     <button onclick="randomBoth()" class="flex-1 min-w-[150px] py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm transition">🎲 시점·국가 랜덤</button>
                     <button onclick="randomScenario()" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-200 font-bold text-sm transition">🎲 시점만</button>
                     <button onclick="randomNation()" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-200 font-bold text-sm transition">🎲 국가만</button>
