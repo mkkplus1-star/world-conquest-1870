@@ -355,6 +355,15 @@ def main():
     # 6) privacy link on English page points to Korean privacy page (parent dir)
     rep('<a href="./privacy.html">Privacy Policy</a>', '<a href="../privacy.html">Privacy Policy</a>', 1, 'privacy link')
 
+    # 7) English random-row labels are longer than the Korean ones ("🎲 Random Both" vs "🎲 시점·국가 랜덤"),
+    #    so tighten font/padding/gap slightly in the English build only: all 3 buttons stay on one line,
+    #    no clipping at 360-412px. (Korean CSS in ../index.html is left untouched.)
+    rep('.random-row{display:flex;flex-wrap:nowrap;align-items:stretch;gap:clamp(4px,1.5vw,8px)}\n'
+        '        .random-row button{white-space:nowrap;min-width:0;flex:0 0 auto;padding-left:clamp(5px,1.8vw,12px);padding-right:clamp(5px,1.8vw,12px);font-size:clamp(11px,3.6vw,15px);line-height:1.25;text-align:center}',
+        '.random-row{display:flex;flex-wrap:nowrap;align-items:stretch;gap:clamp(3px,1.1vw,8px)}\n'
+        '        .random-row button{white-space:nowrap;min-width:0;flex:0 0 auto;padding-left:clamp(4px,1.25vw,12px);padding-right:clamp(4px,1.25vw,12px);font-size:clamp(10px,3.1vw,15px);line-height:1.25;text-align:center}',
+        1, 'random-row en')
+
     if missed:
         print('MISSED UNITS (%d):' % len(missed))
         for x in sorted(missed)[:40]:
