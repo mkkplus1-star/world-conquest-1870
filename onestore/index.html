@@ -510,6 +510,46 @@ details.mini>summary{min-height:40px;display:flex;align-items:center;cursor:poin
         .random-row{display:flex;flex-wrap:nowrap;align-items:stretch;gap:clamp(4px,1.5vw,8px)}
         .random-row button{white-space:nowrap;min-width:0;flex:0 0 auto;padding-left:clamp(5px,1.8vw,12px);padding-right:clamp(5px,1.8vw,12px);font-size:clamp(11px,3.6vw,15px);line-height:1.25;text-align:center}
         .random-row button:first-child{flex:1 1 auto}
+
+        /* ===== PC(데스크톱 ≥1024px) 레이아웃 최적화 (2026-12-21) · 모바일(≤1023px)은 기존 그대로 ===== */
+        #nation-detail-pc{display:none}
+        .start-side{display:flex;flex-direction:column;gap:1rem}
+        @media (min-width:1024px){
+          /* 시작 화면: 좌측 시나리오·국가 선택 + 우측 선택 국가 상세·시작 버튼 */
+          #start-screen{max-width:1240px}
+          .start-body{display:grid;grid-template-columns:minmax(0,1fr) 320px;grid-template-rows:auto auto auto auto;column-gap:18px;row-gap:12px;align-items:start}
+          .start-body>*{margin-top:0!important}
+          .start-random{grid-column:1;grid-row:1}
+          .start-scenario{grid-column:1;grid-row:2}
+          .start-regions{grid-column:1;grid-row:3}
+          #nation-grid{grid-column:1;grid-row:4;grid-template-columns:repeat(3,minmax(0,1fr));height:min(56vh,520px)}
+          #scenario-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+          .start-side{grid-column:2;grid-row:1 / span 4;position:sticky;top:8px;gap:8px}
+          #nation-detail-pc{display:block;border:1px solid rgba(245,158,11,.45);border-radius:1rem;background:rgba(15,23,42,.92);padding:14px;box-shadow:0 10px 25px rgba(0,0,0,.35)}
+          #nation-detail-pc .nd-flag{font-size:30px;line-height:1}
+          #nation-detail-pc .nd-name{font-size:19px;font-weight:900;color:#fff;line-height:1.25}
+          #nation-detail-pc .nd-region{font-size:11px;padding:2px 8px;border-radius:999px;background:#1e293b;color:#cbd5e1;font-weight:700}
+          #nation-detail-pc .nd-desc{font-size:12.5px;line-height:1.55;color:#cbd5e1;margin-top:8px}
+          #nation-detail-pc .nd-trait{font-size:12px;font-weight:800;color:#fbbf24;margin-top:8px;line-height:1.45}
+          #nation-detail-pc .nd-scenario{font-size:11.5px;color:#94a3b8;margin-top:10px;padding-top:8px;border-top:1px solid #1e293b;line-height:1.45}
+          #nation-detail-pc .nd-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px}
+          #nation-detail-pc .nd-stats>div{display:flex;justify-content:space-between;align-items:center;background:#1e293b;border-radius:.6rem;padding:5px 9px;font-size:12px;color:#cbd5e1}
+          #nation-detail-pc .nd-stats b{font-size:13px}
+
+          /* 플레이 화면: 지도·핵심 지표(좌) + 행동/정책/외교/전쟁 패널과 연대기(우) 2단 대시보드 */
+          #game-screen{max-width:1400px;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;gap:10px 12px;align-items:start}
+          #game-screen>*{margin-top:0!important}
+          .gs-hud{grid-column:1 / -1;grid-row:1;padding:9px 14px}
+          #support-bar{grid-column:1 / -1;grid-row:2;padding:5px 12px;font-size:11px}
+          .gs-stats{grid-column:1;grid-row:3}
+          .gs-stats>.glass{padding:9px 12px}
+          .gs-map{grid-column:1;grid-row:4;padding:10px 12px}
+          .gs-content{grid-column:2;grid-row:3 / span 2;display:flex;flex-direction:column;gap:8px;height:calc(100vh - 233px);min-height:500px;max-height:820px;position:sticky;top:8px}
+          .gs-content>div:first-child{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:8px;padding:12px}
+          .gs-content .tab-panel{flex:1 1 auto;min-height:0;max-height:none;height:auto;overflow-y:auto}
+          .gs-content>div:last-child{flex:0 0 158px;display:flex;flex-direction:column;padding:10px 14px;min-height:0}
+          .gs-content #log-box{flex:1 1 auto;min-height:0;height:auto}
+        }
     </style>
 </head>
 <body class="p-2 md:p-4">
@@ -524,9 +564,9 @@ details.mini>summary{min-height:40px;display:flex;align-items:center;cursor:poin
             <h1 class="hero-title font-serif-kr text-3xl md:text-5xl font-black tracking-tight mb-2 leading-tight">세계대전 : 슈퍼파워 1870</h1>
         </div>
 
-        <div class="space-y-4">
+        <div class="space-y-4 start-body">
             <!-- 랜덤 선택 -->
-            <div class="rounded-2xl border border-amber-500/40 bg-amber-950/30 p-3">
+            <div class="start-random rounded-2xl border border-amber-500/40 bg-amber-950/30 p-3">
                 <div class="random-row">
                     <button onclick="randomBoth()" class="flex-1 min-w-[150px] py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm transition">🎲 시점·국가 랜덤</button>
                     <button onclick="randomScenario()" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-200 font-bold text-sm transition">🎲 시점만</button>
@@ -536,12 +576,12 @@ details.mini>summary{min-height:40px;display:flex;align-items:center;cursor:poin
             </div>
 
             <!-- 시작 시점(시나리오) 선택 -->
-            <div>
+            <div class="start-scenario">
                 <label class="block text-xs font-bold text-slate-300 mb-1.5">시작 시점 (시나리오) 선택</label>
                 <div id="scenario-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2"></div>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <div class="start-regions flex flex-wrap items-center justify-between gap-1.5">
                 <label class="text-xs font-bold text-slate-300">플레이할 국가 선택</label>
                 <div class="flex flex-wrap gap-1.5 text-[11px]">
                     <button onclick="filterRegion('all')" id="reg-all" class="px-2.5 py-1 rounded-lg bg-amber-600 text-slate-950 font-bold">전체</button>
@@ -555,19 +595,22 @@ details.mini>summary{min-height:40px;display:flex;align-items:center;cursor:poin
 
             <div id="nation-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
 
-            <button onclick="startGame()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-slate-950 font-black text-base shadow-lg transition transform hover:scale-[1.01]">
-                선택한 시점·국가로 통치 시작하기
-            </button>
-            <button onclick="loadGame(true)" class="w-full py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-300 font-bold text-xs transition">
-                저장된 세이브 불러오기
-            </button>
+            <div class="start-side">
+                <div id="nation-detail-pc" aria-live="polite"></div>
+                <button onclick="startGame()" class="start-go w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-slate-950 font-black text-base shadow-lg transition transform hover:scale-[1.01]">
+                    선택한 시점·국가로 통치 시작하기
+                </button>
+                <button onclick="loadGame(true)" class="start-load w-full py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-300 font-bold text-xs transition">
+                    저장된 세이브 불러오기
+                </button>
+            </div>
         </div>
     </div>
 
     <!-- 메인 게임 화면 -->
     <div id="game-screen" class="hidden max-w-6xl mx-auto space-y-3 pb-10">
         <!-- 상단 상태 바 -->
-        <div class="glass rounded-2xl p-3 md:p-4 flex flex-wrap items-center justify-between gap-2 sticky top-2 z-30">
+        <div class="gs-hud glass rounded-2xl p-3 md:p-4 flex flex-wrap items-center justify-between gap-2 sticky top-2 z-30">
             <div>
                 <div class="flex flex-wrap items-center gap-2">
                     <span id="ui-flag" class="text-xl">🇩🇪</span>
@@ -601,7 +644,7 @@ details.mini>summary{min-height:40px;display:flex;align-items:center;cursor:poin
         </div>
 
         <!-- 자원 & HOI 핵심 지표 -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+        <div class="gs-stats grid grid-cols-2 md:grid-cols-4 gap-2">
             <div class="glass rounded-xl p-3">
                 <div id="ui-treasury-label" class="text-[11px] text-slate-400">국고 (산업 자본)</div>
                 <div id="ui-treasury" class="text-lg font-black text-amber-400">120</div>
@@ -631,7 +674,7 @@ details.mini>summary{min-height:40px;display:flex;align-items:center;cursor:poin
         </div>
 
         <!-- 세계지도 (실제 해안선·국경 + 확대/지역 포커스) -->
-        <div class="glass rounded-2xl p-3 md:p-4">
+        <div class="gs-map glass rounded-2xl p-3 md:p-4">
             <div id="map-controls" class="map-controls" role="group" aria-label="세계지도 조작">
                 <button type="button" class="map-btn map-focus-btn on" data-focus="world" onclick="mapFocus('world')" aria-pressed="true">🌍 전세계</button>
                 <button type="button" class="map-btn map-focus-btn" data-focus="europe" onclick="mapFocus('europe')" aria-pressed="false">🏰 유럽</button>
@@ -660,7 +703,7 @@ details.mini>summary{min-height:40px;display:flex;align-items:center;cursor:poin
         </div>
 
         <!-- 메인 컨텐츠 -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+        <div class="gs-content grid grid-cols-1 lg:grid-cols-3 gap-3">
             <div class="lg:col-span-2 glass rounded-2xl p-4 flex flex-col gap-3">
                 <div class="grid grid-cols-4 gap-1.5 text-sm font-bold">
                     <button onclick="switchTab('industry')" id="tab-industry" class="py-2.5 rounded-lg tab-active">공장·군비</button>
@@ -1773,6 +1816,43 @@ function renderNationGrid() {
             <div class="flex gap-2 text-[10px] text-slate-400 mt-1.5"><span>${provisionalCard ? '광복군' : '육군'} <b class="text-rose-300">${shownStats.army}</b></span><span>해공군 <b class="text-sky-300">${shownStats.navy}</b></span><span>${provisionalCard ? '망명 재정' : '산업'} <b class="text-amber-300">${shownStats.ind}</b></span><span>외교 <b class="text-emerald-300">${shownStats.dip}</b></span></div>`;
         g.appendChild(b);
     });
+    renderNationDetailPC();
+}
+
+// PC 전용(≥1024px): 선택한 시점·국가의 상세 카드. 모바일에서는 CSS로 숨김(#nation-detail-pc).
+function renderNationDetailPC() {
+    const box = document.getElementById('nation-detail-pc');
+    if (!box) return;
+    const n = NATIONS.find(x => x.id === state.nationId) || NATIONS[0];
+    const sc = SCENARIOS.find(x => x.year === state.scenarioYear) || SCENARIOS[0];
+    const provisionalCard = n.id === 'korea' && state.scenarioYear >= 1910 && state.scenarioYear < 1945;
+    const colonyCard = n.id === 'india' && state.scenarioYear < 1947;
+    const chinaCard = n.id === 'china' ? (state.scenarioYear > 1949 ? '본토의 중화인민공화국. 대만 중화민국과 갈라진 분단 상태로 시작한다' : state.scenarioYear === 1945 ? '중화민국 국민정부. 국공내전의 결말이 1949년 대만 분단을 가른다' : null) : null;
+    const eraStats = eraStartingState(n.id, state.scenarioYear, sc.mult).stats;
+    const shownStats = provisionalCard ? { army: Math.max(3, Math.round(eraStats.army * 0.35)), navy: Math.max(1, Math.round(eraStats.navy * 0.2)), ind: Math.max(3, Math.round(eraStats.ind * 0.4)), dip: eraStats.dip + 2 } : eraStats;
+    const ideo = (typeof IDEOLOGY_MAP !== 'undefined' && IDEOLOGY_MAP[historicalIdeologyAt(n.id, state.scenarioYear)]) || { name: '' };
+    const desc = provisionalCard ? '일본령 조선 · 망명 임시정부로 독립운동을 이끈다' : colonyCard ? '영국 식민지 상태로 시작해 1947년 독립을 맞이한다' : chinaCard || n.desc;
+    const trait = provisionalCard ? '망명 정부 · 수입·군사 제한 · 독립 역량으로 광복 준비' : n.trait;
+    box.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-width:0">
+                <span class="nd-flag">${n.flag}</span>
+                <div class="min-width:0">
+                    <div class="nd-name">${displayNationName(n, sc.year)}</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">${ideo.name || ''}</div>
+                </div>
+            </div>
+            <span class="nd-region">${n.region}</span>
+        </div>
+        <div class="nd-desc">${desc}</div>
+        <div class="nd-trait">특성: ${trait}</div>
+        <div class="nd-stats">
+            <div><span>${provisionalCard ? '광복군' : '육군'}</span><b class="text-rose-300">${shownStats.army}</b></div>
+            <div><span>해공군</span><b class="text-sky-300">${shownStats.navy}</b></div>
+            <div><span>${provisionalCard ? '망명 재정' : '산업'}</span><b class="text-amber-300">${shownStats.ind}</b></div>
+            <div><span>외교</span><b class="text-emerald-300">${shownStats.dip}</b></div>
+        </div>
+        <div class="nd-scenario"><b class="text-amber-300">${sc.name}</b> · ${sc.desc} · 시작 배율 ×${sc.mult}</div>`;
 }
 
 function renderScenarioGrid() {
@@ -1788,6 +1868,7 @@ function renderScenarioGrid() {
         b.innerHTML = `<div class="text-xs font-black text-amber-300">${s.name}</div><div class="text-[10px] text-slate-400 mt-0.5">${s.desc}</div>`;
         g.appendChild(b);
     });
+    renderNationDetailPC();
 }
 
 function pickDifferent(list, isCurrent) {
