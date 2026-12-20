@@ -1,0 +1,9 @@
+evidence/
+__pycache__/
+_tmp/
+_dbg*.py
+_w.py
+_perf.py
+original.html
+index.reviewed.html
+ads_module.html

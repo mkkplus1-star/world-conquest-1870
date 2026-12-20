@@ -1,0 +1,66 @@
+{
+  "id": "./",
+  "name": "세계대전 : 슈퍼파워 1870",
+  "short_name": "슈퍼파워 1870",
+  "description": "1870년 조선·독일·미국·이탈리아·오스만 등 21개국 중 하나를 골라 1·2차 세계대전과 냉전을 넘어 2030년 세계 패권국까지 키우는 역사 시뮬레이션 게임. 무료 웹게임.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#020617",
+  "theme_color": "#0f172a",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "./screenshots/screenshot-01-start-1920x1080.png",
+      "sizes": "1920x1080",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "시작 화면 — 6개 시점·21개국 중 지휘할 나라를 고른다"
+    },
+    {
+      "src": "./screenshots/screenshot-02-world-1920x1080.png",
+      "sizes": "1920x1080",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "정밀 세계지도 — 실제 해안선·국경, 확대·지역 포커스"
+    },
+    {
+      "src": "./screenshots/screenshot-03-map-europe-1920x1080.png",
+      "sizes": "1920x1080",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "유럽 지역 확대 — 열강의 국경과 수도"
+    }
+  ],
+  "prefer_related_applications": false
+}
