@@ -1,0 +1,28 @@
+{
+  "id": "./",
+  "name": "World War: Superpower 1870",
+  "short_name": "Superpower 1870",
+  "description": "Pick one of 21 nations in 1870 — Korea, Germany, the United States, Italy, the Ottomans and more — and lead it through both World Wars and the Cold War to world hegemony by 2030. A free historical strategy game.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#020617",
+  "theme_color": "#0f172a",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "../icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "../icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "../icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "../icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "../screenshots/screenshot-01-start-1920x1080.png", "sizes": "1920x1080", "type": "image/png", "form_factor": "wide", "label": "Start screen — choose one of 6 eras and 21 nations to command" },
+    { "src": "../screenshots/screenshot-02-world-1920x1080.png", "sizes": "1920x1080", "type": "image/png", "form_factor": "wide", "label": "Detailed world map — real coastlines and borders, zoom and region focus" },
+    { "src": "../screenshots/screenshot-03-map-europe-1920x1080.png", "sizes": "1920x1080", "type": "image/png", "form_factor": "wide", "label": "Europe zoomed in — great-power borders and capitals" }
+  ],
+  "prefer_related_applications": false
+}

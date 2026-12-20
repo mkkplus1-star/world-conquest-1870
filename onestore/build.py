@@ -371,6 +371,15 @@ for name, note in EXTERNAL_AD_FUNCS.items():
 html = cut_block(html, "<!-- PWA-STORE-HEAD:BEGIN", "<!-- PWA-STORE-HEAD:END", "PWA head")
 html = cut_block(html, "<!-- PWA-STORE:BEGIN", "<!-- PWA-STORE:END", "PWA script")
 
+# 7b) 언어 전환 링크(🇺🇸 EN) 제거 — 원스토어 빌드는 국내 전용, 외부 웹 링크 금지
+import re as _re
+html = _re.sub(r'[ \t]*<!--LANG-SWITCH:BEGIN-->.*?<!--LANG-SWITCH:END-->\n?', '', html, flags=_re.S)
+html = _re.sub(r'[ \t]*<link rel="alternate" hreflang="[^"]+" href="[^"]+"\s*/>\n?', '', html)
+html = '\n'.join(ln for ln in html.split('\n') if '.lang-switch' not in ln and '.start-head{' not in ln)
+html = html.replace('<div class="text-center mb-6 start-head">', '<div class="text-center mb-6">')
+if 'LANG-SWITCH' in html or 'href="./en/"' in html or 'lang-switch' in html or 'hreflang' in html:
+    sys.exit("원스토어 빌드에 언어 전환 링크가 남아 있습니다")
+
 # 8) 브리지 태그
 if 'src="./one-bridge.js"' in html:
     sys.exit("one-bridge 태그가 이미 있습니다")

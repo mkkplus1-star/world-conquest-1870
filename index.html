@@ -8,6 +8,9 @@
     <meta name="keywords" content="세계대전, 슈퍼파워 1870, 세계정복 시뮬레이터, 역사 시뮬레이션, 대체역사, 전략 게임, 무료 웹게임, 세계지도, 1870, 1차 세계대전, 2차 세계대전, 냉전, 국가 육성, 오스만 제국, 독일 제국, 대한제국, 청나라" />
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
     <link rel="canonical" href="https://mkkplus1-star.github.io/world-conquest-1870/" />
+    <link rel="alternate" hreflang="ko" href="https://mkkplus1-star.github.io/world-conquest-1870/" />
+    <link rel="alternate" hreflang="en" href="https://mkkplus1-star.github.io/world-conquest-1870/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://mkkplus1-star.github.io/world-conquest-1870/" />
     <meta name="theme-color" content="#0f172a" />
     <meta property="og:title" content="세계대전 : 슈퍼파워 1870" />
     <meta property="og:description" content="1870~2030년 정책·외교·전쟁으로 세계패권을 노리는 국가 육성 시뮬레이션" />
@@ -559,6 +562,10 @@ details.mini>summary{min-height:40px;display:flex;align-items:center;cursor:poin
           .gs-content>div:last-child{flex:0 0 158px;display:flex;flex-direction:column;padding:10px 14px;min-height:0}
           .gs-content #log-box{flex:1 1 auto;min-height:0;height:auto}
         }
+        .start-head{position:relative}
+        .lang-switch{position:absolute;right:0;top:2px;display:inline-block;padding:4px 10px;border:1px solid rgba(148,163,184,.45);border-radius:999px;font-size:12px;font-weight:800;line-height:1.4;color:#cbd5e1;text-decoration:none;background:rgba(15,23,42,.6);white-space:nowrap}
+        .lang-switch:hover{color:#fff;border-color:#fbbf24}
+        @media (max-width:640px){.lang-switch{position:static;margin-top:4px}}
     </style>
 </head>
 <body class="p-2 md:p-4">
@@ -569,8 +576,11 @@ details.mini>summary{min-height:40px;display:flex;align-items:center;cursor:poin
 
     <!-- 시작 화면: 국가 및 이념 선택 -->
     <div id="start-screen" class="max-w-4xl mx-auto my-5 glass rounded-3xl p-6 md:p-8 shadow-2xl">
-        <div class="text-center mb-6">
+        <div class="text-center mb-6 start-head">
             <h1 class="hero-title font-serif-kr text-3xl md:text-5xl font-black tracking-tight mb-2 leading-tight">세계대전 : 슈퍼파워 1870</h1>
+            <!--LANG-SWITCH:BEGIN-->
+            <a href="./en/" class="lang-switch" hreflang="en" title="English version">🇺🇸 EN</a>
+            <!--LANG-SWITCH:END-->
         </div>
 
         <div class="space-y-4 start-body">
@@ -787,6 +797,7 @@ details.mini>summary{min-height:40px;display:flex;align-items:center;cursor:poin
         <a href="./privacy.html">개인정보처리방침</a><span class="sep">·</span>
         <a href="https://mkkplus1-star.github.io/about.html" target="_blank" rel="noopener">사이트 소개</a><span class="sep">·</span>
         <a href="https://mkkplus1-star.github.io/games/" target="_blank" rel="noopener">웹게임 모음</a>
+        <!--LANG-SWITCH:BEGIN--><span class="sep">·</span><a href="./en/" hreflang="en">🇺🇸 English</a><!--LANG-SWITCH:END-->
         <details class="cross-promo cross-promo-fold">
             <summary>🎮 다른 게임 보기 (6종)</summary>
             <div class="cross-promo-row"><a href="https://mkkplus1-star.github.io/family-legacy-game/" target="_blank" rel="noopener">충신이냐 역적이냐: 2000년 가문 키우기</a><a href="https://mkkplus1-star.github.io/cafe-owner-game/" target="_blank" rel="noopener">카페 사장 키우기</a><a href="https://mkkplus1-star.github.io/human-or-ai-game/" target="_blank" rel="noopener">인간인가 AI인가</a><a href="https://mkkplus1-star.github.io/hazmat-expert-game/" target="_blank" rel="noopener">위험물 전문가 키우기</a><a href="https://mkkplus1-star.github.io/chem-career-game/" target="_blank" rel="noopener">화학 전공 인생 시뮬레이션</a><a href="https://mkkplus1-star.github.io/pro-reporter-game/" target="_blank" rel="noopener">프로신고러 키우기</a></div>
