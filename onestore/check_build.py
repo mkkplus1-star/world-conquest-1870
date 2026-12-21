@@ -3,8 +3,8 @@
 """원스토어 빌드 검증 — 로컬/라이브 공용 (《세계대전 : 슈퍼파워 1870》).
 
 확인 항목
- 1) __ONESTORE_BUILD__ 플래그 · one-bridge(모듈) 로드 · 지면 ID(빈 값) · 원스토어 광고 지면 상태
- 2) 상·하단 배너 자리 숨김, 지면 ID 발급 전 응원 바 숨김(광고 없는 보상 방지)
+ 1) __ONESTORE_BUILD__ 플래그 · one-bridge(모듈) 로드 · 지면 2종 발급 ID · 원스토어 광고 지면 상태
+ 2) 상·하단 배너 자리 숨김, 지면 발급 후 응원 바 노출(브리지 늦은 로드 대비) · 지면 없으면 숨김
  3) 외부 광고(애드센스·애드핏) 네트워크 요청 0건, 콘솔 에러·pageerror 0건, 광고 SDK 호스트 접속
  4) 리워드: 시청 완료 즉시 완료 / 중도 이탈 미지급 / 지면 없으면 요청 안 함 (가짜 브리지)
  5) 전면광고: 연대 마일스톤(1900·1920·1945·1970·2000)에만 · 180초 쿨다운 · 하루 3회 상한 · 실패 무영향
@@ -29,6 +29,9 @@ URL = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8765/onestore/"
 OUT = sys.argv[2] if len(sys.argv) > 2 else "/workspace/work/world-conquest-1870/onestore/evidence/check"
 
 AD_HOSTS = re.compile(r"(googlesyndication|doubleclick|googleadservices|pagead2|adsbygoogle|daumcdn|adfit)", re.I)
+
+# 2026-12-21 ONEconsole 인앱 광고 발급 상용 ID (전면·리워드)
+REAL_PLACEMENTS = {"support": "xP3FY-ZXJS-DL3Z-2Z4U", "interstitial": "xPZVQ-A2V4-BQU6-TN3M"}
 
 
 async def main():
@@ -60,6 +63,7 @@ async def main():
                     buildFlag: !!window.__ONESTORE_BUILD__,
                     bridge: ads ? { placements: ads.placements, methods: ['isSupported','showRewarded','showInterstitial','getRewardStatus'].filter(k => typeof ads[k] === 'function') } : null,
                     bridgeScript: !!document.querySelector('script[src="./one-bridge.js"]'),
+                    limited: (typeof AdBridge !== 'undefined' && typeof AdBridge.isLimited === 'function') ? AdBridge.isLimited() : null,
                     adTopVisible: vis(document.getElementById('ad-top')),
                     adBottomVisible: vis(document.getElementById('ad-bottom')),
                     supportBarVisible: vis(document.getElementById('support-bar')),
@@ -96,7 +100,7 @@ async def main():
                 else:
                     break
             await page.evaluate("() => setSpeed(0)")
-            started = await page.evaluate("""() => ({nation: state.nationId, year: state.year, mapNations: document.querySelectorAll('.map-nation').length, mapCtrls: document.querySelectorAll('#map-controls button').length, supportBarVisible: (() => { const el = document.getElementById('support-bar'); if (!el) return null; const s = getComputedStyle(el); return !(s.display === 'none' || s.visibility === 'hidden') && el.getBoundingClientRect().height > 0; })()})""")
+            started = await page.evaluate("""() => ({nation: state.nationId, year: state.year, mapNations: document.querySelectorAll('.map-nation').length, mapCtrls: document.querySelectorAll('#map-controls button').length, supportBarVisible: (() => { const el = document.getElementById('support-bar'); if (!el) return null; const s = getComputedStyle(el); return !(s.display === 'none' || s.visibility === 'hidden') && el.getBoundingClientRect().height > 0; })(), supportBtnText: (document.getElementById('btn-support-ad') || {}).textContent || null, supportBtnDisabled: !!(document.getElementById('btn-support-ad') || {}).disabled, limited: (typeof AdBridge !== 'undefined' && typeof AdBridge.isLimited === 'function') ? AdBridge.isLimited() : null})""")
             await page.screenshot(path=OUT + "-game.png")
         except Exception as e:
             started = {"error": str(e)}
@@ -108,8 +112,20 @@ async def main():
                 """async () => {
                     const real = window.__ONESTORE_ADS__;
                     const out = {};
-                    // 지면 없음(현재 빌드): 요청하지 않고 no-placement
-                    try { out.noPlacement = await AdBridge.showRewarded('support'); } catch (e) { out.noPlacement = String(e); }
+                    // 지면 없음(가짜 브리지): 요청하지 않고 no-placement
+                    try {
+                        window.__ONESTORE_ADS__ = { placements: { support: '', interstitial: '' }, isSupported: () => true, showRewarded: async () => ({ status: 'rewarded' }), showInterstitial: async () => ({ status: 'shown' }), getRewardStatus: async () => ({ status: 'pending' }) };
+                        out.noPlacement = await AdBridge.showRewarded('support');
+                        window.__ONESTORE_ADS__ = real;
+                    } catch (e) { out.noPlacement = String(e); }
+                    // 실발급 지면 ID가 브리지 호출 인자로 그대로 전달되는지
+                    try {
+                        let gotOpt = null;
+                        window.__ONESTORE_ADS__ = { placements: Object.assign({}, real.placements), isSupported: () => true, showRewarded: async (o) => { gotOpt = o; return { status: 'rewarded' }; }, showInterstitial: async () => ({ status: 'shown' }), getRewardStatus: async () => ({ status: 'pending' }) };
+                        out.realPlacement = await AdBridge.showRewarded('support');
+                        out.realPlacementId = gotOpt && gotOpt.placementId;
+                        window.__ONESTORE_ADS__ = real;
+                    } catch (e) { out.realPlacement = String(e); }
                     const mk = (status, placements) => ({
                         placements: placements || { support: 'test-support', interstitial: 'test-interstitial' },
                         isSupported: () => true,
@@ -202,6 +218,13 @@ async def main():
                         try { out.phase.failReturnsFalse = (AdBridge.interstitialOnYear(1970) === true); } catch (e) { threw = true; }
                         out.phase.noThrowOnFail = !threw;
 
+                        // F) 실발급 전면 지면 ID가 호출 인자로 그대로 전달되는지
+                        window.__ONESTORE_ADS__ = mk({ placements: real.placements });
+                        clearSt();
+                        const n0 = calls.length;
+                        AdBridge.interstitialOnYear(1945);
+                        out.phase.realIntId = (calls.length === n0 + 1 && calls[n0].placementId) || null;
+
                         window.__ONESTORE_ADS__ = real;
                     } catch (e) { out.error = String(e); }
                     return out;
@@ -237,6 +260,26 @@ async def main():
         except Exception as e:
             tick_ok = {"error": str(e)}
 
+        # 페이지 마지막 상태 기준: 지면 없음 → markLimited 시 응원 바 숨김·버튼 비활성 (다른 검사 뒤에 실행)
+        limited = {}
+        try:
+            limited = await page.evaluate(
+                """() => {
+                    const real = window.__ONESTORE_ADS__ || {};
+                    const saved = real.placements;
+                    try { real.placements = { support: '', interstitial: '' }; } catch (e) {}
+                    AdBridge.markLimited();
+                    try { renderSupportBar(); } catch (e) {}
+                    const el = document.getElementById('support-bar');
+                    const btn = document.getElementById('btn-support-ad');
+                    const out = { hidden: !el || getComputedStyle(el).display === 'none', isLimited: AdBridge.isLimited(), btnDisabled: !!(btn && btn.disabled), btnText: btn ? btn.textContent : null };
+                    try { real.placements = saved; } catch (e) {}
+                    return out;
+                }"""
+            )
+        except Exception as e:
+            limited = {"error": str(e)}
+
         await browser.close()
 
     console_errors = [c for c in console if c.startswith("error")]
@@ -244,10 +287,10 @@ async def main():
         ("빌드 플래그", boot.get("buildFlag") is True),
         ("one-bridge 스크립트", boot.get("bridgeScript") is True),
         ("원스토어 브리지 노출", bool(boot.get("bridge")) and len(boot["bridge"]["methods"]) == 4),
-        ("지면 ID 빈 값", boot.get("bridge", {}).get("placements") == {"support": "", "interstitial": ""}),
+        ("지면 2종 발급 ID 반영", boot.get("bridge", {}).get("placements") == REAL_PLACEMENTS),
+        ("지면 발급 상태(제한 아님)", boot.get("limited") is False),
         ("상단 배너 숨김", boot.get("adTopVisible") is False),
         ("하단 배너 숨김", boot.get("adBottomVisible") is False),
-        ("지면 없으면 응원 바 숨김", boot.get("supportBarVisible") is False),
         ("광고 문자열(DOM) 0", boot.get("adStringsInDom") == 0),
         ("광고 호스트 요청 0", len(ad_requests) == 0),
         ("광고 SDK 호스트 접속(h5sdk.onestore.net)", "h5sdk.onestore.net" in (boot.get("resourceHosts") or [])),
@@ -256,8 +299,10 @@ async def main():
         ("PWA 매니페스트 제거", boot.get("manifestLink") is False),
         ("게임 시작", started.get("nation") == "germany" and started.get("year") == 1870),
         ("지도 국가·컨트롤 렌더", (started.get("mapNations") or 0) >= 20 and started.get("mapCtrls") == 8),
-        ("게임 중 응원 바 숨김 유지", started.get("supportBarVisible") is False),
+        ("게임 중 응원 바 노출(지면 발급)", started.get("supportBarVisible") is True and started.get("supportBtnDisabled") is False and "응원 광고 보기" in (started.get("supportBtnText") or "")),
         ("지면 없음 → no-placement", isinstance(flow.get("noPlacement"), dict) and flow["noPlacement"].get("ok") is False and flow["noPlacement"].get("reason") == "no-placement"),
+        ("리워드 지면 ID = 발급 support ID", flow.get("realPlacementId") == REAL_PLACEMENTS["support"]),
+        ("전면 지면 ID = 발급 interstitial ID", ad.get("phase", {}).get("realIntId") == REAL_PLACEMENTS["interstitial"]),
         ("리워드 완료 즉시 지급", isinstance(flow.get("rewarded"), dict) and flow["rewarded"].get("ok") is True),
         ("리워드 중도 이탈 미지급", isinstance(flow.get("dismissed"), dict) and flow["dismissed"].get("ok") is False and flow["dismissed"].get("reason") == "dismissed"),
         ("전면 마일스톤 [1900,1920,1945,1970,2000]", ad.get("phase", {}).get("hits") == [1900, 1920, 1945, 1970, 2000]),
@@ -267,6 +312,7 @@ async def main():
         ("지면 없으면 전면 미요청", ad.get("phase", {}).get("noPlacementNoCall") is True),
         ("SDK 실패 무영향", ad.get("phase", {}).get("failReturnsFalse") is True and ad.get("phase", {}).get("noThrowOnFail") is True),
         ("tick 연 전환 시 전면 호출", tick_ok.get("year") == 1900 and tick_ok.get("interstitialCalled") == "year1900"),
+        ("지면 없으면 응원 바 숨김·버튼 비활성", limited.get("hidden") is True and limited.get("isLimited") is True and limited.get("btnDisabled") is True),
         ("콘솔 에러 0건", len(console_errors) == 0),
         ("pageerror 0건", len(page_errors) == 0),
     ]
@@ -275,7 +321,7 @@ async def main():
     passed = sum(1 for _, ok in checks if ok)
     print("RESULT %d/%d" % (passed, len(checks)))
     print(json.dumps({
-        "boot": boot, "started": started, "flow": flow, "ad": ad, "tick": tick_ok,
+        "boot": boot, "started": started, "flow": flow, "ad": ad, "tick": tick_ok, "limited": limited,
         "ad_requests": ad_requests, "console_errors": console_errors, "pageerrors": page_errors,
         "console_tail": console[-10:],
     }, ensure_ascii=False, indent=1)[:6000])

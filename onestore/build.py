@@ -198,7 +198,22 @@ INIT_NEW = """    function init() {
         if (isOnestore()) {
             // 원스토어 Web SDK에는 배너 지면이 없다 — 상·하단 배너 자리를 숨긴다.
             hideAllAdAreas();
-            if (!onestoreHasPlacements()) markLimited(); // 지면 발급 전: 응원 광고 버튼 숨김
+            // one-bridge.js(ES 모듈)는 이 인라인 스크립트보다 늦게 실행된다 — 잠깐 기다렸다가 지면 유무를 판단한다.
+            if (onestoreHasPlacements()) return;
+            const t0 = Date.now();
+            const check = function () {
+                if (onestoreHasPlacements()) {
+                    try { renderSupportBar(); } catch (e) {}
+                    return;
+                }
+                if (Date.now() - t0 >= 4000) {
+                    markLimited(); // 지면 발급 전: 응원 광고 버튼 숨김
+                    try { renderSupportBar(); } catch (e) {}
+                    return;
+                }
+                setTimeout(check, 100);
+            };
+            check();
             return;
         }
         loadAdSense();
