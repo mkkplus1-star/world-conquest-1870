@@ -399,6 +399,17 @@ def browser_sims(b, port):
     rec("intervention", "열강 경제 제재: sanctions/isolation 부여", gp["sanction"]["sanctions"] >= 12 and gp["sanction"]["isolation"] >= 6, gp["sanction"])
     rec("intervention", "열강 참전: 지원 참전으로 새 전선 개설(전선 -10, 즉시 패배 아님)", gp["join"]["warsAfter"] == gp["join"]["warsBefore"] + 1 and gp["join"]["added"][0]["role"] == "support" and gp["join"]["added"][0]["progress"] == -10, gp["join"])
 
+    # ---- F-1. 자치령/식민지/보호령 외교 칩: '영국의 괴뢰국' 오표시 수정 ----
+    chip = pg.evaluate("""() => {
+        state.scenarioYear = 1870; state.nationId = 'germany'; startGame(); state.modalOpen = false;
+        const r1 = {canada: statusLabel('canada'), australia: statusLabel('australia')};
+        state.scenarioYear = 1914; startGame(); state.modalOpen = false;
+        const r2 = {egypt: statusLabel('egypt'), australia: statusLabel('australia')};
+        return {r1, r2};
+    }""")
+    joined = chip["r1"]["canada"] + chip["r1"]["australia"] + chip["r2"]["egypt"] + chip["r2"]["australia"]
+    rec("chips", "자치령·식민지·보호령 칩이 '괴뢰국' 대신 종속 형태로 표시", ("자치령" in chip["r1"]["canada"]) and ("식민지" in chip["r1"]["australia"]) and ("보호령" in chip["r2"]["egypt"]) and ("괴뢰국" not in joined), chip)
+
     # ---- F. 엔딩: 조사 자연화 + 통계 라벨 줄바꿈 ----
     pg.evaluate("""() => {
         state.scenarioYear = 1870; state.nationId = 'spain'; startGame(); state.modalOpen = false;
