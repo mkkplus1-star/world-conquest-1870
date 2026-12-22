@@ -289,7 +289,7 @@ def transform_html(chunk):
 JSONLD_EN = ('<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", '
     '"name": "World War: Superpower 1870", "alternateName": "세계대전 : 슈퍼파워 1870", "url": "' + SITE_EN + '", '
     '"description": "Pick one of 21 nations in 1870 — Korea, Germany, the United States, Italy, the Ottomans, India, Brazil and more — and lead it through both World Wars and the Cold War to global hegemony by 2030. A free historical strategy game with policy, diplomacy, war and a detailed world map.", '
-    '"image": "' + SITE_KO + 'og-image.png", "inLanguage": "en-US", '
+    '"image": "' + SITE_EN + 'og-image.png", "inLanguage": "en-US", '
     '"genre": ["Historical Simulation", "Strategy", "Alternate History"], "applicationCategory": "Game", "operatingSystem": "Web", '
     '"playMode": "SinglePlayer", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, '
     '"publisher": {"@type": "Organization", "name": "ChemiTech Web Tools", "url": "https://mkkplus1-star.github.io/"}}</script>')
@@ -324,13 +324,22 @@ def main():
 
     # 2) head / page wiring
     rep('<html lang="ko">', '<html lang="en">', 1, 'html lang')
+    # hreflang(ko/en/x-default)은 한국어 원본에 이미 있으므로 그대로 넘어온다 — 여기서 중복 추가하지 않는다.
     rep('<link rel="canonical" href="' + SITE_KO + '" />',
-        '<link rel="canonical" href="' + SITE_EN + '" />\n'
-        '    <link rel="alternate" hreflang="en" href="' + SITE_EN + '" />\n'
-        '    <link rel="alternate" hreflang="ko" href="' + SITE_KO + '" />\n'
-        '    <link rel="alternate" hreflang="x-default" href="' + SITE_KO + '" />', 1, 'canonical')
+        '<link rel="canonical" href="' + SITE_EN + '" />', 1, 'canonical')
     rep('<meta property="og:url" content="' + SITE_KO + '" />', '<meta property="og:url" content="' + SITE_EN + '" />', 1, 'og:url')
     rep('<meta property="og:locale" content="ko_KR" />', '<meta property="og:locale" content="en_US" />', 1, 'og:locale')
+    # English share image and search-tuned title (Korean page untouched)
+    rep('<meta property="og:image" content="' + SITE_KO + 'og-image.png" />',
+        '<meta property="og:image" content="' + SITE_EN + 'og-image.png" />', 1, 'og:image')
+    rep('<meta name="twitter:image" content="' + SITE_KO + 'og-image.png" />',
+        '<meta name="twitter:image" content="' + SITE_EN + 'og-image.png" />', 1, 'twitter:image')
+    rep('<title>World War: Superpower 1870</title>',
+        '<title>World War: Superpower 1870 — Free 21-Nation Strategy Game</title>', 1, 'title')
+    rep('<meta property="og:title" content="World War: Superpower 1870" />',
+        '<meta property="og:title" content="World War: Superpower 1870 — Free Strategy Game" />', 1, 'og:title')
+    rep('<meta name="twitter:title" content="World War: Superpower 1870" />',
+        '<meta name="twitter:title" content="World War: Superpower 1870 — Free Strategy Game" />', 1, 'twitter:title')
     # PWA head assets live in parent folder
     rep('<link rel="manifest" href="./manifest.webmanifest">', '<link rel="manifest" href="./manifest.webmanifest">', 1, 'manifest')
     rep('<link rel="apple-touch-icon" href="./icons/apple-touch-icon-180.png">', '<link rel="apple-touch-icon" href="../icons/apple-touch-icon-180.png">', 1, 'apple icon')
