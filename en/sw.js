@@ -4,7 +4,7 @@
  *           same-origin static files are cache-first with background refresh.
  * Game state lives in localStorage (iron_chronicle_save_en), so cache refreshes never wipe saves.
  */
-const CACHE = 'world-conquest-1870-en-pwa-v1';
+const CACHE = 'world-conquest-1870-en-pwa-v2';
 const CORE = [
   './',
   './index.html',
