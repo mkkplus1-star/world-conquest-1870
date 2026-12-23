@@ -7,7 +7,7 @@
  2) 상·하단 배너 자리 숨김, 지면 발급 후 응원 바 노출(브리지 늦은 로드 대비) · 지면 없으면 숨김
  3) 외부 광고(애드센스·애드핏) 네트워크 요청 0건, 콘솔 에러·pageerror 0건, 광고 SDK 호스트 접속
  4) 리워드: 시청 완료 즉시 완료 / 중도 이탈 미지급 / 지면 없으면 요청 안 함 (가짜 브리지)
- 5) 전면광고: 연대 마일스톤(1900·1920·1945·1970·2000)에만 · 180초 쿨다운 · 하루 3회 상한 · 실패 무영향
+ 5) 전면광고: 연대 마일스톤(1900·1945·1991)에만 · 420초(7분) 쿨다운 · 하루 2회 상한 · 실패 무영향
  6) 게임 진행: 시작 → 한 달 진행 → 지도/맵 컨트롤 정상
 사용: python3 onestore/check_build.py <URL> <출력PNG접두>
 """
@@ -148,7 +148,7 @@ async def main():
         except Exception as e:
             flow = {"error": str(e)}
 
-        # 전면광고 타이밍 가드 (연대 마일스톤 · 180초 · 하루 3회 · 실패 무영향)
+        # 전면광고 타이밍 가드 (연대 마일스톤 1900·1945·1991 · 420초 · 하루 2회 · 실패 무영향)
         ad = {}
         try:
             ad = await page.evaluate(
@@ -192,17 +192,32 @@ async def main():
                         const b = AdBridge.interstitialOnYear(1945);
                         out.phase.sameYearOnce = (a === true && b === false);
 
-                        // B) 180초 쿨다운
+                        // 비마일스톤 해(1920·1970·2000)는 호출 금지
+                        const blockedHits = [];
+                        for (const yb of [1920, 1970, 2000]) {
+                            clearSt();
+                            const nb = calls.length;
+                            const rb = AdBridge.interstitialOnYear(yb);
+                            if (rb !== false || calls.length !== nb) blockedHits.push(yb);
+                        }
+                        out.phase.nonMilestoneBlocked = (blockedHits.length === 0);
+
+                        // B) 420초(7분) 쿨다운 — 420,000ms 미만 차단 / 421,000ms 통과
                         clearSt();
                         setSt({ date: today, count: 0, last: Date.now(), milestoneYear: 0 });
                         out.phase.cooldownBlocks = (AdBridge.interstitialOnYear(1900) === false);
-                        setSt({ date: today, count: 0, last: Date.now() - 181000, milestoneYear: 0 });
+                        setSt({ date: today, count: 0, last: Date.now() - 419000, milestoneYear: 0 });
+                        out.phase.before7MinBlocks = (AdBridge.interstitialOnYear(1900) === false);
+                        setSt({ date: today, count: 0, last: Date.now() - 421000, milestoneYear: 0 });
                         out.phase.afterCooldown = (AdBridge.interstitialOnYear(1900) === true);
 
-                        // C) 하루 3회 상한
+                        // C) 하루 2회 상한
                         clearSt();
-                        setSt({ date: today, count: 3, last: 0, milestoneYear: 0 });
-                        out.phase.dailyCapBlocks = (AdBridge.interstitialOnYear(1920) === false);
+                        setSt({ date: today, count: 1, last: 0, milestoneYear: 0 });
+                        out.phase.underCapPasses = (AdBridge.interstitialOnYear(1900) === true);
+                        clearSt();
+                        setSt({ date: today, count: 2, last: 0, milestoneYear: 0 });
+                        out.phase.dailyCapBlocks = (AdBridge.interstitialOnYear(1945) === false);
 
                         // D) 지면 없음 → 요청 안 함
                         window.__ONESTORE_ADS__ = mk({ placements: { support: '', interstitial: '' } });
@@ -215,7 +230,7 @@ async def main():
                         window.__ONESTORE_ADS__ = mk({ fail: true });
                         clearSt();
                         let threw = false;
-                        try { out.phase.failReturnsFalse = (AdBridge.interstitialOnYear(1970) === true); } catch (e) { threw = true; }
+                        try { out.phase.failReturnsFalse = (AdBridge.interstitialOnYear(1991) === true); } catch (e) { threw = true; }
                         out.phase.noThrowOnFail = !threw;
 
                         // F) 실발급 전면 지면 ID가 호출 인자로 그대로 전달되는지
@@ -224,6 +239,14 @@ async def main():
                         const n0 = calls.length;
                         AdBridge.interstitialOnYear(1945);
                         out.phase.realIntId = (calls.length === n0 + 1 && calls[n0].placementId) || null;
+
+                        // G) 이전 버전 저장값 호환 — 옛 마일스톤(1920)·옛 상한 카운트(3)
+                        clearSt();
+                        setSt({ date: today, count: 0, last: 0, milestoneYear: 1920 });
+                        out.phase.oldMilestoneYearOk = (AdBridge.interstitialOnYear(1945) === true);
+                        clearSt();
+                        setSt({ date: today, count: 3, last: 0, milestoneYear: 0 });
+                        out.phase.oldCount3Blocks = (AdBridge.interstitialOnYear(1991) === false);
 
                         window.__ONESTORE_ADS__ = real;
                     } catch (e) { out.error = String(e); }
@@ -305,10 +328,12 @@ async def main():
         ("전면 지면 ID = 발급 interstitial ID", ad.get("phase", {}).get("realIntId") == REAL_PLACEMENTS["interstitial"]),
         ("리워드 완료 즉시 지급", isinstance(flow.get("rewarded"), dict) and flow["rewarded"].get("ok") is True),
         ("리워드 중도 이탈 미지급", isinstance(flow.get("dismissed"), dict) and flow["dismissed"].get("ok") is False and flow["dismissed"].get("reason") == "dismissed"),
-        ("전면 마일스톤 [1900,1920,1945,1970,2000]", ad.get("phase", {}).get("hits") == [1900, 1920, 1945, 1970, 2000]),
+        ("전면 마일스톤 [1900,1945,1991]", ad.get("phase", {}).get("hits") == [1900, 1945, 1991]),
+        ("비마일스톤 해(1920·1970·2000) 차단", ad.get("phase", {}).get("nonMilestoneBlocked") is True),
         ("같은 해 1회만", ad.get("phase", {}).get("sameYearOnce") is True),
-        ("180초 쿨다운", ad.get("phase", {}).get("cooldownBlocks") is True and ad.get("phase", {}).get("afterCooldown") is True),
-        ("하루 3회 상한", ad.get("phase", {}).get("dailyCapBlocks") is True),
+        ("420초(7분) 쿨다운(419초 차단·421초 통과)", ad.get("phase", {}).get("cooldownBlocks") is True and ad.get("phase", {}).get("before7MinBlocks") is True and ad.get("phase", {}).get("afterCooldown") is True),
+        ("하루 2회 상한(1회는 통과·2회에서 차단)", ad.get("phase", {}).get("underCapPasses") is True and ad.get("phase", {}).get("dailyCapBlocks") is True),
+        ("이전 저장값 호환(옛 마일스톤 1920·옛 카운트 3)", ad.get("phase", {}).get("oldMilestoneYearOk") is True and ad.get("phase", {}).get("oldCount3Blocks") is True),
         ("지면 없으면 전면 미요청", ad.get("phase", {}).get("noPlacementNoCall") is True),
         ("SDK 실패 무영향", ad.get("phase", {}).get("failReturnsFalse") is True and ad.get("phase", {}).get("noThrowOnFail") is True),
         ("tick 연 전환 시 전면 호출", tick_ok.get("year") == 1900 and tick_ok.get("interstitialCalled") == "year1900"),

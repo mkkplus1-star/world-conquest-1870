@@ -11,8 +11,8 @@
   5. 원스토어 브리지(one-bridge.js) 태그를 넣고 PWA(매니페스트·서비스워커) 배선을 뺀다.
   6. 검색 색인 제외(noindex,follow) + canonical 을 실행 URL 로 바꾼다.
 - 실행 URL: https://mkkplus1-star.github.io/world-conquest-1870/onestore/
-- 전면광고: 연대 마일스톤 1900·1920·1945·1970·2000년 전환 시에만 요청한다.
-  180초 쿨다운 · 하루 3회 상한 · 지면 ID 없으면 요청하지 않는다(비차단).
+- 전면광고: 연대 마일스톤 1900·1945·1991년 전환 시에만 요청한다.
+  420초(7분) 쿨다운 · 하루 2회 상한 · 지면 ID 없으면 요청하지 않는다(비차단).
 """
 import os
 import sys
@@ -107,10 +107,10 @@ ONESTORE_ADS = '''    // ---------- 원스토어 H5 Game SDK (리워드) -------
 
     // ---------- 원스토어 전면(인터스티셜) 광고 — 연대 마일스톤 가드 ----------
     //  · 원스토어 빌드 + 전면 지면 ID가 있을 때만 — 웹판은 요청 자체를 하지 않는다
-    //  · 마일스톤: 연대 전환 1900 · 1920 · 1945 · 1970 · 2000년 (한 판에 최대 5회, 같은 해는 1회만)
-    //  · 180초(3분) 쿨다운 · 로컬 날짜 기준 하루 3회 상한
+    //  · 마일스톤: 연대 전환 1900 · 1945 · 1991년 (한 판에 최대 3회, 같은 해는 1회만)
+    //  · 420초(7분) 쿨다운 · 로컬 날짜 기준 하루 2회 상한
     //  · SDK 미지원/에러/타임아웃은 게임 진행에 영향이 없다(비차단)
-    const INT_GATE = { milestones: [1900, 1920, 1945, 1970, 2000], minGapMs: 180000, dailyCap: 3, key: 'worldConquest1870Int.v1' };
+    const INT_GATE = { milestones: [1900, 1945, 1991], minGapMs: 420000, dailyCap: 2, key: 'worldConquest1870Int.v1' };
     const intMem = { last: 0, date: '', count: 0, milestoneYear: 0 };   // localStorage가 막힌 웹뷰에서 쓰는 세션 기억
 
     function intLoad() {
@@ -169,7 +169,7 @@ ONESTORE_ADS = '''    // ---------- 원스토어 H5 Game SDK (리워드) -------
         } catch (e) { return false; }
     }
 
-    // 연대 마일스톤(1900·1920·1945·1970·2000년)에만 요청한다. 같은 해는 한 번만.
+    // 연대 마일스톤(1900·1945·1991년)에만 요청한다. 같은 해는 한 번만.
     function interstitialOnYear(year) {
         try {
             const y = Math.floor(Number(year));
@@ -422,8 +422,8 @@ checks = [
     ("광고 모드 고정", "mode: 'onestore'" in html),
     ("원스토어 지면 배선", "onestorePlacement" in html),
     ("지면 ID 빈 값", "placements: { support: '', interstitial: '' }" in html),
-    ("전면광고 180초·일 3회", "minGapMs: 180000" in html and "dailyCap: 3" in html),
-    ("전면광고 연대 마일스톤", "milestones: [1900, 1920, 1945, 1970, 2000]" in html),
+    ("전면광고 420초·일 2회", "minGapMs: 420000" in html and "dailyCap: 2" in html),
+    ("전면광고 연대 마일스톤", "milestones: [1900, 1945, 1991]" in html),
     ("전면광고 호출 지점(tick 연 전환)", "AdBridge.interstitialOnYear(state.year)" in html),
     ("보상 즉시 지급(SSV 폴링 없음)", "getRewardStatus(requestId)" not in html),
     ("리워드 호출 경로", "async function onestoreRewarded(type)" in html),

@@ -8,7 +8,7 @@ import { createSDK } from "https://h5sdk.onestore.net/lib/v1.2.0/onestore-h5-sdk
 
 // 지면 ID — ONEconsole > 앱 수익화 > 인앱 광고 에서 발급된 상용 ID (2026-12-21 발급분).
 //   support      : '개발자 응원' 리워드형 지면 (시청 완료 즉시 완료 처리 / 중도 이탈 시 미지급)
-//   interstitial : 연대 마일스톤(1900·1920·1945·1970·2000년) 전면 지면 (180초 쿨다운 · 하루 3회 상한)
+//   interstitial : 연대 마일스톤(1900·1945·1991년) 전면 지면 (420초(7분) 쿨다운 · 하루 2회 상한)
 const PLACEMENTS = {
   support: "xP3FY-ZXJS-DL3Z-2Z4U",
   interstitial: "xPZVQ-A2V4-BQU6-TN3M"

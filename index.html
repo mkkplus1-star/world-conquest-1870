@@ -2819,7 +2819,7 @@ function tick() {
     if (state.month > 12) {
         state.month = 1;
         state.year++;
-        if (typeof AdBridge !== 'undefined' && AdBridge.interstitialOnYear) AdBridge.interstitialOnYear(state.year);   // 원스토어 전면광고(연대 마일스톤 · 180초·일 3회 가드 · 웹에서는 무동작)
+        if (typeof AdBridge !== 'undefined' && AdBridge.interstitialOnYear) AdBridge.interstitialOnYear(state.year);   // 원스토어 전면광고(연대 마일스톤 1900·1945·1991 · 420초·일 2회 가드 · 웹에서는 무동작)
         state.mp = Number(Math.min(60, state.mp + Math.max(['china','india','indonesia'].includes(state.nation.id) ? 0.20 : ['russia','ottoman','brazil','ukraine','vietnam'].includes(state.nation.id) ? 0.13 : 0.08, state.mp * 0.006)).toFixed(2));
         if (state.nation.id === 'china' && state.year >= 1978 && state.stats.ind < 150) state.stats.ind++;
         if (state.nation.id === 'india' && state.year >= 1991 && state.stats.ind < 150) state.stats.ind++;

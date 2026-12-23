@@ -41,7 +41,7 @@
 python3 make_map.py          # 지도 path 재생성 (index.html 의 지도 데이터 블록 교체)
 python3 make_assets.py       # 아이콘·OG·스토어 그래픽 파생 생성
 python3 onestore/build.py    # onestore/index.html 생성 (자체 점검 17/17)
-python3 onestore/check_build.py <URL> <출력PNG접두>   # 원스토어 빌드 점검 28/28
+python3 onestore/check_build.py <URL> <출력PNG접두>   # 원스토어 빌드 점검 33/33
 python3 check_web.py index.html                        # 웹 기능 점검
 ```
 
@@ -49,4 +49,4 @@ python3 check_web.py index.html                        # 웹 기능 점검
 - 광고: `AD_CONFIG`의 `adsenseClient`·`adsenseSlots`를 채우면 상·하단 애드센스 배너가 표시됩니다(현재 빈 값 → 승인 전 56px 플레이스홀더).
   '개발자 응원' 바는 하루 1회 선택형 광고 시청이며 게임 내 보상·국력·밸런스에 영향이 없습니다(시청 완료 시에만 완료 처리).
 - 원스토어: `onestore/one-bridge.js`의 `PLACEMENTS`(support·interstitial)는 지면 발급 후 채웁니다(현재 빈 값).
-  전면광고는 연대 마일스톤 1900·1920·1945·1970·2000년에만, 180초 쿨다운·하루 3회 상한으로 요청합니다.
+  전면광고는 연대 마일스톤 1900·1945·1991년에만, 420초(7분) 쿨다운·하루 2회 상한으로 요청합니다.
