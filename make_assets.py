@@ -117,12 +117,12 @@ def make_og(src):
     y += 92
     draw_bold(d, (x, y), "2030 세계 패권을 노려라", 48, (251, 191, 36), 2)
     y += 82
-    for ln in wrap(d, "1870년 조선·독일·미국·오스만… 21개국 중 하나를 골라 정책·외교·전쟁으로 세계 패권국까지 키우는 역사 시뮬레이션", font(27), 660)[:3]:
+    for ln in wrap(d, "1870년 조선·독일·미국·오스만… 31개국 중 하나를 골라 정책·외교·전쟁으로 세계 패권국까지 키우는 역사 시뮬레이션", font(27), 660)[:3]:
         d.text((x, y), ln, font=font(27), fill=muted)
         y += 38
     y += 14
     cx = x
-    for c in ("시나리오 6종", "플레이 21개국", "정밀 세계지도", "무료 · 설치 없음"):
+    for c in ("시나리오 6종", "플레이 31개국", "정밀 세계지도", "무료 · 설치 없음"):
         tw = d.textlength(c, font=font(23))
         d.rounded_rectangle([cx, y, cx + tw + 34, y + 46], radius=23, fill=accent_soft)
         d.text((cx + 17, y + 8), c, font=font(23), fill=(254, 240, 199))
@@ -150,7 +150,7 @@ def make_onestore(src):
     draw_bold(dd, (x, 126), "세계대전 :", 50, (255, 255, 255), 2)
     draw_bold(dd, (x, 186), "슈퍼파워 1870", 54, (251, 191, 36), 2)
     dd.text((x, 272), "1870 열강의 시대 → 2030 세계 패권", font=font(27), fill=(226, 232, 240))
-    dd.text((x, 330), "시나리오 6종 · 플레이 국가 21개국", font=font(25), fill=(203, 213, 225))
+    dd.text((x, 330), "시나리오 6종 · 플레이 국가 31개국", font=font(25), fill=(203, 213, 225))
     dd.text((x, 372), "정책·외교·전쟁 역사 시뮬레이션", font=font(25), fill=(203, 213, 225))
     dd.text((x, 414), "실제 해안선·국경 세계지도", font=font(25), fill=(203, 213, 225))
     dd.text((x, 476), "무료 · 설치 없음 · 광고 시청은 선택", font=font(24), fill=(148, 163, 184))
@@ -199,7 +199,7 @@ def make_ms(src):
     ]):
         tw = pd.textlength(txt, font=font(size))
         pd.text(((W - tw) / 2, y), txt, font=font(size), fill=col, stroke_width=2, stroke_fill=col)
-    sub = "1870 조선·독일·미국·오스만… 21개국"
+    sub = "1870 조선·독일·미국·오스만… 31개국"
     sw = pd.textlength(sub, font=font(30))
     pd.text(((W - sw) / 2, 900), sub, font=font(30), fill=(203, 213, 225))
     sub2 = "2030 세계 패권국까지 키우는 역사 시뮬레이션"
