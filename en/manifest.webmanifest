@@ -2,7 +2,7 @@
   "id": "./",
   "name": "World War: Superpower 1870",
   "short_name": "Superpower 1870",
-  "description": "Pick one of 31 playable nations from 1870 through both World Wars and the Cold War to world hegemony by 2030. A free historical strategy game.",
+  "description": "Pick one of 37 playable nations from 1870 through both World Wars and the Cold War to world hegemony by 2030. A free historical strategy game.",
   "lang": "en",
   "dir": "ltr",
   "start_url": "./",
@@ -20,7 +20,7 @@
     { "src": "../icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "screenshots": [
-    { "src": "../screenshots/screenshot-01-start-1920x1080.png", "sizes": "1920x1080", "type": "image/png", "form_factor": "wide", "label": "Start screen — choose one of 6 eras and 31 playable nations to command" },
+    { "src": "../screenshots/screenshot-01-start-1920x1080.png", "sizes": "1920x1080", "type": "image/png", "form_factor": "wide", "label": "Start screen — choose one of 6 eras and 37 playable nations to command" },
     { "src": "../screenshots/screenshot-02-world-1920x1080.png", "sizes": "1920x1080", "type": "image/png", "form_factor": "wide", "label": "Detailed world map — real coastlines and borders, zoom and region focus" },
     { "src": "../screenshots/screenshot-03-map-europe-1920x1080.png", "sizes": "1920x1080", "type": "image/png", "form_factor": "wide", "label": "Europe zoomed in — great-power borders and capitals" }
   ],

@@ -69,6 +69,13 @@ COUNTRIES = {
     'argentina':   ('032', None),
     'south_africa':('710', None),
     'ukraine':     ('804', None),
+    # 2026-12-25 신규 6개국 (31 → 37개국)
+    'ethiopia':    ('231', None),
+    'thailand':    ('764', None),
+    'philippines': ('608', None),
+    'chile':       ('152', None),
+    'finland':     ('246', None),
+    'new_zealand': ('554', None),
 }
 
 # 게임 국가별 색·약칭은 기존 MAP_SHAPES 그대로 유지한다.
@@ -80,6 +87,7 @@ COLORS = {
     'iran': '#059669', 'saudi': '#16a34a', 'egypt': '#d97706', 'mexico': '#65a30d', 'japan': '#ec4899',
     'poland': '#e11d48', 'netherlands': '#f97316', 'sweden': '#0ea5e9', 'portugal': '#16a34a', 'greece': '#3b82f6',
     'vietnam': '#dc2626', 'indonesia': '#d946ef', 'argentina': '#67e8f9', 'south_africa': '#a3e635', 'ukraine': '#facc15',
+    'ethiopia': '#22c55e', 'thailand': '#f43f5e', 'philippines': '#0ea5e9', 'chile': '#ef4444', 'finland': '#60a5fa', 'new_zealand': '#14b8a6',
 }
 SHORTS = {
     'usa': '미국', 'uk': '영국', 'france': '프랑스', 'germany': '독일', 'russia': '러시아', 'china': '중국',
@@ -88,6 +96,7 @@ SHORTS = {
     'australia': '호주', 'iran': '이란', 'saudi': '사우디', 'egypt': '이집트', 'mexico': '멕시코', 'japan': '일본',
     'poland': '폴란드', 'netherlands': '네덜란드', 'sweden': '스웨덴', 'portugal': '포르투갈', 'greece': '그리스',
     'vietnam': '베트남', 'indonesia': '인도네시아', 'argentina': '아르헨티나', 'south_africa': '남아공', 'ukraine': '우크라이나',
+    'ethiopia': '에티오피아', 'thailand': '태국', 'philippines': '필리핀', 'chile': '칠레', 'finland': '핀란드', 'new_zealand': '뉴질랜드',
 }
 
 # 라벨 위치(label = SVG 좌표계 x,y 기준선) · 글자 크기 · 지시선 끝점(경도,위도)
@@ -98,7 +107,7 @@ LABELS = {
     'brazil':      {'label': (305, 340), 'fs': 20},
     'uk':          {'label': (360, 100), 'fs': 17, 'leader': (-2.3, 54.5)},
     'france':      {'label': (348, 136), 'fs': 17, 'leader': (2.3, 46.5)},
-    'spain':       {'label': (348, 168), 'fs': 16, 'leader': (-3.7, 40.2)},
+    'spain':       {'label': (330, 166), 'fs': 15, 'leader': (-3.7, 40.2)},
     'germany':     {'label': (488, 68), 'fs': 17, 'leader': (10.4, 51.2)},
     'austria':     {'label': (500, 152), 'fs': 13, 'leader': (14.1, 47.5)},
     'italy':       {'label': (394, 190), 'fs': 16, 'leader': (12.5, 42.8)},
@@ -121,10 +130,17 @@ LABELS = {
     'ukraine':     {'label': (566, 112), 'fs': 12, 'leader': (32.0, 49.5)},
     'portugal':    {'label': (318, 196), 'fs': 12, 'leader': (-8.2, 39.5)},
     'greece':      {'label': (498, 190), 'fs': 13, 'leader': (22.5, 38.5)},
-    'vietnam':     {'label': (712, 242), 'fs': 12, 'leader': (108.0, 14.5)},
+    'vietnam':     {'label': (720, 264), 'fs': 12, 'leader': (108.0, 14.5)},
     'indonesia':   {'label': (786, 320), 'fs': 13, 'leader': (113.0, -2.0)},
-    'argentina':   {'label': (258, 404), 'fs': 15},
+    'argentina':   {'label': (318, 420), 'fs': 14},
     'south_africa':{'label': (504, 400), 'fs': 12, 'leader': (25.5, -29.0)},
+    # 신규 6개국 라벨 (2026-12-25)
+    'ethiopia':    {'label': (600, 300), 'fs': 13, 'leader': (42.0, 9.0)},
+    'thailand':    {'label': (668, 224), 'fs': 11, 'leader': (100.5, 14.5)},
+    'philippines': {'label': (868, 286), 'fs': 11, 'leader': (122.0, 12.5)},
+    'chile':       {'label': (210, 420), 'fs': 13, 'leader': (-70.7, -33.5)},
+    'finland':     {'label': (468, 124), 'fs': 11, 'leader': (25.5, 62.5)},
+    'new_zealand': {'label': (912, 452), 'fs': 12, 'leader': (173.0, -41.0)},
 }
 
 # 도시 좌표(이름, 경도, 위도) — 첫 번째가 수도(★). 기존 MAP_CITIES와 같은 이름·순서.
@@ -161,6 +177,12 @@ CITIES = {
     'argentina': [('부에노스아이레스', -58.38, -34.60), ('로사리오', -60.64, -32.95), ('코르도바', -64.18, -31.42), ('멘도사', -68.85, -32.89)],
     'south_africa': [('프리토리아', 28.19, -25.75), ('케이프타운', 18.42, -33.92), ('더반', 31.02, -29.86), ('요하네스버그', 28.05, -26.20)],
     'ukraine': [('키이우', 30.52, 50.45), ('하르키우', 36.23, 49.99), ('오데사', 30.73, 46.48), ('리비우', 24.03, 49.84)],
+    'ethiopia': [('아디스아바바', 38.74, 9.03), ('디레다와', 41.87, 9.59), ('곤다르', 37.47, 12.60), ('메켈레', 39.47, 13.50)],
+    'thailand': [('방콕', 100.50, 13.75), ('치앙마이', 98.98, 18.79), ('푸껫', 98.39, 7.88), ('콘깬', 102.83, 16.43)],
+    'philippines': [('마닐라', 120.98, 14.60), ('세부', 123.89, 10.32), ('다바오', 125.46, 7.19), ('일로일로', 122.56, 10.72)],
+    'chile': [('산티아고', -70.67, -33.45), ('발파라이소', -71.62, -33.05), ('안토파가스타', -70.40, -23.65), ('콘셉시온', -73.05, -36.83)],
+    'finland': [('헬싱키', 24.94, 60.17), ('투르쿠', 22.27, 60.45), ('탐페레', 23.76, 61.50), ('오울루', 25.47, 65.01)],
+    'new_zealand': [('웰링턴', 174.78, -41.29), ('오클랜드', 174.76, -36.85), ('크라이스트처치', 172.64, -43.53), ('더니딘', 170.50, -45.87)],
 }
 
 # 배경 육지(비플레이 지역) 묶음 라벨: 대륙별로 path 문자열을 나눠 넣는다 (진단·유지보수용).
@@ -412,7 +434,7 @@ def build(html):
     for d in continents:
         out.append('    %s,' % js_str(d))
     out.append('];')
-    out.append("const SEA_NAMES = { germany:'북해', uk:'영국 해협', france:'지중해', russia:'발트해·태평양', usa:'대서양·태평양', japan:'동해', korea:'황해·동해', north_korea:'황해·동해', china:'남중국해', taiwan:'대만 해협', italy:'지중해', ottoman:'에게해·흑해', austria:'아드리아해', spain:'지중해·대서양', india:'인도양', brazil:'대서양', canada:'북대서양·북극해', australia:'태평양·인도양', iran:'페르시아만', saudi:'홍해·페르시아만', egypt:'지중해·홍해', mexico:'태평양·멕시코만', poland:'발트해', netherlands:'북해', sweden:'발트해', portugal:'대서양', greece:'에게해·지중해', vietnam:'남중국해', indonesia:'자바해·인도양', argentina:'남대서양', south_africa:'희망봉·인도양', ukraine:'흑해' };")
+    out.append("const SEA_NAMES = { germany:'북해', uk:'영국 해협', france:'지중해', russia:'발트해·태평양', usa:'대서양·태평양', japan:'동해', korea:'황해·동해', north_korea:'황해·동해', china:'남중국해', taiwan:'대만 해협', italy:'지중해', ottoman:'에게해·흑해', austria:'아드리아해', spain:'지중해·대서양', india:'인도양', brazil:'대서양', canada:'북대서양·북극해', australia:'태평양·인도양', iran:'페르시아만', saudi:'홍해·페르시아만', egypt:'지중해·홍해', mexico:'태평양·멕시코만', poland:'발트해', netherlands:'북해', sweden:'발트해', portugal:'대서양', greece:'에게해·지중해', vietnam:'남중국해', indonesia:'자바해·인도양', argentina:'남대서양', south_africa:'희망봉·인도양', ukraine:'흑해', ethiopia:'홍해·아덴만', thailand:'남중국해·안다만해', philippines:'필리핀해·남중국해', chile:'태평양·남극해', finland:'발트해', new_zealand:'태즈먼해·태평양' };")
 
     block = '\n'.join(out) + '\n'
     return block, shapes, continents

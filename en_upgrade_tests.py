@@ -112,15 +112,15 @@ def static_checks():
         rec("static", f"구현 존재: {fn[:44]}", fn in s)
     for nid in ["poland", "netherlands", "sweden", "portugal", "greece", "vietnam", "indonesia", "argentina", "south_africa", "ukraine"]:
         rec("static", f"NATIONS/지도/도시/지형에 {nid}", (f"id: '{nid}'" in s) and (f"\n    {nid}: {{ d:" in s) and (f"\n    {nid}: [[" in s) and (f"\n    {nid}:{{lat:" in s))
-    rec("static", "meta 설명 31 playable nations", "31 playable nations" in s and "31-Nation" in s, "31 playable nations" in s)
+    rec("static", "meta 설명 37 playable nations", "37 playable nations" in s and "37-Nation" in s, "37 playable nations" in s)
     rec("static", "옛 21-Nation·21 nations 문구 0건", ("21-Nation" not in s) and ("21 nations" not in s) and ("21개국" not in s))
-    rec("static", "JSON-LD 31개국 반영", ('"description": "Pick one of 31 playable nations' in s), True)
+    rec("static", "JSON-LD 37개국 반영", ('"description": "Pick one of 37 playable nations' in s), True)
     rec("static", "영문 SEO 보존(hreflang·og:image·GA4·애드센스·🇰🇷 전환)",
         all(x in s for x in ['hreflang="ko"', 'hreflang="en"', 'hreflang="x-default"',
                              'https://mkkplus1-star.github.io/world-conquest-1870/en/og-image.png',
                              'G-NTSP6HP2P4', 'adsbygoogle', '🇰🇷 한국어', '"@type": "VideoGame"']))
     rec("static", "영문판 전용 세이브 키", "iron_chronicle_save_en" in s and "iron_chronicle_save'" not in s.replace("iron_chronicle_save_en", ""))
-    for nm in ["Poland", "Netherlands", "Sweden", "Portugal", "Greece", "Vietnam", "Indonesia", "Argentina", "South Africa", "Ukraine"]:
+    for nm in ["Poland", "Netherlands", "Sweden", "Portugal", "Greece", "Vietnam", "Indonesia", "Argentina", "South Africa", "Ukraine", "Ethiopia", "Thailand", "Philippines", "Chile", "Finland", "New Zealand"]:
         rec("static", f"신규 국가명 '{nm}' data", (f"name: '{nm}'" in s) or (f"name: \"{nm}\"" in s) or (f"'{nm}'" in s))
 
 
@@ -140,7 +140,7 @@ def browser_main(b, port):
         texts: [...document.querySelectorAll('#nation-grid button')].map(b => b.innerText.split('\\n')[0]),
         scenarios: [...document.querySelectorAll('#scenario-grid button')].length
     })""")
-    rec("mobile", "1870 시작 화면 국가 24개(신규 5개국 포함)", info["count"] == 24, info["count"])
+    rec("mobile", "1870 시작 화면 국가 30개(신규 6개국 포함)", info["count"] == 30, info["count"])
     for nm in ["Netherlands", "Sweden", "Portugal", "Greece", "Argentine"]:
         rec("mobile", f"1870 시작 화면에 {nm} 카드", any(nm in t for t in info["texts"]), info["texts"][-8:])
     pg.evaluate("""() => { const btns = [...document.querySelectorAll('#nation-grid button')]; const t = btns.find(b => b.innerText.includes('Netherlands')) || btns[btns.length-1]; if (t) t.scrollIntoView({block:'center'}); window.scrollBy(0, -40); }""")
@@ -158,7 +158,7 @@ def browser_main(b, port):
     rand_ok = pg.evaluate("""() => { let ok = true, seen = new Set(); for (let i = 0; i < 80; i++) { randomNation(); seen.add(state.nationId); if (!nationAvailableAt(state.nationId, state.scenarioYear)) ok = false; } return {ok, seen: [...seen]} }""")
     rec("mobile", "랜덤 선택: 1870 미등장 국가(폴란드·우크라이나 등) 제외", rand_ok["ok"] and not any(x in rand_ok["seen"] for x in ["poland", "ukraine", "vietnam", "indonesia", "south_africa"]), rand_ok["seen"][:12])
 
-    for yr, exp in [(1870, 24), (1945, 30), (1991, 31)]:
+    for yr, exp in [(1870, 30), (1945, 36), (1991, 37)]:
         cnt = pg.evaluate("""(yr) => { state.scenarioYear = yr; renderScenarioGrid(); renderNationGrid(); return [...document.querySelectorAll('#nation-grid button')].length; }""", yr)
         rec("mobile", f"{yr} 시나리오 선택 가능 국가 {exp}개", cnt == exp, cnt)
     pg.evaluate("() => { state.scenarioYear = 1870; renderScenarioGrid(); renderNationGrid(); }")
@@ -192,7 +192,7 @@ def browser_main(b, port):
         return {nations: svg.querySelectorAll('path.map-nation').length, labels, caps};
     }""")
     rec("pc", "1991 지도에 신규 국가 경로 반영(30개 이상)", mapinfo["nations"] >= 30, mapinfo["nations"])
-    for nm in ["Poland", "Netherlands", "Sweden", "Portugal", "Greece", "Vietnam", "Indonesia", "Argentina", "South Africa", "Ukraine"]:
+    for nm in ["Poland", "Netherlands", "Sweden", "Portugal", "Greece", "Vietnam", "Indonesia", "Argentina", "South Africa", "Ukraine", "Ethiopia", "Thailand", "Philippines", "Chile", "Finland", "New Zealand"]:
         rec("pc", f"지도 라벨에 '{nm}'", any(nm == l or nm in l for l in mapinfo["labels"]), [l for l in mapinfo["labels"] if nm[:3] in l][:2])
     rec("pc", "지도 수도 마커 30개 이상", mapinfo["caps"] >= 30, mapinfo["caps"])
     # label overlap check: bounding boxes of map labels
@@ -230,7 +230,7 @@ def browser_main(b, port):
     pc.evaluate("() => { state.scenarioYear = 1870; state.nationId = 'germany'; startGame(); }")
     pc.wait_for_timeout(200); close_modals(pc)
     m1870 = pc.evaluate("() => ({world: Object.keys(state.world).length, hasPoland: !!state.world.poland, labels: [...document.querySelectorAll('#world-map text.map-label')].map(t => t.textContent)})")
-    rec("pc", "1870 시작: 폴란드·우크라이나 미등장(시대 전)", (not m1870["hasPoland"]) and m1870["world"] == 23, m1870["world"])
+    rec("pc", "1870 시작: 폴란드·우크라이나 미등장(시대 전)", (not m1870["hasPoland"]) and m1870["world"] == 29, m1870["world"])
     rec("pc", "1870 지도 라벨에 미등장 국가 없음", not any(x in m1870["labels"] for x in ["Poland", "Ukraine", "Vietnam", "Indonesia"]), m1870["labels"])
     appear = pc.evaluate("""() => { const out = {}; state.year = 1917; state.month = 12; processNationAppearances(); out.p1917 = !!state.world.poland; state.year = 1918; state.month = 1; processNationAppearances(); out.p1918 = !!state.world.poland; state.year = 1944; processNationAppearances(); out.v1944 = !!state.world.vietnam; state.year = 1945; processNationAppearances(); out.v1945 = !!state.world.vietnam && !!state.world.indonesia; state.year = 1990; processNationAppearances(); out.u1990 = !!state.world.ukraine; state.year = 1991; processNationAppearances(); out.u1991 = !!state.world.ukraine; return out; }""")
     rec("pc", "연도 도래 시 신규 국가 등장(1918 폴란드/1945 베트남·인도네시아/1991 우크라이나)", (not appear["p1917"]) and appear["p1918"] and (not appear["v1944"]) and appear["v1945"] and (not appear["u1990"]) and appear["u1991"], appear)
