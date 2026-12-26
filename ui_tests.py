@@ -118,7 +118,7 @@ def main():
         # scenario 1945 -> 21 nations (north korea appears)
         pg.evaluate("() => { [...document.querySelectorAll('#scenario-grid button')].find(x=>x.innerText.startsWith('1945')).click(); }"); pg.wait_for_timeout(50)
         n45 = pg.locator('#nation-grid button').count()
-        rec('start', '1945 scenario 36 nations', n45 == 36, n45)  # 2026-12-25 37개국 확장(1945 등장 36개국)
+        rec('start', '1945 scenario 37 nations', n45 == 37, n45)  # 2026-12-26 40개국 확장(1945 등장 37개국)
         # load without save
         pg.locator('button[onclick="loadGame(true)"]').click(); pg.wait_for_timeout(120)
         em = pg.evaluate("() => ({vis: !document.getElementById('event-modal').classList.contains('hidden'), t: document.getElementById('event-title').innerText})")

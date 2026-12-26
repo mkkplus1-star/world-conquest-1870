@@ -1,0 +1,56 @@
+# itch.io 업로드 키트 — World War: Superpower 1870
+
+**라이브: https://mkkplus1-star.itch.io/world-war-superpower-1870** (2026-12-21 공개, Published · 2026-12-25 37개국 · 2026-12-26 40개국·현대 전쟁 업그레이드 빌드로 갱신: zip·커버·태그라인·설명)
+
+## 올린 것
+
+| 파일 | itch.io 화면에서 |
+|---|---|
+| `world-war-superpower-1870-itch.zip` (331KB) | Uploads → Game file (Kind: **HTML**, "This file will be played in the browser" 체크) |
+| `cover-630x500.png` (1260×1000) | Cover image |
+| `screenshots/desktop-01-start.png` | Screenshot 1 — 시작 화면 (6개 시점·40개국) |
+| `screenshots/desktop-02-game.png` | Screenshot 2 — 게임 플레이 (정밀 세계지도 + 4개 패널) |
+| `screenshots/desktop-03-diplomacy.png` | Screenshot 3 — Diplomacy & War |
+| `screenshots/mobile-02-game.png` | Screenshot 4 — 모바일 390×844 |
+
+## 업로드 설정
+
+- Title: `World War: Superpower 1870` · Project URL: `world-war-superpower-1870`
+- Kind of project: **HTML** · Release status: Released · Pricing: **$0 or donate**
+- Genre: **Strategy** · Tags(10): `historical, alternate-history, world-war-i, cold-war, singleplayer, grand-strategy, military, maps, world-war-ii, political`
+- Embed options: **Click to launch in fullscreen** · Mobile friendly 체크 · Scrollbars 체크 안 함
+- Community: Comments · Visibility: **Public** ("Disable new downloads & purchases" 체크 해제)
+- AI disclosure: **Yes** — Graphics, Text & Dialog, Code / Statement: `Original game created with Gemini (code, event text and illustration) under human direction; reviewed, tested and edited by the developer.`
+
+## 빌드 / 검증 (itch/index.html ← en/index.html)
+
+```bash
+python3 itch/build_itch.py      # itch/index.html + world-war-superpower-1870-itch.zip
+python3 itch/verify_itch.py     # 데스크톱 1280×800 · 모바일 390×844 → PASS (콘솔/페이지 에러 0, 외부 요청 0)
+python3 itch/shoot_cover.py     # cover-630x500.png 렌더
+```
+
+itch 빌드에서 바꾼 것(게임 로직·밸런스·localStorage 저장키 무변):
+- GA4(`googletagmanager`) 스크립트 제거, PWA head(manifest·`../icons`)·서비스워커(`sw.js`) 제거
+- canonical / hreflang / og:url·og:image / twitter:image / JSON-LD 제거
+- 상·하단 애드센스 자리(`#ad-top`·`#ad-bottom`)와 개발자 응원 바(`#support-bar`) 제거
+- 하단 사이트 내비(외부 포털·타 게임 링크·한국어 전환)와 시작 화면 한국어 전환 버튼 제거
+- 결과 공유 문구/카드의 웹 버전 링크(`mkkplus1-star.github.io/world-conquest-1870/en/`)는 유지
+
+## 증빙
+- `verify_itch.json` — 로컬 Playwright 검증 결과 (desktop/mobile PASS)
+- `evidence/ww1870-itch-live-game.png` — itch 라이브 iframe에서 게임 실행 화면
+- `evidence/ww1870-itch-live-page.png` — itch 공개 페이지(게임 실행 화면)
+
+
+## 2026-12-25 37개국 빌드 갱신 (완료)
+- 프로젝트 편집 페이지(`https://itch.io/game/edit/5689481`) → 새 zip `world-war-superpower-1870-itch.zip`(317,567B) 업로드(Success, 310kb) → `This file will be played in the browser` 체크 → Save.
+- 태그라인: `Lead 37 playable nations from 1870 through two World Wars and the Cold War to global hegemony by 2030.`
+- 설명: 37개국 목록(에티오피아·태국·필리핀·칠레·핀란드·뉴질랜드 추가), 국가별 이벤트 321종(251종 보강), 6 eras × 37 playable nations로 교체.
+- 라이브 확인: 공개 페이지 HTML에서 `37 playable nations` 7회·`321 nation-specific` 1회 검출.
+
+## 2026-12-26 40개국·현대 전쟁 빌드 갱신 (완료)
+- 새 zip `world-war-superpower-1870-itch.zip` (331,231B) 업로드 → `This file will be played in the browser` 체크 → Save.
+- 태그라인: `Lead 40 playable nations from 1870 through two World Wars and the Cold War to global hegemony by 2030.`
+- 설명: 40개국 목록(이라크·이스라엘·시리아 추가), 국가별 이벤트 382종, 현대 전쟁·테러 세계 이벤트(걸프전·9·11과 아프가니스탄 전쟁·이라크 전쟁·빈 라덴 사살과 아랍의 봄·크림반도 병합과 IS·카불 함락·러시아-우크라이나 전면 침공·이스라엘-하마스 전쟁) 반영, 6 eras × 40 playable nations.
+- 라이브 확인: 공개 페이지 HTML에서 `40 playable nations`·`382 nation-specific`·`Gulf War` 검출.

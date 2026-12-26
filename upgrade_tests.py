@@ -97,7 +97,7 @@ def static_checks():
         rec("static", f"구현 존재: {fn}", fn in s)
     for nid in ["poland", "netherlands", "sweden", "portugal", "greece", "vietnam", "indonesia", "argentina", "south_africa", "ukraine"]:
         rec("static", f"NATIONS/지도/도시/지형에 {nid}", (f"id: '{nid}'" in s) and (f"\n    {nid}: {{ d:" in s) and (f"\n    {nid}: [[" in s) and (f"\n    {nid}:{{lat:" in s))
-    rec("static", "meta 설명 37개국 반영", s.count("37개국") >= 2, s.count("37개국"))
+    rec("static", "meta 설명 40개국 반영", s.count("40개국") >= 2, s.count("40개국"))
     rec("static", "옛 21개국 문구 정리", ("21개국" not in s), s.count("21개국"))
 
 
@@ -139,7 +139,7 @@ def browser_main(b, port):
     rec("mobile", "랜덤 선택: 1870 미등장 국가(폴란드·우크라이나 등) 제외", rand_ok["ok"] and not any(x in rand_ok["seen"] for x in ["poland", "ukraine", "vietnam", "indonesia", "south_africa"]), rand_ok["seen"][:12])
 
     # 1945 시나리오 → 30개국, 1991 → 31개국
-    for yr, exp in [(1945, 36), (1991, 37)]:
+    for yr, exp in [(1945, 37), (1991, 40)]:
         cnt = pg.evaluate("""(yr) => { state.scenarioYear = yr; renderScenarioGrid(); renderNationGrid(); return [...document.querySelectorAll('#nation-grid button')].length; }""", yr)
         rec("mobile", f"{yr} 시나리오 선택 가능 국가 {exp}개", cnt == exp, cnt)
     pg.evaluate("() => { state.scenarioYear = 1870; renderScenarioGrid(); renderNationGrid(); }")

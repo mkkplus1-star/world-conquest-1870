@@ -34,7 +34,7 @@ def serve():
 def static_tests():
     s = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
     en = open(os.path.join(ROOT, "en", "index.html"), encoding="utf-8").read()
-    rec("static", "NATIONS 38항목 · 플레이 가능 37개국", s.count("{ id: '") >= 38 and "37개국" in s and "id: 'new_zealand'" in s)
+    rec("static", "NATIONS 41항목 · 플레이 가능 40개국", s.count("{ id: '") >= 41 and "40개국" in s and "id: 'new_zealand'" in s)
     for nid in NEW6:
         rec("static", f"신규 6개국 데이터 완비: {nid}", (f"id: '{nid}'" in s) and (f"\n    {nid}: {{ d:" in s) and (f"\n    {nid}: [[" in s) and (f"\n    {nid}:{{lat:" in s) and (f"{nid}:" in s.split("const TERRAIN_TAGS")[1][:1200]))
     rec("static", "P0-1 클라라 슈타인 조사 수정", "클라라 슈타인가" not in s and "클라라 슈타인이" in s)
@@ -42,7 +42,7 @@ def static_tests():
     rec("static", "P0-3 1929 뉴딜 표현 수정", "뉴딜 정책: 대규모" not in s and "대규모 공공사업과 금융 개혁" in s)
     rec("static", "P1 문구 반영(1911·1931·1933·1991·튀르키예)", all(x in s for x in ["공화국 수립이 선언되었습니다", "만주에 침입해 대륙 침략을 시작했습니다", "나치가 정권을 잡고 이탈리아·일본의 군국주의", "베를린 장벽 붕괴에 이어", "튀르키예 독립전쟁"]))
     rec("static", "옛 21개국·괄호 조사 잔존 0", ("21개국" not in s) and all(t not in s for t in ["이(가)", "을(를)", "은(는)"]))
-    rec("static", "영문판 비화이트리스트 한글 0", "37 playable nations" in en and "37-Nation" in en and "클라라 슈타인" not in en)
+    rec("static", "영문판 비화이트리스트 한글 0", "40 playable nations" in en and "40-Nation" in en and "클라라 슈타인" not in en)
 
 def browser_tests(b, port):
     url = f"http://127.0.0.1:{port}/index.html"
@@ -53,7 +53,7 @@ def browser_tests(b, port):
     pg.goto(url, wait_until="load"); pg.wait_for_timeout(400)
     meta = pg.evaluate("""() => ({nations: NATIONS.length, playable: NATIONS.filter(n=>!n.nonplayable).length, figs: FIGURE_EVENTS.length,
         ids: FIGURE_EVENTS.map(f=>f.id), n6: ['ethiopia','thailand','philippines','chile','finland','new_zealand'].map(id => ({id, figs: FIGURE_EVENTS.filter(f=>f.nation===id).length, era: !!ERA_PROFILES[1870][id], map: !!MAP_SHAPES[id]}))})""")
-    rec("data", "플레이 가능 37개국 · FIGURE_EVENTS 321건", meta["nations"] == 38 and meta["playable"] == 37 and meta["figs"] == 321, meta["figs"])
+    rec("data", "플레이 가능 40개국 · FIGURE_EVENTS 382건", meta["nations"] == 41 and meta["playable"] == 40 and meta["figs"] == 382, meta["figs"])
     rec("data", "FIGURE_EVENTS ID 중복 0", len(meta["ids"]) == len(set(meta["ids"])))
     rec("data", "신규 6개국: 인물 이벤트·ERA·지도", all(x["figs"] >= 13 and x["era"] and x["map"] for x in meta["n6"]), meta["n6"])
 
@@ -120,7 +120,7 @@ def browser_tests(b, port):
             cc = b.new_context(viewport={"width": w, "height": h}); p2 = cc.new_page()
             e2 = []; p2.on("pageerror", lambda e: e2.append(str(e)))
             p2.goto(f"http://127.0.0.1:{port}/{rel}", wait_until="load"); p2.wait_for_timeout(250)
-            for sy, need in [(1870, 30 if label == "ko" else 30), (1991, 38)]:
+            for sy, need in [(1870, 30 if label == "ko" else 30), (1991, 41)]:
                 p2.evaluate("(sy)=>{ window.showModal=function(){}; state.scenarioYear=sy; state.nationId='germany'; startGame(); state.modalOpen=false; }", sy)
                 p2.wait_for_timeout(180)
                 o = p2.evaluate(OVER)

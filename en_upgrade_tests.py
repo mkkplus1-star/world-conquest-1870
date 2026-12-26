@@ -112,9 +112,9 @@ def static_checks():
         rec("static", f"구현 존재: {fn[:44]}", fn in s)
     for nid in ["poland", "netherlands", "sweden", "portugal", "greece", "vietnam", "indonesia", "argentina", "south_africa", "ukraine"]:
         rec("static", f"NATIONS/지도/도시/지형에 {nid}", (f"id: '{nid}'" in s) and (f"\n    {nid}: {{ d:" in s) and (f"\n    {nid}: [[" in s) and (f"\n    {nid}:{{lat:" in s))
-    rec("static", "meta 설명 37 playable nations", "37 playable nations" in s and "37-Nation" in s, "37 playable nations" in s)
+    rec("static", "meta 설명 40 playable nations", "40 playable nations" in s and "40-Nation" in s, "40 playable nations" in s)
     rec("static", "옛 21-Nation·21 nations 문구 0건", ("21-Nation" not in s) and ("21 nations" not in s) and ("21개국" not in s))
-    rec("static", "JSON-LD 37개국 반영", ('"description": "Pick one of 37 playable nations' in s), True)
+    rec("static", "JSON-LD 40개국 반영", ('"description": "Pick one of 40 playable nations' in s), True)
     rec("static", "영문 SEO 보존(hreflang·og:image·GA4·애드센스·🇰🇷 전환)",
         all(x in s for x in ['hreflang="ko"', 'hreflang="en"', 'hreflang="x-default"',
                              'https://mkkplus1-star.github.io/world-conquest-1870/en/og-image.png',
@@ -158,7 +158,7 @@ def browser_main(b, port):
     rand_ok = pg.evaluate("""() => { let ok = true, seen = new Set(); for (let i = 0; i < 80; i++) { randomNation(); seen.add(state.nationId); if (!nationAvailableAt(state.nationId, state.scenarioYear)) ok = false; } return {ok, seen: [...seen]} }""")
     rec("mobile", "랜덤 선택: 1870 미등장 국가(폴란드·우크라이나 등) 제외", rand_ok["ok"] and not any(x in rand_ok["seen"] for x in ["poland", "ukraine", "vietnam", "indonesia", "south_africa"]), rand_ok["seen"][:12])
 
-    for yr, exp in [(1870, 30), (1945, 36), (1991, 37)]:
+    for yr, exp in [(1870, 30), (1945, 37), (1991, 40)]:
         cnt = pg.evaluate("""(yr) => { state.scenarioYear = yr; renderScenarioGrid(); renderNationGrid(); return [...document.querySelectorAll('#nation-grid button')].length; }""", yr)
         rec("mobile", f"{yr} 시나리오 선택 가능 국가 {exp}개", cnt == exp, cnt)
     pg.evaluate("() => { state.scenarioYear = 1870; renderScenarioGrid(); renderNationGrid(); }")

@@ -288,7 +288,7 @@ def transform_html(chunk):
 
 JSONLD_EN = ('<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", '
     '"name": "World War: Superpower 1870", "alternateName": "세계대전 : 슈퍼파워 1870", "url": "' + SITE_EN + '", '
-    '"description": "Pick one of 37 playable nations from 1870 through both World Wars and the Cold War to 2030 — Korea, Germany, the United States, Italy, the Ottomans, India, Brazil, Poland, Vietnam, Ethiopia, Thailand, Chile, Finland, New Zealand and more — and lead it to global hegemony. A free historical strategy game with policy, diplomacy, war and a detailed world map.", '
+    '"description": "Pick one of 40 playable nations from 1870 through both World Wars and the Cold War to 2030 — Korea, Germany, the United States, Italy, the Ottomans, India, Brazil, Poland, Vietnam, Ethiopia, Thailand, Chile, Finland, New Zealand, Iraq, Israel, Syria and more — and lead it to global hegemony. A free historical strategy game with policy, diplomacy, war and a detailed world map.", '
     '"image": "' + SITE_EN + 'og-image.png", "inLanguage": "en-US", '
     '"genre": ["Historical Simulation", "Strategy", "Alternate History"], "applicationCategory": "Game", "operatingSystem": "Web", '
     '"playMode": "SinglePlayer", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, '
@@ -335,7 +335,7 @@ def main():
     rep('<meta name="twitter:image" content="' + SITE_KO + 'og-image.png" />',
         '<meta name="twitter:image" content="' + SITE_EN + 'og-image.png" />', 1, 'twitter:image')
     rep('<title>World War: Superpower 1870</title>',
-        '<title>World War: Superpower 1870 — Free 37-Nation Strategy Game</title>', 1, 'title')
+        '<title>World War: Superpower 1870 — Free 40-Nation Strategy Game</title>', 1, 'title')
     rep('<meta property="og:title" content="World War: Superpower 1870" />',
         '<meta property="og:title" content="World War: Superpower 1870 — Free Strategy Game" />', 1, 'og:title')
     rep('<meta name="twitter:title" content="World War: Superpower 1870" />',
@@ -380,10 +380,17 @@ def main():
         "label:[286,100], fs:17, color:'#38bdf8', short:'United Kingdom', leader:[451.9,109.9]", 1, 'map label uk')
     rep("label:[542,86], fs:14, color:'#e11d48', short:'Poland', leader:[511.1,118.2]",
         "label:[586,86], fs:14, color:'#e11d48', short:'Poland', leader:[511.1,118.2]", 1, 'map label poland')
-    rep("label:[720,264], fs:12, color:'#dc2626', short:'Vietnam', leader:[758.3,242.7]",
-        "label:[764,264], fs:12, color:'#dc2626', short:'Vietnam', leader:[758.3,242.7]", 1, 'map label vietnam')
+    rep("label:[720,281], fs:12, color:'#dc2626', short:'Vietnam', leader:[758.3,242.7]",
+        "label:[764,281], fs:12, color:'#dc2626', short:'Vietnam', leader:[758.3,242.7]", 1, 'map label vietnam')
     rep("label:[668,224], fs:11, color:'#f43f5e', short:'Thailand', leader:[737.5,242.7]",
         "label:[622,200], fs:11, color:'#f43f5e', short:'Thailand', leader:[737.5,242.7]", 1, 'map label thailand')
+    # 2026-12-26 신규 중동 3개국: 영문 라벨이 길어 기존 라벨과 겹치지 않는 빈 자리로 옮긴다
+    rep("label:[614,206], fs:11, color:'#d97706', short:'Iraq', leader:[580.6,181.3]",
+        "label:[668,170], fs:11, color:'#d97706', short:'Iraq', leader:[580.6,181.3]", 1, 'map label iraq')
+    rep("label:[468,214], fs:10, color:'#38bdf8', short:'Israel', leader:[555.3,185.3]",
+        "label:[679,223], fs:10, color:'#38bdf8', short:'Israel', leader:[555.3,185.3]", 1, 'map label israel')
+    rep("label:[557,191], fs:11, color:'#a78bfa', short:'Syria', leader:[563.9,174.7]",
+        "label:[560,134], fs:11, color:'#a78bfa', short:'Syria', leader:[563.9,174.7]", 1, 'map label syria')
     #    and anchor leader lines to the real English text width (0.34 per char instead of Korean 0.52)
     rep("shortLabel.length * (sh.fs||19) * 0.52", "shortLabel.length * (sh.fs||19) * 0.34", 1, 'map leader half')
 
