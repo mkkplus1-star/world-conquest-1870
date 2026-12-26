@@ -54,3 +54,8 @@ itch 빌드에서 바꾼 것(게임 로직·밸런스·localStorage 저장키 �
 - 태그라인: `Lead 40 playable nations from 1870 through two World Wars and the Cold War to global hegemony by 2030.`
 - 설명: 40개국 목록(이라크·이스라엘·시리아 추가), 국가별 이벤트 382종, 현대 전쟁·테러 세계 이벤트(걸프전·9·11과 아프가니스탄 전쟁·이라크 전쟁·빈 라덴 사살과 아랍의 봄·크림반도 병합과 IS·카불 함락·러시아-우크라이나 전면 침공·이스라엘-하마스 전쟁) 반영, 6 eras × 40 playable nations.
 - 라이브 확인(2026-12-26 10:02 KST): 공개 페이지 HTML(`evidence/itch_live_40nations.html`)에서 `40 playable nations` 6회·`382 nation-specific` 1회·`Gulf War` 1회·`Iraq, Israel or Syria` 검출, `37 playable`·`321 nation` 0회. 업로드 zip `world-war-superpower-1870-itch.zip` Success 323kb(331,231B), `This file will be played in the browser` 체크, `Saved` 확인.
+
+## 2026-12-26 대체역사 동적 조건 엔진 빌드 갱신 (완료)
+- 새 zip `world-war-superpower-1870-itch.zip` (340,759B, 333kb) 업로드 → `This file will be played in the browser` 체크 → Save (`Saved` 확인). 업로드 시각 Today at 10:46 AM.
+- 라이브 확인(2026-12-26 10:50 KST): 공개 페이지 `Run game` → iframe `https://html-classic.itch.zone/html/21942124/index.html?v=1798249685` 응답(1,254,368B)에서 `computeAltHistoryScore` 2회 · `Basis: ` · `Alt-history triggered` 검출 (`work/wc-alt-20261226/itch_live_index.html`).
+- 바뀐 것: 대체역사 37종 발동 확률이 긴장도·국력비·경제·안정도·외교·전쟁·동맹 조건 계산(5~95%)이고 팝업·연대기에 `Basis: … → NN%` 표시. 설명·태그라인·커버는 변경 없음(40개국 그대로).
