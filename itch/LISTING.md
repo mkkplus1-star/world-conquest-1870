@@ -63,3 +63,5 @@ itch 빌드에서 바꾼 것(게임 로직·밸런스·localStorage 저장키 �
 ## 2026-12-26 대체역사 확률 하향·조건 문턱 상향 빌드 갱신 (완료)
 - 새 zip `world-war-superpower-1870-itch.zip` (341,831 B) 업로드 → `This file will be played in the browser` 체크 → Save (`Saved` 확인).
 - 바뀐 것: 대체역사 엔진 2차 조정 — 기본 30%→**12%**, 범위 5~95%→**3~85%**, 조건 문턱 상향(긴장 20 이하/75 이상, 외교 65 이상, 우호 +55 이상, 전력 1.55배, 안정 80 이상, 산업·경제 90 이상). 설명·태그라인·커버·게임 규칙 나머지는 변경 없음(40개국 그대로).
+- 업로드: 12:26 PM Success, **334kb** (`world-war-superpower-1870-itch.zip` 341,831B), `This file will be played in the browser` 체크, Save `Saved` 확인.
+- 라이브 확인(2026-12-26 12:30 KST): 공개 페이지 `Run game` → iframe `https://html-classic.itch.zone/html/21945589/index.html?v=1798255609`(1,259,254B)에서 `base: 12, min: 3, max: 85` · `Math.max(hi, 55)` · `strong.includes(x.label)` 검출(`work/wc-alt-1226-rebalance/itch_live_index.html`).
