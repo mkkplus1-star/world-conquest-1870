@@ -442,6 +442,9 @@ def binding_tests(b, url):
     pg.goto(url, wait_until="load"); pg.wait_for_timeout(300)
     start(pg, 1945, "korea")
     pg.evaluate("""() => { state.year = 1950; state.koreaDivided = true; state.koreaUnifiedBy = null;
+      // 2026-12-27 동적 시점 엔진: 이 검증은 대체역사 근거 태그만 보므로 1950 발동 시점을 정시로 고정한다
+      state.timingPlan = { '1950': { key: '1950', y: 1950, m: 6, baseY: 1950, baseM: 6, shift: 0, tag: '', label: '테스트 고정', at: { y: 1950, m: 6 } } };
+      EVENTS.forEach(e => { if (e.year < 1950) state.triggeredEvents.add(e.key || e.year); });
       if (state.world.north_korea) { state.world.north_korea.status = 'independent'; state.world.north_korea.owner = null; } }""")
     pg.evaluate(FORCE_MONTH_JS, [6, 0.001, {"tension":15, "stats": STATS_DIP(55, army=30, navy=15, ind=25), "rel": {"north_korea": 35}}])
     pg.wait_for_timeout(180)

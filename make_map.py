@@ -80,6 +80,8 @@ COUNTRIES = {
     'iraq':        ('368', None),
     'israel':      ('376', None),
     'syria':       ('760', None),
+    # 2026-12-27 신규 국가 (40 → 41개국)
+    'afghanistan': ('004', None),
 }
 
 # 게임 국가별 색·약칭은 기존 MAP_SHAPES 그대로 유지한다.
@@ -93,6 +95,7 @@ COLORS = {
     'vietnam': '#dc2626', 'indonesia': '#d946ef', 'argentina': '#67e8f9', 'south_africa': '#a3e635', 'ukraine': '#facc15',
     'ethiopia': '#22c55e', 'thailand': '#f43f5e', 'philippines': '#0ea5e9', 'chile': '#ef4444', 'finland': '#60a5fa', 'new_zealand': '#14b8a6',
     'iraq': '#d97706', 'israel': '#38bdf8', 'syria': '#a78bfa',
+    'afghanistan': '#7c3aed',
 }
 SHORTS = {
     'usa': '미국', 'uk': '영국', 'france': '프랑스', 'germany': '독일', 'russia': '러시아', 'china': '중국',
@@ -103,6 +106,7 @@ SHORTS = {
     'vietnam': '베트남', 'indonesia': '인도네시아', 'argentina': '아르헨티나', 'south_africa': '남아공', 'ukraine': '우크라이나',
     'ethiopia': '에티오피아', 'thailand': '태국', 'philippines': '필리핀', 'chile': '칠레', 'finland': '핀란드', 'new_zealand': '뉴질랜드',
     'iraq': '이라크', 'israel': '이스라엘', 'syria': '시리아',
+    'afghanistan': '아프가니스탄',
 }
 
 # 라벨 위치(label = SVG 좌표계 x,y 기준선) · 글자 크기 · 지시선 끝점(경도,위도)
@@ -151,6 +155,8 @@ LABELS = {
     'iraq':        {'label': (614, 206), 'fs': 11, 'leader': (44.0, 33.0)},
     'israel':      {'label': (468, 214), 'fs': 10, 'leader': (34.9, 31.8)},
     'syria':       {'label': (557, 191), 'fs': 11, 'leader': (38.0, 35.0)},
+    # 2026-12-27 신규 국가 라벨 — 중앙아시아·남아시아 사이, 지시선으로 카불 북동쪽에 연결
+    'afghanistan': {'label': (706, 174), 'fs': 10, 'leader': (66.0, 34.0)},
 }
 
 # 도시 좌표(이름, 경도, 위도) — 첫 번째가 수도(★). 기존 MAP_CITIES와 같은 이름·순서.
@@ -196,6 +202,7 @@ CITIES = {
     'iraq': [('바그다드', 44.36, 33.32), ('바스라', 47.78, 30.51), ('모술', 43.13, 36.34), ('아르빌', 44.01, 36.19)],
     'israel': [('예루살렘', 35.22, 31.78), ('텔아비브', 34.78, 32.09), ('하이파', 34.99, 32.79), ('베어셰바', 34.79, 31.25)],
     'syria': [('다마스쿠스', 36.29, 33.51), ('알레포', 37.13, 36.20), ('홈스', 36.71, 34.73), ('라타키아', 35.79, 35.53)],
+    'afghanistan': [('카불', 69.21, 34.56), ('칸다하르', 65.71, 31.61), ('헤라트', 62.20, 34.35), ('마자르이샤리프', 67.11, 36.71)],
 }
 
 # 배경 육지(비플레이 지역) 묶음 라벨: 대륙별로 path 문자열을 나눠 넣는다 (진단·유지보수용).
@@ -447,7 +454,7 @@ def build(html):
     for d in continents:
         out.append('    %s,' % js_str(d))
     out.append('];')
-    out.append("const SEA_NAMES = { germany:'북해', uk:'영국 해협', france:'지중해', russia:'발트해·태평양', usa:'대서양·태평양', japan:'동해', korea:'황해·동해', north_korea:'황해·동해', china:'남중국해', taiwan:'대만 해협', italy:'지중해', ottoman:'에게해·흑해', austria:'아드리아해', spain:'지중해·대서양', india:'인도양', brazil:'대서양', canada:'북대서양·북극해', australia:'태평양·인도양', iran:'페르시아만', saudi:'홍해·페르시아만', egypt:'지중해·홍해', mexico:'태평양·멕시코만', poland:'발트해', netherlands:'북해', sweden:'발트해', portugal:'대서양', greece:'에게해·지중해', vietnam:'남중국해', indonesia:'자바해·인도양', argentina:'남대서양', south_africa:'희망봉·인도양', ukraine:'흑해', ethiopia:'홍해·아덴만', thailand:'남중국해·안다만해', philippines:'필리핀해·남중국해', chile:'태평양·남극해', finland:'발트해', new_zealand:'태즈먼해·태평양', iraq:'페르시아만', israel:'지중해·홍해', syria:'지중해' };")
+    out.append("const SEA_NAMES = { germany:'북해', uk:'영국 해협', france:'지중해', russia:'발트해·태평양', usa:'대서양·태평양', japan:'동해', korea:'황해·동해', north_korea:'황해·동해', china:'남중국해', taiwan:'대만 해협', italy:'지중해', ottoman:'에게해·흑해', austria:'아드리아해', spain:'지중해·대서양', india:'인도양', brazil:'대서양', canada:'북대서양·북극해', australia:'태평양·인도양', iran:'페르시아만', saudi:'홍해·페르시아만', egypt:'지중해·홍해', mexico:'태평양·멕시코만', poland:'발트해', netherlands:'북해', sweden:'발트해', portugal:'대서양', greece:'에게해·지중해', vietnam:'남중국해', indonesia:'자바해·인도양', argentina:'남대서양', south_africa:'희망봉·인도양', ukraine:'흑해', ethiopia:'홍해·아덴만', thailand:'남중국해·안다만해', philippines:'필리핀해·남중국해', chile:'태평양·남극해', finland:'발트해', new_zealand:'태즈먼해·태평양', iraq:'페르시아만', israel:'지중해·홍해', syria:'지중해', afghanistan:'내륙국 · 산악 보급로' };")
 
     block = '\n'.join(out) + '\n'
     return block, shapes, continents

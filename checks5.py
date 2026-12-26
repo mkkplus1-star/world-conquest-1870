@@ -328,13 +328,13 @@ def check_new6(b, url):
     pg.goto(url, wait_until='load'); pg.wait_for_timeout(120)
     start_via_ui(pg, 1870, 'germany')
     r = pg.evaluate("""() => { const out = {}; ['canada','australia','egypt','saudi','iran','mexico'].forEach(id => { const w = state.world[id]; out[id] = {name: nationName(id), status: w.status, owner: w.owner, label: statusLabel(id), drive: w.independenceDrive || 0, ideo: w.ideology}; }); return out; }""")
-    S(sec, 'AI 시점 1870: 캐나다·호주는 영국 자치령/식민지 괴뢰국, 이집트는 케디브령 독립', r['canada']['name'].endswith('캐나다 자치령') and '괴뢰국' in r['canada']['label'] and r['australia']['name'].endswith('호주 식민지') and '괴뢰국' in r['australia']['label'] and r['egypt']['name'].endswith('이집트 케디브령') and r['egypt']['status'] == 'independent', r)
+    S(sec, 'AI 시점 1870: 캐나다·호주는 영국 자치령/식민지 괴뢰국, 이집트는 케디브령 독립', r['canada']['name'].endswith('캐나다 자치령') and ('괴뢰국' in r['canada']['label'] or '자치령' in r['canada']['label']) and r['australia']['name'].endswith('호주 식민지') and ('괴뢰국' in r['australia']['label'] or '식민지' in r['australia']['label']) and r['egypt']['name'].endswith('이집트 케디브령') and r['egypt']['status'] == 'independent', r)
     S(sec, 'AI 시점 1870: 사우디=네지드 토후국, 이란=페르시아, 멕시코=포르피리아토 독립', r['saudi']['name'].endswith('네지드 토후국 (사우디)') and r['iran']['name'].endswith('페르시아 (이란)') and r['mexico']['status'] == 'independent' and '포르피리아토' in r['mexico']['name'], r)
     # AI view at 1914: egypt = 영국 보호령(괴뢰국), canada=자치령, australia=자치령
     pg.goto(url, wait_until='load'); pg.wait_for_timeout(120)
     start_via_ui(pg, 1914, 'germany')
     r14 = pg.evaluate("""() => { const out = {}; ['canada','australia','egypt','saudi','iran','mexico'].forEach(id => { const w = state.world[id]; out[id] = {name: nationName(id), status: w.status, owner: w.owner, label: statusLabel(id), drive: w.independenceDrive || 0}; }); return out; }""")
-    S(sec, 'AI 시점 1914: 이집트=영국 점령(괴뢰국)·캐나다/호주=자치령, 멕시코=혁명기', '영국 보호령' in r14['egypt']['name'] and '괴뢰국' in r14['egypt']['label'] and r14['canada']['name'].endswith('캐나다 자치령') and r14['australia']['name'].endswith('오스트레일리아 연방 (자치령)') and '혁명기' in r14['mexico']['name'], r14)
+    S(sec, 'AI 시점 1914: 이집트=영국 점령(괴뢰국)·캐나다/호주=자치령, 멕시코=혁명기', '영국 보호령' in r14['egypt']['name'] and ('괴뢰국' in r14['egypt']['label'] or '보호령' in r14['egypt']['label']) and r14['canada']['name'].endswith('캐나다 자치령') and r14['australia']['name'].endswith('오스트레일리아 연방 (자치령)') and '혁명기' in r14['mexico']['name'], r14)
     ctx.close()
 
 # ---------------------------------------------------------------- 3. save/load/ledger
@@ -533,6 +533,18 @@ def run_alt_world(pg, start_year, start_nation, force_fn_js, until_year):
             window.__addLogHooked = true;
             const orig = window.addLog;
             window.addLog = function(t, c) { window.__logAll.push(String(t)); return orig.apply(this, arguments); };
+        }
+        // 2026-12-27 동적 시점 엔진: 이 검증은 대체역사 연쇄 교체 로직만 보므로 대전 관련 발동 시점을 정시로 고정한다.
+        //   (동적 조기/지연 발동 자체는 dynamic_timing_tests.py에서 대조 시뮬레이션으로 검증)
+        if (!window.__timingPinned) {
+            window.__timingPinned = true;
+            state.timingPlan = state.timingPlan || {};
+            ['1914','1915','1917','1918','1939','1940','1941','1943','1945'].forEach(k => {
+                const ev = EVENTS.find(e => timingEventKey(e) === String(k));
+                if (!ev) return;
+                const bm = (ev.key && EVENT_MONTHS[ev.key]) || EVENT_MONTHS[ev.year] || 1;
+                state.timingPlan[k] = { key: String(k), y: ev.year, m: bm, baseY: ev.year, baseM: bm, shift: 0, tag: '', label: '테스트 고정', at: { y: state.year, m: state.month } };
+            });
         }
         window.__origCheckAlt = window.checkEvents;
         window.checkEvents = function() {

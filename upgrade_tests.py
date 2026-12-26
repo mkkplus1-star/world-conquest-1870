@@ -97,7 +97,7 @@ def static_checks():
         rec("static", f"구현 존재: {fn}", fn in s)
     for nid in ["poland", "netherlands", "sweden", "portugal", "greece", "vietnam", "indonesia", "argentina", "south_africa", "ukraine"]:
         rec("static", f"NATIONS/지도/도시/지형에 {nid}", (f"id: '{nid}'" in s) and (f"\n    {nid}: {{ d:" in s) and (f"\n    {nid}: [[" in s) and (f"\n    {nid}:{{lat:" in s))
-    rec("static", "meta 설명 40개국 반영", s.count("40개국") >= 2, s.count("40개국"))
+    rec("static", "meta 설명 41개국 반영", s.count("41개국") >= 2, s.count("41개국"))
     rec("static", "옛 21개국 문구 정리", ("21개국" not in s), s.count("21개국"))
 
 
@@ -116,7 +116,7 @@ def browser_main(b, port):
         texts: [...document.querySelectorAll('#nation-grid button')].map(b => b.innerText.split('\\n')[0]),
         scenarios: [...document.querySelectorAll('#scenario-grid button')].length
     })""")
-    rec("mobile", "1870 시작 화면 국가 30개(신규 6개국 포함)", info["count"] == 30, info["count"])
+    rec("mobile", "1870 시작 화면 국가 32개(아프가니스탄 포함 · 우크라이나 1870 개방)", info["count"] == 32, info["count"])
     for nm in ["네덜란드", "스웨덴", "포르투갈", "그리스", "아르헨티나", "에티오피아", "시암", "필리핀", "칠레", "핀란드", "뉴질랜드"]:
         rec("mobile", f"1870 시작 화면에 {nm} 카드", any(nm in t for t in info["texts"]), info["texts"][-8:])
     # 스크린샷: 신규 국가 카드가 보이도록 스크롤
@@ -136,10 +136,10 @@ def browser_main(b, port):
     rec("mobile", "신규 국가(스웨덴) 카드 클릭 선택", sel["id"] == "sweden" and "스웨덴" in (sel["active"] or ""), sel)
     # 랜덤 선택은 1870 등장 가능 국가만
     rand_ok = pg.evaluate("""() => { let ok = true, seen = new Set(); for (let i = 0; i < 60; i++) { randomNation(); seen.add(state.nationId); if (!nationAvailableAt(state.nationId, state.scenarioYear)) ok = false; } return {ok, seen: [...seen]} }""")
-    rec("mobile", "랜덤 선택: 1870 미등장 국가(폴란드·우크라이나 등) 제외", rand_ok["ok"] and not any(x in rand_ok["seen"] for x in ["poland", "ukraine", "vietnam", "indonesia", "south_africa"]), rand_ok["seen"][:12])
+    rec("mobile", "랜덤 선택: 1870 미등장 국가(폴란드·베트남 등) 제외 · 우크라이나는 1870 등장", rand_ok["ok"] and not any(x in rand_ok["seen"] for x in ["poland", "vietnam", "indonesia", "south_africa"]), rand_ok["seen"][:12])
 
     # 1945 시나리오 → 30개국, 1991 → 31개국
-    for yr, exp in [(1945, 37), (1991, 40)]:
+    for yr, exp in [(1945, 39), (1991, 41)]:
         cnt = pg.evaluate("""(yr) => { state.scenarioYear = yr; renderScenarioGrid(); renderNationGrid(); return [...document.querySelectorAll('#nation-grid button')].length; }""", yr)
         rec("mobile", f"{yr} 시나리오 선택 가능 국가 {exp}개", cnt == exp, cnt)
     pg.evaluate("() => { state.scenarioYear = 1870; renderScenarioGrid(); renderNationGrid(); }")
@@ -184,12 +184,12 @@ def browser_main(b, port):
     # 1870으로 돌아가 지도에서 미등장 국가는 지도에만 배경으로 그려지는지 확인
     pc.evaluate("() => { state.scenarioYear = 1870; state.nationId = 'germany'; startGame(); }")
     pc.wait_for_timeout(200); close_modals(pc)
-    m1870 = pc.evaluate("() => ({world: Object.keys(state.world).length, hasPoland: !!state.world.poland, labels: [...document.querySelectorAll('#world-map text.map-label')].map(t => t.textContent)})")
-    rec("pc", "1870 시작: 폴란드·우크라이나 미등장(시대 전)", (not m1870["hasPoland"]) and m1870["world"] == 29, m1870["world"])
-    rec("pc", "1870 지도 라벨에 미등장 국가(폴란드/우크라이나) 없음", not any(x in m1870["labels"] for x in ["폴란드", "우크라이나"]), m1870["labels"])
+    m1870 = pc.evaluate("() => ({world: Object.keys(state.world).length, hasPoland: !!state.world.poland, hasUkraine: !!state.world.ukraine, hasAfg: !!state.world.afghanistan, labels: [...document.querySelectorAll('#world-map text.map-label')].map(t => t.textContent)})")
+    rec("pc", "1870 시작: 폴란드 미등장(1918 등장) · 우크라이나·아프가니스탄 등장 (31개국)", (not m1870["hasPoland"]) and m1870["hasUkraine"] and m1870["hasAfg"] and m1870["world"] == 31, m1870["world"])
+    rec("pc", "1870 지도 라벨에 폴란드 없음 · 우크라이나·아프가니스탄 있음", (not any("폴란드" in x for x in m1870["labels"])) and any("우크라이나" in x for x in m1870["labels"]) and any("아프가니스탄" in x for x in m1870["labels"]), [x for x in m1870["labels"] if any(k in x for k in ["폴란드","우크라이나","아프가니스탄"])])
     # 시대 등장: 1918 폴란드, 1945 베트남·인도네시아, 1991 우크라이나
     appear = pc.evaluate("""() => { const out = {}; state.year = 1917; state.month = 12; processNationAppearances(); out.p1917 = !!state.world.poland; state.year = 1918; state.month = 1; processNationAppearances(); out.p1918 = !!state.world.poland; state.year = 1944; processNationAppearances(); out.v1944 = !!state.world.vietnam; state.year = 1945; processNationAppearances(); out.v1945 = !!state.world.vietnam && !!state.world.indonesia; state.year = 1990; processNationAppearances(); out.u1990 = !!state.world.ukraine; state.year = 1991; processNationAppearances(); out.u1991 = !!state.world.ukraine; return out; }""")
-    rec("pc", "연도 도래 시 신규 국가 등장(1918 폴란드/1945 베트남·인도네시아/1991 우크라이나)", (not appear["p1917"]) and appear["p1918"] and (not appear["v1944"]) and appear["v1945"] and (not appear["u1990"]) and appear["u1991"], appear)
+    rec("pc", "연도 도래 시 신규 국가 등장(1918 폴란드/1945 베트남·인도네시아)", (not appear["p1917"]) and appear["p1918"] and (not appear["v1944"]) and appear["v1945"], appear)
 
     # PC 지도 스크린샷: 1991 전 세계 지도 + 신규 국가 라벨
     pc.evaluate("() => { state.scenarioYear = 1991; state.nationId = 'germany'; startGame(); }")

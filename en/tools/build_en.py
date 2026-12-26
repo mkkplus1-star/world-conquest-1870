@@ -288,7 +288,7 @@ def transform_html(chunk):
 
 JSONLD_EN = ('<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", '
     '"name": "World War: Superpower 1870", "alternateName": "세계대전 : 슈퍼파워 1870", "url": "' + SITE_EN + '", '
-    '"description": "Pick one of 40 playable nations from 1870 through both World Wars and the Cold War to 2030 — Korea, Germany, the United States, Italy, the Ottomans, India, Brazil, Poland, Vietnam, Ethiopia, Thailand, Chile, Finland, New Zealand, Iraq, Israel, Syria and more — and lead it to global hegemony. A free historical strategy game with policy, diplomacy, war and a detailed world map.", '
+    '"description": "Pick one of 41 playable nations from 1870 through both World Wars and the Cold War to 2030 — Korea, Germany, the United States, Italy, the Ottomans, India, Brazil, Poland, Vietnam, Ethiopia, Thailand, Chile, Finland, New Zealand, Iraq, Israel, Syria, Ukraine, Afghanistan and more — and lead it to global hegemony. A free historical strategy game with policy, diplomacy, war and a detailed world map.", '
     '"image": "' + SITE_EN + 'og-image.png", "inLanguage": "en-US", '
     '"genre": ["Historical Simulation", "Strategy", "Alternate History"], "applicationCategory": "Game", "operatingSystem": "Web", '
     '"playMode": "SinglePlayer", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, '
@@ -335,7 +335,7 @@ def main():
     rep('<meta name="twitter:image" content="' + SITE_KO + 'og-image.png" />',
         '<meta name="twitter:image" content="' + SITE_EN + 'og-image.png" />', 1, 'twitter:image')
     rep('<title>World War: Superpower 1870</title>',
-        '<title>World War: Superpower 1870 — Free 40-Nation Strategy Game</title>', 1, 'title')
+        '<title>World War: Superpower 1870 — Free 41-Nation Strategy Game</title>', 1, 'title')
     rep('<meta property="og:title" content="World War: Superpower 1870" />',
         '<meta property="og:title" content="World War: Superpower 1870 — Free Strategy Game" />', 1, 'og:title')
     rep('<meta name="twitter:title" content="World War: Superpower 1870" />',
@@ -391,6 +391,9 @@ def main():
         "label:[679,223], fs:10, color:'#38bdf8', short:'Israel', leader:[555.3,185.3]", 1, 'map label israel')
     rep("label:[557,191], fs:11, color:'#a78bfa', short:'Syria', leader:[563.9,174.7]",
         "label:[560,134], fs:11, color:'#a78bfa', short:'Syria', leader:[563.9,174.7]", 1, 'map label syria')
+    # 2026-12-27: 아프가니스탄(신규) — 영문 라벨이 길어 이라크 라벨과 겹치므로 위쪽 빈 자리로
+    rep("label:[706,174], fs:10, color:'#7c3aed', short:'Afghanistan', leader:[641.7,178]",
+        "label:[693,100], fs:10, color:'#7c3aed', short:'Afghanistan', leader:[641.7,178]", 1, 'map label afghanistan')
     #    and anchor leader lines to the real English text width (0.34 per char instead of Korean 0.52)
     rep("shortLabel.length * (sh.fs||19) * 0.52", "shortLabel.length * (sh.fs||19) * 0.34", 1, 'map leader half')
 

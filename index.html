@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>세계대전 : 슈퍼파워 1870</title>
-    <meta name="description" content="1870년 조선·독일·미국·이탈리아·오스만·인도·브라질 등 40개국(시대별 선택 가능) 중 하나를 골라 1·2차 세계대전과 냉전을 넘어 2030년 세계 패권국까지 키우는 무료 웹게임. 정책·외교·전쟁·정밀 세계지도로 지휘하는 역사 시뮬레이션." />
+    <meta name="description" content="1870년 조선·독일·미국·이탈리아·오스만·인도·브라질 등 41개국(시대별 선택 가능) 중 하나를 골라 1·2차 세계대전과 냉전을 넘어 2030년 세계 패권국까지 키우는 무료 웹게임. 정책·외교·전쟁·정밀 세계지도로 지휘하는 역사 시뮬레이션." />
     <meta name="keywords" content="세계대전, 슈퍼파워 1870, 세계정복 시뮬레이터, 역사 시뮬레이션, 대체역사, 전략 게임, 무료 웹게임, 세계지도, 1870, 1차 세계대전, 2차 세계대전, 냉전, 국가 육성, 오스만 제국, 독일 제국, 대한제국, 청나라" />
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
     <link rel="canonical" href="https://mkkplus1-star.github.io/world-conquest-1870/" />
@@ -26,7 +26,7 @@
     <meta name="twitter:title" content="세계대전 : 슈퍼파워 1870" />
     <meta name="twitter:description" content="1870~2030년 정책·외교·전쟁으로 세계패권을 노리는 국가 육성 시뮬레이션" />
     <meta name="twitter:image" content="https://mkkplus1-star.github.io/world-conquest-1870/og-image.png" />
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "세계대전 : 슈퍼파워 1870", "url": "https://mkkplus1-star.github.io/world-conquest-1870/", "description": "1870년 조선·독일·미국·이탈리아·오스만 등 40개국 중 하나를 골라 1·2차 세계대전과 냉전을 넘어 2030년 세계 패권국까지 키우는 역사 시뮬레이션 게임.", "image": "https://mkkplus1-star.github.io/world-conquest-1870/og-image.png", "inLanguage": "ko-KR", "genre": ["역사 시뮬레이션", "전략", "대체역사"], "applicationCategory": "Game", "operatingSystem": "Web", "playMode": "SinglePlayer", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "케미테크 웹툴", "url": "https://mkkplus1-star.github.io/"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "세계대전 : 슈퍼파워 1870", "url": "https://mkkplus1-star.github.io/world-conquest-1870/", "description": "1870년 조선·독일·미국·이탈리아·오스만 등 41개국 중 하나를 골라 1·2차 세계대전과 냉전을 넘어 2030년 세계 패권국까지 키우는 역사 시뮬레이션 게임.", "image": "https://mkkplus1-star.github.io/world-conquest-1870/og-image.png", "inLanguage": "ko-KR", "genre": ["역사 시뮬레이션", "전략", "대체역사"], "applicationCategory": "Game", "operatingSystem": "Web", "playMode": "SinglePlayer", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "케미테크 웹툴", "url": "https://mkkplus1-star.github.io/"}}</script>
 
     <!-- GA4: 방문·조회수 추적 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-NTSP6HP2P4"></script>
@@ -757,6 +757,7 @@ details.mini>summary{min-height:40px;display:flex;align-items:center;cursor:poin
             <h3 id="event-title" class="font-serif-kr text-xl font-bold text-white">이벤트 제목</h3>
             <p id="event-desc" class="text-sm text-slate-300 leading-relaxed whitespace-pre-line">이벤트 설명</p>
             <p id="event-basis" class="hidden text-[11px] text-sky-300 font-bold leading-snug"></p>
+            <p id="event-timing" class="hidden text-[11px] text-amber-300 font-bold leading-snug"></p>
             <div id="event-choices" class="space-y-2 pt-2"></div>
             <p id="event-hint" class="text-[11px] text-amber-300/90 font-bold"></p>
         </div>
@@ -851,7 +852,7 @@ const NATIONS = [
     { id: 'indonesia', region: '아시아', flag: '🇮🇩', name: '인도네시아', ideology: 'nonaligned', desc: '세계 최대의 섬나라. 석유와 인구, 인도양·태평양의 요충지로 부상하라.', civ: 2, mil: 2, mp: 3.5, stats: { army: 10, navy: 7, ind: 8, dip: 10 }, trait: '석유·자원 수입 +8% · 인력 성장', minYear: 1945 },
     { id: 'argentina', region: '아메리카', flag: '🇦🇷', name: '아르헨티나', ideology: 'nonaligned', desc: '팜파스의 곡창과 남미의 대서양 관문. 곡물 수출과 이민으로 대륙 강국을 노린다.', civ: 3, mil: 2, mp: 1.2, stats: { army: 10, navy: 7, ind: 9, dip: 11 }, trait: '곡물 수출 수입 +8% · 안정도 빠른 회복' },
     { id: 'south_africa', region: '아프리카', flag: '🇿🇦', name: '남아프리카', ideology: 'democratic', desc: '희망봉 항로의 광물 부국. 금·다이아몬드와 해군 거점으로 아프리카의 패권을 노린다.', civ: 2, mil: 1, mp: 0.5, stats: { army: 7, navy: 6, ind: 8, dip: 10 }, trait: '광물 수출 수입 +8% · 해공군 +5%', minYear: 1910 },
-    { id: 'ukraine', region: '유럽', flag: '🇺🇦', name: '우크라이나', ideology: 'nonaligned', desc: '흑해 북안의 곡창 지대. 소련 해체 뒤 독립해 흑해·동유럽의 강국을 노린다.', civ: 3, mil: 3, mp: 2.4, stats: { army: 15, navy: 5, ind: 12, dip: 10 }, trait: '곡창 지대 · 국내 국고 수익 +6% · 인력 성장', minYear: 1991 },
+    { id: 'ukraine', region: '유럽', flag: '🇺🇦', name: '우크라이나', ideology: 'nonaligned', desc: '흑해 북안의 곡창 지대. 제국과 소련의 지배를 넘어 독립한 흑해·동유럽의 강국을 노린다. 1870년부터 플레이 가능.', civ: 3, mil: 3, mp: 2.4, stats: { army: 15, navy: 5, ind: 12, dip: 10 }, trait: '곡창 지대 · 국내 국고 수익 +6% · 인력 성장' },
     // ===== 2026-12-25 신규 6개국 (31 → 37개국) =====
     { id: 'ethiopia', region: '아프리카', flag: '🇪🇹', name: '에티오피아 제국', ideology: 'nonaligned', desc: '고원의 고대 제국. 아도와에서 식민 침략을 꺾고 아프리카 외교 허브로 키운다.', civ: 2, mil: 3, mp: 1.5, stats: { army: 10, navy: 2, ind: 4, dip: 7 }, trait: '고원 방어 우세 · 국내 국고 수익 +6%' },
     { id: 'thailand', region: '아시아', flag: '🇹🇭', name: '시암 (태국)', ideology: 'nonaligned', desc: '열강 사이의 완충국. 외교와 근대화로 독립을 지키고 관광·제조 허브를 노린다.', civ: 3, mil: 2, mp: 1.2, stats: { army: 10, navy: 5, ind: 6, dip: 12 }, trait: '무역 수입 +10% · 외교 +2' },
@@ -862,19 +863,21 @@ const NATIONS = [
     // ===== 2026-12-26 신규 3개국 (37 → 40개국) =====
     { id: 'iraq', region: '아시아', flag: '🇮🇶', name: '이라크 왕국', ideology: 'nonaligned', desc: '메소포타미아의 두 강과 석유의 나라. 왕정과 공화국, 전쟁을 넘어 중동의 중심을 노린다.', civ: 2, mil: 3, mp: 1.2, stats: { army: 11, navy: 3, ind: 7, dip: 8 }, trait: '석유 수입 +12% · 사막 방어 우세', minYear: 1932 },
     { id: 'israel', region: '아시아', flag: '🇮🇱', name: '이스라엘', ideology: 'democratic', desc: '레반트의 작은 나라. 동원 예비군과 첨단 산업으로 적대국 사이에서 생존과 패권을 노린다.', civ: 3, mil: 4, mp: 0.55, stats: { army: 13, navy: 5, ind: 11, dip: 9 }, trait: '국내 국고 수익 +8% · 사막 방어 우세', minYear: 1948 },
-    { id: 'syria', region: '아시아', flag: '🇸🇾', name: '시리아', ideology: 'nonaligned', desc: '레반트의 교차로. 바트당과 군부, 내전을 넘어 아랍 민족주의의 중심을 노린다.', civ: 2, mil: 2, mp: 1.0, stats: { army: 10, navy: 3, ind: 6, dip: 8 }, trait: '국내 국고 수익 +6% · 사막 방어 우세', minYear: 1946 }
+    { id: 'syria', region: '아시아', flag: '🇸🇾', name: '시리아', ideology: 'nonaligned', desc: '레반트의 교차로. 바트당과 군부, 내전을 넘어 아랍 민족주의의 중심을 노린다.', civ: 2, mil: 2, mp: 1.0, stats: { army: 10, navy: 3, ind: 6, dip: 8 }, trait: '국내 국고 수익 +6% · 사막 방어 우세', minYear: 1946 },
+    // ===== 2026-12-27 신규 국가 (40 → 41개국) =====
+    { id: 'afghanistan', region: '아시아', flag: '🇦🇫', name: '아프가니스탄 토후국', ideology: 'nonaligned', desc: '힌두쿠시 산맥의 제국 무덤. 제국들의 침략을 꺾고 부족 연합을 하나로 묶어 중앙아시아·남아시아의 강국을 노린다.', civ: 1, mil: 3, mp: 1.2, stats: { army: 10, navy: 2, ind: 4, dip: 7 }, trait: '산악 방어 우세 · 국내 국고 수익 +6% · 인력 성장' }
 ];
 // ===== 시대별 국가 프로필 (C안: 전력 재설계) =====
 // [육군, 해공군, 산업, 외교, 민간공장, 군수공장, 인력] — 스탯·공장은 시나리오 배율을 곱하고, 인력은 시대 절대값이다.
 // 전 시대에 같은 순위를 강제하던 단일 스탯을 버리고, 시대 위상(1870 일본 하위·청의 규모, 1962 중국 육군 규모,
 // 1991 오스트리아·스페인 중견국화, 중국·인도 부상)을 시작 상태에 반영한다.
 const ERA_PROFILES = {
-    1870: { germany:[22,12,20,12,6,6,3.5], uk:[15,26,20,18,8,4,3.2], france:[19,15,16,16,6,5,3.2], russia:[21,9,11,12,4,5,7], usa:[11,14,24,15,10,3,3], japan:[9,8,8,11,3,3,2.5], korea:[7,4,6,10,2,1,1], china:[17,5,7,10,4,2,12], taiwan:[5,4,5,8,1,1,0.5], north_korea:[6,2,5,6,1,2,0.5], italy:[15,13,13,13,5,4,2.5], ottoman:[17,9,8,11,3,4,3], austria:[18,7,15,14,5,4,3.5], spain:[12,12,10,12,4,3,1.8], india:[15,5,9,10,4,2,10], brazil:[10,9,11,11,4,2,1.8], canada:[6,7,9,11,3,1,0.35], australia:[5,7,8,10,3,1,0.25], iran:[10,3,6,9,2,2,1.2], saudi:[5,1,3,8,1,1,0.35], egypt:[9,4,7,9,2,2,0.9], mexico:[10,4,9,10,3,2,1.1], poland:[6,3,6,9,2,2,1.2], netherlands:[8,12,12,13,4,2,0.6], sweden:[9,9,11,12,4,2,0.7], portugal:[8,8,8,11,3,2,0.6], greece:[8,6,7,11,2,2,0.5], vietnam:[8,2,4,7,1,2,1.0], indonesia:[6,4,4,7,1,1,1.5], argentina:[10,7,9,11,3,2,1.2], south_africa:[5,4,5,8,1,1,0.3], ukraine:[10,3,8,8,2,2,2.2], ethiopia:[10,2,4,7,2,2,1.5], thailand:[10,5,6,12,2,2,1.2], philippines:[8,4,5,7,1,1,1.0], chile:[10,8,8,10,3,2,1.0], finland:[6,3,6,8,3,1,0.6], new_zealand:[4,3,5,8,2,1,0.25], iraq:[8,2,4,6,1,2,1.0], israel:[5,1,4,5,1,1,0.2], syria:[7,1,4,6,1,1,0.8] },
-    1914: { germany:[24,18,24,12,7,8,4.5], uk:[16,28,22,18,8,5,4], france:[20,15,18,16,6,6,3.8], russia:[23,11,15,12,5,6,9], usa:[14,20,30,16,12,4,5], japan:[16,20,16,13,5,5,3.5], korea:[6,3,6,9,2,1,1.2], china:[18,6,10,11,5,3,14], taiwan:[5,4,5,8,1,1,0.6], north_korea:[6,2,5,6,1,2,0.6], italy:[16,16,15,13,5,4,3], ottoman:[17,9,10,11,3,4,3.5], austria:[19,8,17,14,6,5,4], spain:[12,12,12,12,4,3,2], india:[16,6,11,10,5,2,12], brazil:[11,10,13,11,5,2,2.5], canada:[8,9,13,12,4,2,0.55], australia:[7,9,11,11,4,2,0.4], iran:[11,3,7,9,2,2,1.4], saudi:[6,1,4,8,1,1,0.4], egypt:[10,4,8,10,2,2,1.1], mexico:[11,4,10,10,3,2,1.3], poland:[10,3,9,10,3,3,1.5], netherlands:[9,13,15,13,5,2,0.8], sweden:[11,12,16,12,5,2,0.8], portugal:[9,8,9,11,3,2,0.7], greece:[10,7,9,11,3,2,0.6], vietnam:[9,2,5,7,1,2,1.2], indonesia:[7,4,5,7,1,1,1.8], argentina:[12,9,13,12,5,3,2], south_africa:[7,6,9,10,2,1,0.5], ukraine:[12,4,11,9,3,3,2.8], ethiopia:[12,2,5,8,2,2,1.8], thailand:[11,6,8,13,3,2,1.4], philippines:[9,5,7,9,2,1,1.3], chile:[12,10,12,11,4,2,1.3], finland:[8,4,9,10,4,2,0.8], new_zealand:[6,5,8,11,3,1,0.4], iraq:[8,2,5,6,1,2,1.1], israel:[5,1,5,6,2,1,0.25], syria:[7,1,5,6,1,1,0.9] },
-    1936: { germany:[25,14,26,12,7,9,5], uk:[16,26,23,18,8,6,4.5], france:[21,16,20,16,7,6,4], russia:[26,13,24,13,7,8,10], usa:[15,22,34,17,13,5,7], japan:[19,22,20,13,6,7,4.5], korea:[6,3,7,9,2,1,1.5], china:[22,7,13,12,6,4,16], taiwan:[6,5,6,9,1,1,0.7], north_korea:[7,2,6,6,1,2,0.7], italy:[19,20,18,13,6,6,3.5], ottoman:[14,8,12,12,4,3,2], austria:[8,3,12,12,5,2,1.2], spain:[14,13,14,12,5,4,2.5], india:[17,7,14,11,6,3,14], brazil:[12,11,15,12,5,3,4], canada:[9,10,16,13,5,3,0.8], australia:[8,10,13,12,5,3,0.55], iran:[13,5,11,11,4,3,1.8], saudi:[8,2,7,10,2,1,0.6], egypt:[12,6,11,11,4,3,1.5], mexico:[12,6,13,12,5,3,1.8], poland:[16,5,14,12,4,4,2.4], netherlands:[10,11,17,13,5,2,0.9], sweden:[12,12,20,13,6,3,0.9], portugal:[10,7,11,11,4,2,0.9], greece:[12,8,11,12,3,3,0.8], vietnam:[10,2,6,8,2,2,1.4], indonesia:[8,5,6,8,2,1,2.2], argentina:[13,9,15,12,6,3,2.6], south_africa:[9,7,13,11,3,2,0.7], ukraine:[16,5,15,9,4,4,3.2], ethiopia:[14,2,6,9,2,3,2.2], thailand:[13,8,11,13,3,3,1.6], philippines:[10,6,9,11,2,2,1.7], chile:[13,11,15,13,4,3,1.7], finland:[14,6,14,12,5,3,0.9], new_zealand:[7,6,11,13,4,1,0.5], iraq:[12,4,8,8,2,3,1.5], israel:[6,2,8,8,3,2,0.35], syria:[10,3,7,7,2,2,1.2] },
-    1945: { germany:[10,5,14,10,5,2,4], uk:[16,24,24,18,8,6,5], france:[16,15,19,16,7,5,4.5], russia:[28,15,27,15,8,9,11], usa:[22,28,36,18,14,9,9], japan:[10,8,16,12,6,2,4], korea:[9,5,8,11,3,2,2], china:[24,8,15,13,7,5,18], taiwan:[7,6,7,10,2,2,0.8], north_korea:[11,3,7,8,2,4,1], italy:[13,13,16,13,6,3,4], ottoman:[15,9,14,13,5,4,2.5], austria:[7,2,11,12,5,1,1], spain:[14,13,15,12,5,4,3], india:[18,8,16,12,7,3,16], brazil:[13,12,17,13,6,3,5], canada:[13,14,20,14,7,5,1], australia:[12,14,17,13,6,5,0.65], iran:[14,6,13,12,5,3,2.2], saudi:[10,3,11,11,3,2,0.8], egypt:[13,7,13,12,5,3,1.9], mexico:[13,7,16,13,6,3,2.4], poland:[18,5,13,11,4,4,2.6], netherlands:[9,8,18,14,5,2,1.0], sweden:[13,13,24,14,7,3,1.0], portugal:[11,7,13,11,4,2,1.0], greece:[12,8,12,12,4,3,0.9], vietnam:[14,3,7,9,2,4,2.0], indonesia:[12,6,8,10,3,2,3.5], argentina:[13,9,17,12,6,3,3], south_africa:[11,8,16,12,4,2,0.9], ukraine:[18,5,16,10,4,4,3.0], ethiopia:[12,3,7,10,3,2,2.6], thailand:[12,7,11,12,3,3,1.9], philippines:[11,7,10,11,3,2,2.0], chile:[13,11,17,13,5,3,2.0], finland:[16,6,16,12,6,3,1.0], new_zealand:[9,9,14,14,5,2,0.7], iraq:[14,5,10,9,3,3,2.0], israel:[10,4,14,11,5,4,0.6], syria:[12,4,9,8,3,3,1.6] },
-    1962: { germany:[16,8,24,15,8,5,5.5], uk:[15,22,21,17,8,5,5], france:[18,16,20,16,7,5,5], russia:[20,14,22,16,9,7,13], usa:[16,24,30,18,14,7,12], japan:[12,14,22,15,8,3,6], korea:[13,8,13,13,5,4,3], china:[20,7,12,14,8,5,20], taiwan:[9,8,10,12,3,3,1.2], north_korea:[16,4,8,8,3,5,1.5], italy:[14,14,20,15,8,4,5], ottoman:[16,10,15,14,6,5,3.5], austria:[7,2,13,13,6,1,0.9], spain:[13,12,16,13,6,4,3.5], india:[16,8,16,14,8,4,18], brazil:[14,12,20,14,7,4,8], canada:[12,13,21,15,8,4,1.4], australia:[11,13,19,14,7,4,0.9], iran:[17,10,18,13,7,5,3.2], saudi:[13,7,17,12,5,3,1.2], egypt:[16,10,15,13,6,5,2.8], mexico:[14,8,19,14,7,4,3.8], poland:[16,7,17,12,5,5,3.2], netherlands:[10,10,24,15,7,3,1.3], sweden:[14,12,26,15,8,3,1.2], portugal:[12,8,16,12,5,3,1.2], greece:[14,10,17,13,5,4,1.1], vietnam:[20,5,10,11,4,5,3.2], indonesia:[18,9,12,12,4,4,5.5], argentina:[13,8,19,13,7,3,3.6], south_africa:[13,9,20,12,5,3,1.2], ukraine:[20,7,20,11,5,5,3.6], ethiopia:[14,4,10,12,3,3,3.2], thailand:[14,9,16,14,4,4,2.6], philippines:[12,8,14,13,4,3,3.0], chile:[14,11,20,14,6,3,2.7], finland:[12,6,22,14,7,2,1.2], new_zealand:[9,8,17,14,6,2,0.9], iraq:[16,8,16,11,5,5,3.2], israel:[20,12,22,14,8,8,1.4], syria:[15,7,14,10,4,4,2.6] },
-    1991: { germany:[16,10,26,16,9,4,7], uk:[14,18,20,17,9,5,5.5], france:[16,15,20,16,9,5,5.5], russia:[20,16,24,16,10,7,13], usa:[18,26,32,18,15,8,16], japan:[13,16,26,16,10,4,9], korea:[14,10,22,15,8,5,4.5], china:[20,11,20,15,10,6,34], taiwan:[11,11,18,14,7,4,1.4], north_korea:[16,5,9,8,3,6,2.2], italy:[15,15,22,15,9,4,5], ottoman:[18,12,18,14,7,5,5], austria:[8,2,16,14,7,1,0.8], spain:[14,14,19,14,8,4,3.5], india:[18,10,18,14,9,5,28], brazil:[15,13,22,14,8,4,12], canada:[11,12,23,16,9,4,2], australia:[11,13,21,15,8,4,1.4], iran:[20,12,18,12,7,6,5.5], saudi:[17,12,20,13,7,5,2.2], egypt:[18,12,18,14,7,5,5], mexico:[15,10,22,14,8,4,7], poland:[14,7,19,14,6,4,4], netherlands:[10,11,26,16,8,3,1.7], sweden:[13,11,26,16,8,3,1.4], portugal:[11,8,19,13,6,2,1.3], greece:[14,11,21,14,6,4,1.3], vietnam:[20,8,16,12,6,5,4.5], indonesia:[18,11,20,14,6,4,8], argentina:[13,8,21,14,8,3,4.4], south_africa:[13,10,22,14,7,3,1.7], ukraine:[20,7,19,11,5,5,3.8], ethiopia:[16,5,14,13,3,3,4.5], thailand:[16,11,24,15,5,4,3.8], philippines:[14,10,20,14,5,3,4.5], chile:[14,12,24,15,7,3,3.5], finland:[11,7,26,16,8,2,1.4], new_zealand:[10,9,21,16,7,2,1.2], iraq:[18,10,18,10,6,6,5.5], israel:[20,14,28,15,10,8,2.2], syria:[17,9,16,10,5,5,4.2] }
+    1870: { germany:[22,12,20,12,6,6,3.5], uk:[15,26,20,18,8,4,3.2], france:[19,15,16,16,6,5,3.2], russia:[21,9,11,12,4,5,7], usa:[11,14,24,15,10,3,3], japan:[9,8,8,11,3,3,2.5], korea:[7,4,6,10,2,1,1], china:[17,5,7,10,4,2,12], taiwan:[5,4,5,8,1,1,0.5], north_korea:[6,2,5,6,1,2,0.5], italy:[15,13,13,13,5,4,2.5], ottoman:[17,9,8,11,3,4,3], austria:[18,7,15,14,5,4,3.5], spain:[12,12,10,12,4,3,1.8], india:[15,5,9,10,4,2,10], brazil:[10,9,11,11,4,2,1.8], canada:[6,7,9,11,3,1,0.35], australia:[5,7,8,10,3,1,0.25], iran:[10,3,6,9,2,2,1.2], saudi:[5,1,3,8,1,1,0.35], egypt:[9,4,7,9,2,2,0.9], mexico:[10,4,9,10,3,2,1.1], poland:[6,3,6,9,2,2,1.2], netherlands:[8,12,12,13,4,2,0.6], sweden:[9,9,11,12,4,2,0.7], portugal:[8,8,8,11,3,2,0.6], greece:[8,6,7,11,2,2,0.5], vietnam:[8,2,4,7,1,2,1.0], indonesia:[6,4,4,7,1,1,1.5], argentina:[10,7,9,11,3,2,1.2], south_africa:[5,4,5,8,1,1,0.3], ukraine:[10,3,8,8,2,2,2.2], ethiopia:[10,2,4,7,2,2,1.5], thailand:[10,5,6,12,2,2,1.2], philippines:[8,4,5,7,1,1,1.0], chile:[10,8,8,10,3,2,1.0], finland:[6,3,6,8,3,1,0.6], new_zealand:[4,3,5,8,2,1,0.25], iraq:[8,2,4,6,1,2,1.0], israel:[5,1,4,5,1,1,0.2], syria:[7,1,4,6,1,1,0.8], afghanistan:[10,2,4,7,2,2,1.2] },
+    1914: { germany:[24,18,24,12,7,8,4.5], uk:[16,28,22,18,8,5,4], france:[20,15,18,16,6,6,3.8], russia:[23,11,15,12,5,6,9], usa:[14,20,30,16,12,4,5], japan:[16,20,16,13,5,5,3.5], korea:[6,3,6,9,2,1,1.2], china:[18,6,10,11,5,3,14], taiwan:[5,4,5,8,1,1,0.6], north_korea:[6,2,5,6,1,2,0.6], italy:[16,16,15,13,5,4,3], ottoman:[17,9,10,11,3,4,3.5], austria:[19,8,17,14,6,5,4], spain:[12,12,12,12,4,3,2], india:[16,6,11,10,5,2,12], brazil:[11,10,13,11,5,2,2.5], canada:[8,9,13,12,4,2,0.55], australia:[7,9,11,11,4,2,0.4], iran:[11,3,7,9,2,2,1.4], saudi:[6,1,4,8,1,1,0.4], egypt:[10,4,8,10,2,2,1.1], mexico:[11,4,10,10,3,2,1.3], poland:[10,3,9,10,3,3,1.5], netherlands:[9,13,15,13,5,2,0.8], sweden:[11,12,16,12,5,2,0.8], portugal:[9,8,9,11,3,2,0.7], greece:[10,7,9,11,3,2,0.6], vietnam:[9,2,5,7,1,2,1.2], indonesia:[7,4,5,7,1,1,1.8], argentina:[12,9,13,12,5,3,2], south_africa:[7,6,9,10,2,1,0.5], ukraine:[12,4,11,9,3,3,2.8], ethiopia:[12,2,5,8,2,2,1.8], thailand:[11,6,8,13,3,2,1.4], philippines:[9,5,7,9,2,1,1.3], chile:[12,10,12,11,4,2,1.3], finland:[8,4,9,10,4,2,0.8], new_zealand:[6,5,8,11,3,1,0.4], iraq:[8,2,5,6,1,2,1.1], israel:[5,1,5,6,2,1,0.25], syria:[7,1,5,6,1,1,0.9], afghanistan:[11,2,5,8,2,2,1.4] },
+    1936: { germany:[25,14,26,12,7,9,5], uk:[16,26,23,18,8,6,4.5], france:[21,16,20,16,7,6,4], russia:[26,13,24,13,7,8,10], usa:[15,22,34,17,13,5,7], japan:[19,22,20,13,6,7,4.5], korea:[6,3,7,9,2,1,1.5], china:[22,7,13,12,6,4,16], taiwan:[6,5,6,9,1,1,0.7], north_korea:[7,2,6,6,1,2,0.7], italy:[19,20,18,13,6,6,3.5], ottoman:[14,8,12,12,4,3,2], austria:[8,3,12,12,5,2,1.2], spain:[14,13,14,12,5,4,2.5], india:[17,7,14,11,6,3,14], brazil:[12,11,15,12,5,3,4], canada:[9,10,16,13,5,3,0.8], australia:[8,10,13,12,5,3,0.55], iran:[13,5,11,11,4,3,1.8], saudi:[8,2,7,10,2,1,0.6], egypt:[12,6,11,11,4,3,1.5], mexico:[12,6,13,12,5,3,1.8], poland:[16,5,14,12,4,4,2.4], netherlands:[10,11,17,13,5,2,0.9], sweden:[12,12,20,13,6,3,0.9], portugal:[10,7,11,11,4,2,0.9], greece:[12,8,11,12,3,3,0.8], vietnam:[10,2,6,8,2,2,1.4], indonesia:[8,5,6,8,2,1,2.2], argentina:[13,9,15,12,6,3,2.6], south_africa:[9,7,13,11,3,2,0.7], ukraine:[16,5,15,9,4,4,3.2], ethiopia:[14,2,6,9,2,3,2.2], thailand:[13,8,11,13,3,3,1.6], philippines:[10,6,9,11,2,2,1.7], chile:[13,11,15,13,4,3,1.7], finland:[14,6,14,12,5,3,0.9], new_zealand:[7,6,11,13,4,1,0.5], iraq:[12,4,8,8,2,3,1.5], israel:[6,2,8,8,3,2,0.35], syria:[10,3,7,7,2,2,1.2], afghanistan:[10,2,5,8,2,2,1.6] },
+    1945: { germany:[10,5,14,10,5,2,4], uk:[16,24,24,18,8,6,5], france:[16,15,19,16,7,5,4.5], russia:[28,15,27,15,8,9,11], usa:[22,28,36,18,14,9,9], japan:[10,8,16,12,6,2,4], korea:[9,5,8,11,3,2,2], china:[24,8,15,13,7,5,18], taiwan:[7,6,7,10,2,2,0.8], north_korea:[11,3,7,8,2,4,1], italy:[13,13,16,13,6,3,4], ottoman:[15,9,14,13,5,4,2.5], austria:[7,2,11,12,5,1,1], spain:[14,13,15,12,5,4,3], india:[18,8,16,12,7,3,16], brazil:[13,12,17,13,6,3,5], canada:[13,14,20,14,7,5,1], australia:[12,14,17,13,6,5,0.65], iran:[14,6,13,12,5,3,2.2], saudi:[10,3,11,11,3,2,0.8], egypt:[13,7,13,12,5,3,1.9], mexico:[13,7,16,13,6,3,2.4], poland:[18,5,13,11,4,4,2.6], netherlands:[9,8,18,14,5,2,1.0], sweden:[13,13,24,14,7,3,1.0], portugal:[11,7,13,11,4,2,1.0], greece:[12,8,12,12,4,3,0.9], vietnam:[14,3,7,9,2,4,2.0], indonesia:[12,6,8,10,3,2,3.5], argentina:[13,9,17,12,6,3,3], south_africa:[11,8,16,12,4,2,0.9], ukraine:[18,5,16,10,4,4,3.0], ethiopia:[12,3,7,10,3,2,2.6], thailand:[12,7,11,12,3,3,1.9], philippines:[11,7,10,11,3,2,2.0], chile:[13,11,17,13,5,3,2.0], finland:[16,6,16,12,6,3,1.0], new_zealand:[9,9,14,14,5,2,0.7], iraq:[14,5,10,9,3,3,2.0], israel:[10,4,14,11,5,4,0.6], syria:[12,4,9,8,3,3,1.6], afghanistan:[9,2,5,8,2,2,1.9] },
+    1962: { germany:[16,8,24,15,8,5,5.5], uk:[15,22,21,17,8,5,5], france:[18,16,20,16,7,5,5], russia:[20,14,22,16,9,7,13], usa:[16,24,30,18,14,7,12], japan:[12,14,22,15,8,3,6], korea:[13,8,13,13,5,4,3], china:[20,7,12,14,8,5,20], taiwan:[9,8,10,12,3,3,1.2], north_korea:[16,4,8,8,3,5,1.5], italy:[14,14,20,15,8,4,5], ottoman:[16,10,15,14,6,5,3.5], austria:[7,2,13,13,6,1,0.9], spain:[13,12,16,13,6,4,3.5], india:[16,8,16,14,8,4,18], brazil:[14,12,20,14,7,4,8], canada:[12,13,21,15,8,4,1.4], australia:[11,13,19,14,7,4,0.9], iran:[17,10,18,13,7,5,3.2], saudi:[13,7,17,12,5,3,1.2], egypt:[16,10,15,13,6,5,2.8], mexico:[14,8,19,14,7,4,3.8], poland:[16,7,17,12,5,5,3.2], netherlands:[10,10,24,15,7,3,1.3], sweden:[14,12,26,15,8,3,1.2], portugal:[12,8,16,12,5,3,1.2], greece:[14,10,17,13,5,4,1.1], vietnam:[20,5,10,11,4,5,3.2], indonesia:[18,9,12,12,4,4,5.5], argentina:[13,8,19,13,7,3,3.6], south_africa:[13,9,20,12,5,3,1.2], ukraine:[20,7,20,11,5,5,3.6], ethiopia:[14,4,10,12,3,3,3.2], thailand:[14,9,16,14,4,4,2.6], philippines:[12,8,14,13,4,3,3.0], chile:[14,11,20,14,6,3,2.7], finland:[12,6,22,14,7,2,1.2], new_zealand:[9,8,17,14,6,2,0.9], iraq:[16,8,16,11,5,5,3.2], israel:[20,12,22,14,8,8,1.4], syria:[15,7,14,10,4,4,2.6], afghanistan:[10,3,7,10,3,3,2.6] },
+    1991: { germany:[16,10,26,16,9,4,7], uk:[14,18,20,17,9,5,5.5], france:[16,15,20,16,9,5,5.5], russia:[20,16,24,16,10,7,13], usa:[18,26,32,18,15,8,16], japan:[13,16,26,16,10,4,9], korea:[14,10,22,15,8,5,4.5], china:[20,11,20,15,10,6,34], taiwan:[11,11,18,14,7,4,1.4], north_korea:[16,5,9,8,3,6,2.2], italy:[15,15,22,15,9,4,5], ottoman:[18,12,18,14,7,5,5], austria:[8,2,16,14,7,1,0.8], spain:[14,14,19,14,8,4,3.5], india:[18,10,18,14,9,5,28], brazil:[15,13,22,14,8,4,12], canada:[11,12,23,16,9,4,2], australia:[11,13,21,15,8,4,1.4], iran:[20,12,18,12,7,6,5.5], saudi:[17,12,20,13,7,5,2.2], egypt:[18,12,18,14,7,5,5], mexico:[15,10,22,14,8,4,7], poland:[14,7,19,14,6,4,4], netherlands:[10,11,26,16,8,3,1.7], sweden:[13,11,26,16,8,3,1.4], portugal:[11,8,19,13,6,2,1.3], greece:[14,11,21,14,6,4,1.3], vietnam:[20,8,16,12,6,5,4.5], indonesia:[18,11,20,14,6,4,8], argentina:[13,8,21,14,8,3,4.4], south_africa:[13,10,22,14,7,3,1.7], ukraine:[20,7,19,11,5,5,3.8], ethiopia:[16,5,14,13,3,3,4.5], thailand:[16,11,24,15,5,4,3.8], philippines:[14,10,20,14,5,3,4.5], chile:[14,12,24,15,7,3,3.5], finland:[11,7,26,16,8,2,1.4], new_zealand:[10,9,21,16,7,2,1.2], iraq:[18,10,18,10,6,6,5.5], israel:[20,14,28,15,10,8,2.2], syria:[17,9,16,10,5,5,4.2], afghanistan:[12,3,8,9,3,4,3.2] }
 };
 function eraProfileAt(id, year) {
     const y = year || state.year || state.scenarioYear || 1870;
@@ -1248,8 +1251,15 @@ const EVENTS = [
         { text: '지중해 안보 협력을 강화한다', eff: { navy: 5, tension: 4, relations: { spain: 15 } } } ] },
     { year: 1999, title: '카르길 분쟁 · 남아시아 핵 긴장', desc: '인도 핵실험 이후 카슈미르에서 군사 충돌이 벌어졌습니다. 남아시아의 핵 긴장이 세계를 불안하게 합니다.', choices: [
         { text: '긴장 완화를 중재한다', eff: { dip: 8, tension: -10, relations: { india: 20 } } },
-        { text: '군사·핵 억지력을 강화한다', eff: { army: 6, navy: 5, tension: 9 } } ] }
+        { text: '군사·핵 억지력을 강화한다', eff: { army: 6, navy: 5, tension: 9 } } ] },
 
+    // ===== 2026-12-27: 베트남전 세계 이벤트 (동적 시점 대상) =====
+    { year: 1965, key: 'vietnam1965', title: '베트남 전쟁 확대 — 미군의 대규모 참전', desc: '1964년 통킹만 사건을 계기로 미국 의회가 참전을 승인했고, 1965년 3월 다낭에 미 해병대가 상륙했습니다. 베트남 전쟁은 남북 베트남과 미국·소련·중국이 얽힌 국제전으로 번졌습니다.', choices: [
+        { text: '미군 주도의 확전에 동참해 공산 진영을 견제한다', eff: { army: 5, navy: 4, tension: 12, warSupport: 8, treasury: -120, relations: { vietnam: -30, china: -15, russia: -15, usa: 15 } } },
+        { text: '외교 중재와 재건 지원으로 전쟁 확산을 막는다', eff: { dip: 6, tension: -6, stability: 5, treasury: 80, relations: { vietnam: 15, usa: 8, china: 8 } } } ] },
+    { year: 1973, key: 'vietnam_peace_1973', title: '베트남 파리 평화협정 — 미군의 철수', desc: '1973년 1월 27일 파리에서 미국·북베트남·남베트남이 평화협정에 서명했고 3월 미군이 철수했습니다. 1975년 4월 사이공이 함락되며 베트남 전쟁이 끝납니다.', choices: [
+        { text: '평화협정을 지지하고 인도적 재건 지원을 보낸다', eff: { dip: 6, tension: -8, stability: 4, treasury: -60, relations: { vietnam: 15, usa: 10 } } },
+        { text: '동남아의 안보 공백을 겨냥해 군비를 늘린다', eff: { army: 4, navy: 4, tension: 6, warSupport: 5, relations: { china: -10, usa: -5 } } } ] },
 ];
 EVENTS.sort((a,b)=>a.year-b.year);
 
@@ -1283,7 +1293,7 @@ const state = {
     timer: null,
     policy: { tax: 25, military: 25, welfare: 20, research: 25 }, policyLocked: true, draftPolicy: null,
     relations: {}, tradePartners: [], nukes: 0, researchPts: 0,
-    world: {}, wars: [], aiWars: [], territories: [], sanctions: 0, isolation: 0, eventWar: false, colonized: false, provisionalGov: false, independenceDrive: 0, koreaAnnexationAvoided: false, wwiHappened: null, wwiiHappened: null, eventStats: { historical: 0, alt: 0, replaced: 0 }, koreaDivided: false, koreaUnifiedBy: null, koreanWarHappened: null, heldCities: [], resultPopups: true, pendingProjects: [], policyTransition: null, figureEventsDone: [], aiTruces: {}, provisionalSupportBoosts: [], provisionalActionCooldowns: {}, altOutcomes: {}, bankruptcyCooldown: 0, creditPenaltyMonths: 0, koreaLiberated1919: false, debtAutoPolicy: null, debtRestructureCooldown: 0, postWarFactionPromptCooldown: 0, factionWasAtWar: false, koreaSeparatism: 0, chronicle: [], falloutZones: [], nuclearStrikes: 0, supportCooldowns: {}, espionageCooldown: 0, relationCooldowns: {}, transitionsDone: {}, regimes: {}, warSupportPledges: [], chinaDivided: false, china1949Outcome: null, ussrOutcome: null, naziOutcome: null, germanyDivisionOutcome: null, factionWarParticipation: null, recentAnnex: [], interventionCooldown: 0, altBasis: {}, germanyDivisionBasis: null
+    world: {}, wars: [], aiWars: [], territories: [], sanctions: 0, isolation: 0, eventWar: false, colonized: false, provisionalGov: false, independenceDrive: 0, koreaAnnexationAvoided: false, wwiHappened: null, wwiiHappened: null, eventStats: { historical: 0, alt: 0, replaced: 0 }, koreaDivided: false, koreaUnifiedBy: null, koreanWarHappened: null, heldCities: [], resultPopups: true, pendingProjects: [], policyTransition: null, figureEventsDone: [], aiTruces: {}, provisionalSupportBoosts: [], provisionalActionCooldowns: {}, altOutcomes: {}, bankruptcyCooldown: 0, creditPenaltyMonths: 0, koreaLiberated1919: false, debtAutoPolicy: null, debtRestructureCooldown: 0, postWarFactionPromptCooldown: 0, factionWasAtWar: false, koreaSeparatism: 0, chronicle: [], falloutZones: [], nuclearStrikes: 0, supportCooldowns: {}, espionageCooldown: 0, relationCooldowns: {}, transitionsDone: {}, regimes: {}, warSupportPledges: [], chinaDivided: false, china1949Outcome: null, ussrOutcome: null, naziOutcome: null, germanyDivisionOutcome: null, factionWarParticipation: null, recentAnnex: [], interventionCooldown: 0, altBasis: {}, germanyDivisionBasis: null, timingPlan: {}
 };
 
 // 한글 받침 판별 조사 헬퍼 — 국명·엔딩·연대기·전쟁 로그에서 어색한 괄호 조사 대신 자연스러운 조사를 붙인다.
@@ -1354,7 +1364,7 @@ function historicalIdeologyAt(id, year) {
         case 'indonesia': return 'nonaligned';
         case 'argentina': return y >= 1983 ? 'democratic' : y >= 1930 ? 'fascist' : 'nonaligned';
         case 'south_africa': return 'democratic';
-        case 'ukraine': return 'democratic';
+        case 'ukraine': return y >= 1917 && y < 1991 ? 'communist' : y >= 1991 ? 'democratic' : 'nonaligned';
         case 'ethiopia': return y >= 1974 && y < 1991 ? 'communist' : 'nonaligned';
         case 'thailand': return y >= 1932 ? 'democratic' : 'nonaligned';
         case 'philippines': return y >= 1946 ? 'democratic' : 'nonaligned';
@@ -1364,6 +1374,7 @@ function historicalIdeologyAt(id, year) {
         case 'iraq': return y >= 1968 && y < 2003 ? 'fascist' : y >= 1958 ? 'democratic' : 'nonaligned';
         case 'israel': return 'democratic';
         case 'syria': return y >= 1963 && y < 2025 ? 'fascist' : 'democratic';
+        case 'afghanistan': return y >= 1978 && y < 1992 ? 'communist' : (y >= 1996 && (y < 2001 || y >= 2021)) ? 'fascist' : y >= 1973 ? 'democratic' : 'nonaligned';
         default: return 'nonaligned';
     }
 }
@@ -1562,6 +1573,15 @@ function setWorldWarFlag(kind, patch) {
     if (kind === 'wwii' && patch && patch.happened !== undefined) state.wwiiHappened = patch.happened;
     return state.regimes._world[kind];
 }
+// 대전 기간(동적 시점 반영): 발발·종전 시점이 앞당겨지거나 늦춰지면 대전 기간 판정도 그 연도를 따른다.
+function worldWarYears(kind) {
+    const f = worldWarFlag(kind) || {};
+    const hs = kind === 'wwii' ? 1939 : 1914, he = kind === 'wwii' ? 1945 : 1918;
+    const start = f.startedYear || hs;
+    const end = f.endedYear || (f.ended ? he : Math.max(he, start + (he - hs)));
+    return { start, end };
+}
+function worldWarEntryShift(kind) { return worldWarYears(kind).start - (kind === 'wwii' ? 1939 : 1914); }
 function worldWarActive(kind) {
     const f = worldWarFlag(kind);
     if (f.happened !== true || f.ended) return false;
@@ -1569,16 +1589,17 @@ function worldWarActive(kind) {
     if ((state.wars || []).some(w => w.worldWar === kind)) return true;
     if ((state.aiWars || []).some(w => w.worldWar === kind)) return true;
     // 구세이브·이벤트 직후에는 진영 전쟁 기록이 없어도 대전 기간 안의 진영 전쟁을 활성으로 본다.
-    if (kind === 'wwii' && state.year >= 1939 && state.year <= 1945 && (state.factionWars || []).some(fw => ['allies','axis','comintern'].includes(fw.a) && ['allies','axis','comintern'].includes(fw.b))) return true;
-    if (kind === 'wwi' && state.year >= 1914 && state.year <= 1918 && (state.factionWars || []).some(fw => ['allies','axis'].includes(fw.a) && ['allies','axis'].includes(fw.b))) return true;
+    const _wy = worldWarYears(kind);
+    if (kind === 'wwii' && state.year >= _wy.start && state.year <= _wy.end && (state.factionWars || []).some(fw => ['allies','axis','comintern'].includes(fw.a) && ['allies','axis','comintern'].includes(fw.b))) return true;
+    if (kind === 'wwi' && state.year >= _wy.start && state.year <= _wy.end && (state.factionWars || []).some(fw => ['allies','axis'].includes(fw.a) && ['allies','axis'].includes(fw.b))) return true;
     return false;
 }
 function worldWarKindForPair(a, b) {
     const fa = typeof factionOf === 'function' ? factionOf(a) : 'nonaligned';
     const fb = typeof factionOf === 'function' ? factionOf(b) : 'nonaligned';
     const rival = fa !== 'nonaligned' && fb !== 'nonaligned' && fa !== fb;
-    if (state.wwiiHappened === true && !worldWarFlag('wwii').ended && state.year >= 1939 && state.year <= 1946 && (rival || ['germany','italy','japan'].includes(a) || ['germany','italy','japan'].includes(b))) return 'wwii';
-    if (state.wwiHappened === true && !worldWarFlag('wwi').ended && state.year >= 1914 && state.year <= 1919 && rival) return 'wwi';
+    if (state.wwiiHappened === true && !worldWarFlag('wwii').ended && state.year >= worldWarYears('wwii').start && state.year <= worldWarYears('wwii').end + 1 && (rival || ['germany','italy','japan'].includes(a) || ['germany','italy','japan'].includes(b))) return 'wwii';
+    if (state.wwiHappened === true && !worldWarFlag('wwi').ended && state.year >= worldWarYears('wwi').start && state.year <= worldWarYears('wwi').end + 1 && rival) return 'wwi';
     return null;
 }
 function worldWarFrontCap(months, kind) {
@@ -1746,7 +1767,8 @@ function displayNationName(n, scenarioYear, inGame) {
         case 'indonesia': return '인도네시아';
         case 'argentina': return y < 1946 ? '아르헨티나 공화국' : '아르헨티나';
         case 'south_africa': return y < 1961 ? '남아프리카 연방' : '남아프리카 공화국';
-        case 'ukraine': return '우크라이나';
+        case 'ukraine': return y < 1917 ? '러시아령 우크라이나' : y < 1922 ? '우크라이나 인민공화국' : y < 1991 ? '우크라이나 소비에트 사회주의 공화국' : '우크라이나';
+        case 'afghanistan': return y < 1926 ? '아프가니스탄 토후국' : y < 1973 ? '아프가니스탄 왕국' : y < 1978 ? '아프가니스탄 공화국' : y < 1992 ? '아프가니스탄 민주공화국' : y < 1996 ? '아프가니스탄 이슬람국' : y < 2001 ? '아프가니스탄 이슬람 토후국 (탈레반)' : y < 2021 ? '아프가니스탄 이슬람 공화국' : '아프가니스탄 이슬람 토후국 (탈레반)';
         case 'ethiopia': return y < 1974 ? '에티오피아 제국' : '에티오피아';
         case 'thailand': return (y >= 1939 && y < 1945) || y >= 1949 ? '태국' : '시암';
         case 'philippines': return y < 1898 ? '필리핀 (스페인령)' : y < 1946 ? '필리핀 (미국령)' : '필리핀';
@@ -1944,6 +1966,7 @@ function shortNationName(id, year) {
         case 'iraq': return '이라크';
         case 'israel': return '이스라엘';
         case 'syria': return '시리아';
+        case 'afghanistan': return '아프가니스탄';
     }
     return id;
 }
@@ -2114,7 +2137,7 @@ function startGame() {
     UPGRADES.forEach(u => u.count = 0);
     state.policy = { tax: 25, military: 25, welfare: 20, research: 25 }; state.policyLocked = true; state.draftPolicy = null;
     state.relations = {}; state.tradePartners = []; state.nukes = historicalNukesAt(n.id, sc.year); state.researchPts = 0;
-    state.wars = []; state.aiWars = []; state.territories = []; state.sanctions = 0; state.isolation = 0; state.eventWar = false; state.colonized = false; state.provisionalGov = false; state.independenceDrive = 0; state.koreaAnnexationAvoided = false; state.wwiHappened = sc.year >= 1914 ? true : null; state.wwiiHappened = sc.year >= 1945 ? true : null; state.eventStats = { historical: 0, alt: 0, replaced: 0 }; state.koreaDivided = sc.year >= 1945; state.koreaUnifiedBy = null; state.koreanWarHappened = sc.year > 1953 ? true : null; state.heldCities = []; state.pendingProjects = []; state.focusCounts = {}; state.partitionShares = {}; state.dividedStates = {}; state.postwarPairBroken = {}; state.postwarPairAttempts = {}; state.bilateralPairs = []; state.bilateralAllies = []; state.bilateralNetworkSeeded = false; state.postwarBilateralSeeded = false; state.policyTransition = null; state.figureEventsDone = []; state.aiTruces = {}; state.provisionalSupportBoosts = []; state.provisionalActionCooldowns = {}; state.altOutcomes = {}; state.bankruptcyCooldown = 0; state.creditPenaltyMonths = 0; state.koreaLiberated1919 = false; state.debtAutoPolicy = null; state.debtRestructureCooldown = 0; state.postWarFactionPromptCooldown = 0; state.factionWasAtWar = false; state.koreaSeparatism = 0; state.chronicle = []; state.falloutZones = []; state.nuclearStrikes = 0; state.supportCooldowns = {}; state.espionageCooldown = 0; state.relationCooldowns = {}; state.transitionsDone = {}; state.regimes = {}; state.warSupportPledges = []; state.china1949Outcome = null; state.ussrOutcome = null; state.naziOutcome = null; state.germanyDivisionOutcome = null; state.factionWarParticipation = null; state.recentAnnex = []; state.interventionCooldown = 0; state.altBasis = {}; state.germanyDivisionBasis = null; seedScenarioState(sc.year);
+    state.wars = []; state.aiWars = []; state.territories = []; state.sanctions = 0; state.isolation = 0; state.eventWar = false; state.colonized = false; state.provisionalGov = false; state.independenceDrive = 0; state.koreaAnnexationAvoided = false; state.wwiHappened = sc.year >= 1914 ? true : null; state.wwiiHappened = sc.year >= 1945 ? true : null; state.eventStats = { historical: 0, alt: 0, replaced: 0 }; state.koreaDivided = sc.year >= 1945; state.koreaUnifiedBy = null; state.koreanWarHappened = sc.year > 1953 ? true : null; state.heldCities = []; state.pendingProjects = []; state.focusCounts = {}; state.partitionShares = {}; state.dividedStates = {}; state.postwarPairBroken = {}; state.postwarPairAttempts = {}; state.bilateralPairs = []; state.bilateralAllies = []; state.bilateralNetworkSeeded = false; state.postwarBilateralSeeded = false; state.policyTransition = null; state.figureEventsDone = []; state.aiTruces = {}; state.provisionalSupportBoosts = []; state.provisionalActionCooldowns = {}; state.altOutcomes = {}; state.bankruptcyCooldown = 0; state.creditPenaltyMonths = 0; state.koreaLiberated1919 = false; state.debtAutoPolicy = null; state.debtRestructureCooldown = 0; state.postWarFactionPromptCooldown = 0; state.factionWasAtWar = false; state.koreaSeparatism = 0; state.chronicle = []; state.falloutZones = []; state.nuclearStrikes = 0; state.supportCooldowns = {}; state.espionageCooldown = 0; state.relationCooldowns = {}; state.transitionsDone = {}; state.regimes = {}; state.warSupportPledges = []; state.china1949Outcome = null; state.ussrOutcome = null; state.naziOutcome = null; state.germanyDivisionOutcome = null; state.factionWarParticipation = null; state.recentAnnex = []; state.interventionCooldown = 0; state.altBasis = {}; state.germanyDivisionBasis = null; state.timingPlan = {}; seedScenarioState(sc.year);
     initWorld(m);
     applyInitialDependencies();
     NATIONS.forEach(o => { if (o.id !== n.id && state.world[o.id]) state.relations[o.id] = historicalIdeologyAt(o.id, sc.year) === state.ideology ? 25 : -5; });
@@ -2126,6 +2149,7 @@ function startGame() {
     if (n.id === 'iraq') { state.relations.iran = sc.year >= 1979 ? -35 : -10; state.relations.saudi = 15; state.relations.usa = sc.year >= 2003 ? 15 : sc.year >= 1990 ? -25 : 20; state.relations.uk = 10; state.relations.syria = sc.year >= 1979 ? -15 : 5; }
     if (n.id === 'israel') { state.relations.usa = 45; state.relations.uk = 20; state.relations.iran = -25; state.relations.egypt = sc.year >= 1979 ? 10 : -35; state.relations.syria = -35; }
     if (n.id === 'syria') { state.relations.russia = 25; state.relations.iran = 20; state.relations.israel = -45; state.relations.usa = -15; state.relations.ottoman = -10; state.relations.egypt = sc.year >= 1970 ? 5 : -20; }
+    if (n.id === 'afghanistan') { state.relations.uk = sc.year < 1919 ? -25 : 10; state.relations.russia = sc.year >= 1979 && sc.year < 1992 ? -45 : sc.year >= 1953 && sc.year < 1979 ? 30 : 0; state.relations.usa = sc.year >= 2001 && sc.year < 2022 ? 30 : sc.year >= 1979 && sc.year < 1992 ? 20 : -5; state.relations.iran = sc.year >= 1992 ? -25 : 10; state.relations.china = sc.year >= 1960 ? 15 : 0; }
     if (state.koreaDivided) {
         if (n.id === 'korea') { state.relations.north_korea = -70; state.relations.usa = 40; state.relations.china = -30; state.relations.russia = -30; }
         if (n.id === 'north_korea') { state.relations.korea = -70; state.relations.china = 35; state.relations.russia = 35; state.relations.usa = -55; state.relations.japan = -50; }
@@ -2257,6 +2281,7 @@ function getBudget() {
     if (state.nation.id === 'iraq') domestic *= 1.12;
     if (state.nation.id === 'israel') domestic *= 1.08;
     if (state.nation.id === 'syria') domestic *= 1.06;
+    if (state.nation.id === 'afghanistan') domestic *= 1.06;
     if (state.completedFocuses.has('colonial')) domestic += 15;
     let trade = (state.tradePartners || []).length * (8 + state.stats.dip * 0.3);
     if (state.nation.id === 'italy') trade *= 1.10;
@@ -2899,7 +2924,7 @@ function tick() {
         state.month = 1;
         state.year++;
         if (typeof AdBridge !== 'undefined' && AdBridge.interstitialOnYear) AdBridge.interstitialOnYear(state.year);   // 원스토어 전면광고(연대 마일스톤 1900·1945·1991 · 420초·일 2회 가드 · 웹에서는 무동작)
-        state.mp = Number(Math.min(60, state.mp + Math.max(['china','india','indonesia','philippines'].includes(state.nation.id) ? 0.20 : ['russia','ottoman','brazil','ukraine','vietnam','ethiopia'].includes(state.nation.id) ? 0.13 : 0.08, state.mp * 0.006)).toFixed(2));
+        state.mp = Number(Math.min(60, state.mp + Math.max(['china','india','indonesia','philippines'].includes(state.nation.id) ? 0.20 : ['russia','ottoman','brazil','ukraine','vietnam','ethiopia','afghanistan'].includes(state.nation.id) ? 0.13 : 0.08, state.mp * 0.006)).toFixed(2));
         if (state.nation.id === 'china' && state.year >= 1978 && state.stats.ind < 150) state.stats.ind++;
         if (state.nation.id === 'india' && state.year >= 1991 && state.stats.ind < 150) state.stats.ind++;
         growAI();
@@ -3494,10 +3519,13 @@ function handleKoreaEvents(ev) {
             ? !!(state.world[counter1950] && state.world[counter1950].truceUntil && state.year < state.world[counter1950].truceUntil)
             : aiTruceActive('korea', 'north_korea');
         const plan1950 = koreanWarPlan();
+        const _k1950shift = !!(state.timingPlan && state.timingPlan['1950'] && state.timingPlan['1950'].shift);
+        const _kDate1950 = _k1950shift ? `${state.year}년 ${state.month}월` : '1950년 6월 25일';
+        const _kDate1950m = _k1950shift ? `${state.year}년 ${state.month}월` : '1950년 6월';
         if (!state.koreaDivided || state.koreaUnifiedBy || !southIndependent || !northIndependent || truce1950 || plan1950.blocked) {
             state.eventStats.replaced++; state.koreanWarHappened = false;
             const sameCamp1950 = plan1950.blocked;
-            showModal('대체역사','1950년 6월','한반도, 전쟁 없는 여름',
+            showModal('대체역사', _kDate1950m, '한반도, 전쟁 없는 여름',
                 state.koreaUnifiedBy ? '한반도가 이미 통일된 세계에서는 6·25 전쟁이 일어나지 않았습니다.'
                 : truce1950 ? '남북한 불가침 조약이 지켜져 6·25 전쟁은 일어나지 않았습니다.'
                 : sameCamp1950 ? '남북한이 같은 동맹·이념권에 속한 이 세계에서는 통일 전쟁 대신 위기 관리와 통일 협상이 이어집니다.'
@@ -3516,12 +3544,12 @@ function handleKoreaEvents(ev) {
             announceAltBasis(1950, counter1950 ? '통일 전쟁 회피 · 통일 협상' : '한반도 위기, 전쟁 회피', _r1950);
             if (counter1950) {
                 const chance = Math.round(peacefulUnificationChance(0.18) * 100);
-                showModal('대체역사 이벤트','1950년 6월','통일 전쟁 회피 · 통일 협상',
+                showModal('대체역사 이벤트', _kDate1950m, '통일 전쟁 회피 · 통일 협상',
                     '역사와 달리 전면전은 일어나지 않았고, 남북한이 통일 협상에 나섰습니다. 전쟁 대신 협상으로 통일할 기회입니다.',[
                     { text:`평화 통일 협상을 추진한다 (성공 확률 ${chance}%)`, action:()=>attemptPeacefulUnification(0.18) },
                     { text:'전쟁 회피를 이용해 경제·군비를 키운다', eff:{civ:2,ind:6,army:4,tension:-8} }], { basis: _r1950.basis });
             } else {
-                showModal('대체역사 이벤트','1950년 6월','한반도 위기, 전쟁 회피','역사와 달리 한반도에서 전면전은 일어나지 않았습니다. 긴장은 남았지만 평화는 유지됩니다.',[
+                showModal('대체역사 이벤트', _kDate1950m, '한반도 위기, 전쟁 회피','역사와 달리 한반도에서 전면전은 일어나지 않았습니다. 긴장은 남았지만 평화는 유지됩니다.',[
                     { text:'경제 성장에 집중한다', eff:{civ:3,ind:8,treasury:250,tension:-8} },
                     { text:'양자 동맹을 굳힌다', eff:{army:5,dip:5,tension:4,faction:'contextual'} }], { basis: _r1950.basis });
             }
@@ -3542,13 +3570,13 @@ function handleKoreaEvents(ev) {
                 return w ? escalateWarToFactions(attacker1950, defender1950) : [];
             };
             if (!playerIsAttacker) {
-                showModal('세계사 이벤트','1950년 6월 25일','한반도 통일 전쟁 발발!',
+                showModal('세계사 이벤트', _kDate1950, '한반도 통일 전쟁 발발!',
                     `${attackerName1950}이 38선을 넘어 침공했습니다. 수도가 위태롭습니다. 어떻게 대응하시겠습니까?\n\n${alliancePreview1950}`,[
                     { text:'전면 방어전을 벌인다 (통일 전쟁)', action:()=>{ const lines=startKoreanPlayerWar1950(true,-25); state.warSupport=Math.min(100,state.warSupport+15); addLog(`[한반도 통일 전쟁!] 상대의 침공으로 통일 전쟁이 시작됐습니다.${lines.length?' '+lines.join(' · '):''}`,'rose'); renderDiplomacy(); updateUI(); return ['방어전 개시', ...lines]; } },
                     { text:`${supportLabel1950}을 요청하며 방어한다 (육군·해공군 지원)`, action:()=>{ state.stats.army+=6; state.stats.navy+=6; if(rep1950&&state.relations[rep1950]!==undefined) state.relations[rep1950]=Math.min(100,(state.relations[rep1950]||0)+25); const lines=startKoreanPlayerWar1950(true,-10); addLog(`[한반도 통일 전쟁!] ${supportLabel1950}과 함께 침공에 맞섭니다.${lines.length?' '+lines.join(' · '):''}`,'rose'); renderDiplomacy(); updateUI(); return [supportLabel1950,'방어전 개시', ...lines]; } },
                     { text:'긴급 협상을 시도한다 (실패하면 더 불리하게 개전)', action:()=>{ if(Math.random()<0.25+state.stats.dip/250){ state.koreanWarHappened=false; state.relations[counter1950]=Math.min(40,(state.relations[counter1950]||0)+35); state.tension=Math.max(0,state.tension-14); addLog('[전쟁 회피] 긴급 협상으로 침공이 중단됐습니다.','emerald'); return ['전쟁 회피']; } const lines=startKoreanPlayerWar1950(true,-38); addLog(`[한반도 통일 전쟁!] 협상이 결렬되고 상대군이 더 깊이 밀고 들어왔습니다.${lines.length?' '+lines.join(' · '):''}`,'rose'); renderDiplomacy(); updateUI(); return ['협상 결렬','방어전 개시', ...lines]; } }]);
             } else {
-                showModal('세계사 이벤트','1950년 6월 25일','한반도 통일 전쟁 · 공격 결정',
+                showModal('세계사 이벤트', _kDate1950, '한반도 통일 전쟁 · 공격 결정',
                     `통일 전쟁의 준비가 끝났습니다. 공격을 개시하면 상대와의 통일 전쟁이 시작됩니다.\n\n${alliancePreview1950}`,[
                     { text:'공격을 개시한다 (통일 전쟁)', action:()=>{ const lines=startKoreanPlayerWar1950(false,15); state.warSupport=Math.min(100,state.warSupport+12); addLog(`[한반도 통일 전쟁!] 공격을 개시해 통일 전쟁에 돌입했습니다.${lines.length?' '+lines.join(' · '):''}`,'rose'); renderDiplomacy(); updateUI(); return ['공격 개시', ...lines]; } },
                     { text:`${supportLabel1950}을 받아 공격한다 (육군 지원·긴장 상승)`, action:()=>{ state.stats.army+=6; if(rep1950&&state.relations[rep1950]!==undefined) state.relations[rep1950]=Math.min(100,(state.relations[rep1950]||0)+20); state.tension=Math.min(100,state.tension+10); const lines=startKoreanPlayerWar1950(false,10); addLog(`[한반도 통일 전쟁!] 우방의 지원을 받아 공격을 개시했습니다.${lines.length?' '+lines.join(' · '):''}`,'rose'); renderDiplomacy(); updateUI(); return ['우방 지원','공격 개시', ...lines]; } },
@@ -3562,7 +3590,7 @@ function handleKoreaEvents(ev) {
         }
         const allianceLines1950 = actualPairWar(attacker1950, defender1950) ? escalateWarToFactions(attacker1950, defender1950) : [];
         const playerJoined1950 = state.wars.some(w => w.role === 'support' && principalPairKey(w.principalPair) === principalPairKey([attacker1950, defender1950]));
-        showModal('세계사 이벤트','1950년 6월 25일','한반도 통일 전쟁 발발!',
+        showModal('세계사 이벤트', _kDate1950, '한반도 통일 전쟁 발발!',
             `${attackerName1950}이 침공해 한반도 통일 전쟁이 시작됐습니다. ${playerJoined1950 ? '본국은 동맹 의무로 이미 지원 참전 중입니다. 물질 지원은 그와 별개로 보낼 수 있습니다.' : '본국의 이념·동맹이 정한 쪽을 지원할 수 있습니다.'}\n\n${allianceLines1950.join('\n')}`,
             koreaSupportChoices(120, 8, { text: playerJoined1950 ? '지원 참전을 유지하며 전쟁 물자를 판매한다' : '중립을 지키고 전쟁 물자를 판매한다', eff:{treasury:250,civ:1,tension:6} }));
         return true;
@@ -3573,7 +3601,7 @@ function handleKoreaEvents(ev) {
         // 제3국 플레이에서도 남북 양쪽이 모두 독립국일 때만 정상회담이 열린다.
         if (!state.koreaDivided || state.koreaUnifiedBy || !koreaSideIndependent('korea') || !koreaSideIndependent('north_korea')) {
             state.eventStats.replaced++;
-            showModal('대체역사', `${ev.year}년`, '통일 한반도의 외교',
+            showModal('대체역사', timingYearText(ev), '통일 한반도의 외교',
                 state.koreaUnifiedBy ? '이미 통일된 한반도에서는 남북 정상회담 대신 통일 국가의 외교가 화두입니다.' : '바뀐 한반도 질서에서는 남북 정상회담이 열리지 않았습니다.',[
                 { text:'한반도와 경제 협력을 넓힌다', eff:{treasury:200,dip:5,tension:-6} },
                 { text:'동아시아 안보 질서를 점검한다', eff:{army:4,navy:3,tension:4} }]);
@@ -3585,14 +3613,14 @@ function handleKoreaEvents(ev) {
         if (counter) {
             const bonus = alt ? 0.22 : 0;
             const chance = Math.round(peacefulUnificationChance(bonus) * 100);
-            showModal(alt ? '대체역사 이벤트' : '세계사 이벤트', `${ev.year}년`,
+            showModal(alt ? '대체역사 이벤트' : '세계사 이벤트', timingYearText(ev),
                 alt ? '남북 정상회담 · 통일 돌파구' : (ev.year === 2000 ? '남북 정상회담과 통일 논의' : '한반도 평화 프로세스'),
                 alt ? '역사와 달리 정상회담에서 통일 방안이 구체적으로 합의됐습니다. 평화 통일의 결정적 기회입니다.' : '남북한 정상이 만나 통일과 평화 정착을 논의합니다. 협상으로 통일할 수도, 무력 통일 준비를 택할 수도 있습니다.',[
                 { text:`평화 통일 협상을 추진한다 (성공 확률 ${chance}%)`, action:()=>attemptPeacefulUnification(bonus) },
                 { text:'무력 통일 준비를 강화한다 (전쟁 지지도·관계 악화)', action:()=>{ state.stats.army+=6; state.warSupport=Math.min(100,state.warSupport+12); state.relations[counter]=Math.max(-100,(state.relations[counter]||0)-25); state.tension=Math.min(100,state.tension+10); addLog('[통일 준비] 무력 통일을 염두에 두고 군비를 강화했습니다. 외교 탭에서 선전포고할 수 있습니다.','rose'); renderDiplomacy(); return ['육군 +6']; } },
                 { text:'현상 유지를 택하고 경제에 집중한다', eff:{civ:2,ind:7,treasury:250,tension:-8} }], alt ? { basis: _rSummit.basis } : null);
         } else {
-            showModal(alt ? '대체역사 이벤트' : '세계사 이벤트', `${ev.year}년`, '남북 정상회담',
+            showModal(alt ? '대체역사 이벤트' : '세계사 이벤트', timingYearText(ev), '남북 정상회담',
                 alt ? '역사와 달리 남북한이 통일 방안에 크게 접근했습니다.' : '남북한 정상이 만나 통일과 평화 정착을 논의합니다.',[
                 { text:'한반도 통일을 지지한다', action:()=>{ state.relations.korea=Math.min(100,(state.relations.korea||0)+18); if(state.relations.north_korea!==undefined) state.relations.north_korea=Math.min(100,state.relations.north_korea+18); state.tension=Math.max(0,state.tension-10); return ['긴장도 -10']; } },
                 { text:'분단 질서 유지를 선호한다', eff:{dip:4,tension:4} }], alt ? { basis: _rSummit.basis } : null);
@@ -4973,6 +5001,89 @@ const FIGURE_EVENTS = [
         { text:'군 최고위원회 중심으로 질서를 수습하고 선거를 준비한다', eff:{"army": 5, "stability": 5, "dip": 6, "popShift": {"democratic": 18}, "relations": {"usa": 12}} },
         { text:'민주화 요구를 받아들여 헌법 개정과 개혁을 추진한다', eff:{"stability": 6, "dip": 5, "pp": 25, "popShift": {"democratic": 25}} } ] },
 
+    // ===== 2026-12-27: 아프가니스탄 신규 19건 + 우크라이나 초기 시대 8건 =====
+    { id:'afg_second_anglo_1879', nation:'afghanistan', year:1879, month:5, name:'셰르 알리 칸', title:'제2차 영국-아프가니스탄 전쟁', desc:'1878년 11월 영국군이 국경 분쟁을 이유로 침공해 카불을 점령했습니다. 1879년 5월 간다마크 조약으로 외교권을 넘겼지만, 9월 카불 봉기로 영국 공사단이 습격당하며 전쟁이 이어집니다.', choices:[
+        { text:'정규군과 부족 의용대를 모아 산악에서 게릴라전을 벌인다', eff:{"army": 5, "warSupport": 12, "tension": 10, "stability": -4, "relations": {"uk": -35}} },
+        { text:'영국에 외교권을 넘기고 국내 통합을 먼저 챙긴다', eff:{"dip": 4, "stability": 6, "treasury": 120, "relations": {"uk": 15}} } ] },
+    { id:'afg_abdur_rahman_1880', nation:'afghanistan', year:1880, month:8, name:'압둘 라흐만 칸', title:'압둘 라흐만 칸의 집권과 국내 통일', desc:'1880년 7월 마이완드 전투에서 영국군이 아유브 칸에게 패하자, 영국은 압둘 라흐만 칸을 지지해 카불의 에미르로 세웠습니다. 그는 철의 에미르로 불리며 부족과 국경을 하나로 묶었습니다.', choices:[
+        { text:'강력한 중앙군과 부족 징집으로 국내를 통일한다', eff:{"army": 6, "stability": 6, "tension": 6, "warSupport": 8} },
+        { text:'영국과의 협약을 지키며 국경을 방어한다', eff:{"dip": 5, "stability": 4, "relations": {"uk": 18}, "treasury": 100} } ] },
+    { id:'afg_durand_1893', nation:'afghanistan', year:1893, month:11, name:'압둘 라흐만 칸', title:'듀랜드 선 획정', desc:'1893년 11월 영국과 듀랜드 선 협정을 맺어 아프가니스탄과 영국령 인도 사이의 국경을 그었습니다. 파슈툰 부족의 땅이 국경으로 갈렸습니다.', choices:[
+        { text:'국경을 넘는 부족을 통합해 파슈툰 지역에 영향력을 지킨다', eff:{"army": 4, "dip": 4, "tension": 8, "relations": {"uk": -15, "india": -10}} },
+        { text:'협정을 지키고 국경 너머 무역으로 국고를 채운다', eff:{"treasury": 150, "dip": 5, "stability": 4, "relations": {"uk": 12}} } ] },
+    { id:'afg_third_anglo_1919', nation:'afghanistan', year:1919, month:5, name:'아마눌라 칸', title:'제3차 영국-아프가니스탄 전쟁과 완전 독립', desc:'1919년 5월 아마눌라 칸이 선전포고에 나섰고, 라왈핀디 조약으로 영국이 아프가니스탄의 외교 독립을 인정했습니다. 제국 무덤의 이름을 지킨 전쟁이었습니다.', choices:[
+        { text:'영국군을 밀어내고 완전 독립을 선언한다', eff:{"army": 6, "warSupport": 14, "stability": 6, "dip": 6, "tension": 10, "relations": {"uk": -30}} },
+        { text:'외교 협상으로 독립을 인정받고 개혁에 나선다', eff:{"dip": 8, "stability": 5, "pp": 30, "relations": {"uk": 15}} } ] },
+    { id:'afg_amanullah_reform_1923', nation:'afghanistan', year:1923, month:4, name:'아마눌라 칸', title:'첫 헌법과 근대화 개혁', desc:'1923년 4월 첫 헌법을 공포하고 학교·법률·복장 개혁을 밀어붙였습니다. 하지만 부족과 성직자의 반발이 커져 1929년 반란으로 왕이 쫓겨납니다.', choices:[
+        { text:'헌법과 교육 개혁을 밀어붙인다', eff:{"stability": -6, "dip": 6, "ind": 5, "treasury": -60, "popShift": {"democratic": 15}} },
+        { text:'부족과 성직자와 타협해 개혁 속도를 조절한다', eff:{"stability": 8, "treasury": 80, "army": 3} } ] },
+    { id:'afg_bacha_saqao_1929', nation:'afghanistan', year:1929, month:1, name:'하비불라 칼라카니', title:'사카오의 반란과 나디르 샤 복국', desc:'1929년 1월 바차이 사카오가 카불을 점령했고, 10월 나디르 칸이 그를 무너뜨리고 왕위에 올랐습니다. 나디르 샤는 1933년 암살될 때까지 국내를 다져야 했습니다.', choices:[
+        { text:'반란 민병대를 모아 카불을 되찾는다', eff:{"army": 6, "warSupport": 12, "stability": 4, "tension": 8} },
+        { text:'긴급 협상과 외교로 정권을 안정시킨다', eff:{"dip": 6, "stability": 6, "treasury": -80} } ] },
+    { id:'afg_nadir_shah_1933', nation:'afghanistan', year:1933, month:11, name:'자히르 샤', title:'자히르 샤의 긴 치세', desc:'1933년 11월 나디르 샤가 암살되자 19세의 자히르 샤가 즉위해 1973년까지 40년을 통치했습니다. 그는 외교 중립을 지키며 교육과 행정을 서서히 늘렸습니다.', choices:[
+        { text:'외교 중립을 지키며 교육·행정 개혁을 키운다', eff:{"dip": 7, "ind": 4, "stability": 6, "treasury": 100} },
+        { text:'부족과 군부를 달래며 국경을 단속한다', eff:{"army": 4, "stability": 4, "relations": {"uk": 10}} } ] },
+    { id:'afg_daoud_pashtunistan_1953', nation:'afghanistan', year:1953, month:9, name:'모하마드 다우드', title:'다우드 총리와 파슈툰스탄', desc:'1953년 9월 다우드가 총리가 되어 파슈툰스탄 문제로 파키스탄과 맞섰고, 미국과 소련 양쪽에서 원조를 끌어와 근대화 계획을 추진했습니다.', choices:[
+        { text:'파슈툰스탄 주장을 내세우며 국경 부족을 결속한다', eff:{"dip": 5, "army": 4, "tension": 10, "warSupport": 8, "relations": {"usa": -10}} },
+        { text:'개발 원조를 받아 도로·학교·공장을 짓는다', eff:{"ind": 4, "treasury": 160, "stability": 5} } ] },
+    { id:'afg_constitution_1964', nation:'afghanistan', year:1964, month:10, name:'자히르 샤', title:'1964년 헌법과 입헌 군주제', desc:'1964년 10월 새 헌법을 공포해 의회와 선거를 도입했습니다. 하지만 왕실과 군부의 권한이 남아 정치 개혁은 더디게 진행됐습니다.', choices:[
+        { text:'헌법대로 선거와 언론 자유를 확대한다', eff:{"stability": -4, "dip": 6, "popShift": {"democratic": 18}, "ind": 3} },
+        { text:'질서를 지키며 왕실 주도의 개혁을 이어간다', eff:{"stability": 7, "treasury": 90} } ] },
+    { id:'afg_daoud_coup_1973', nation:'afghanistan', year:1973, month:7, name:'모하마드 다우드', title:'쿠데타와 공화국 선포', desc:'1973년 7월 17일 다우드가 쿠데타로 왕정을 무너뜨리고 공화국을 선포했습니다. 1977년 새 헌법으로 일당제 체제를 굳혔습니다.', choices:[
+        { text:'공화국을 선포하고 토지·행정 개혁을 추진한다', eff:{"ideology": "democratic", "popShift": {"democratic": 20}, "ind": 4, "dip": 4, "stability": 4} },
+        { text:'군부와 행정가를 규합해 강한 중앙 정부를 세운다', eff:{"army": 5, "stability": 8, "dip": 3} } ] },
+    { id:'afg_saur_1978', nation:'afghanistan', year:1978, month:4, name:'누르 모하마드 타라키', title:'사우르 혁명과 민주공화국', desc:'1978년 4월 27일 인민민주당이 쿠데타로 다우드를 죽이고 아프가니스탄 민주공화국을 세웠습니다. 급진적 토지 개혁과 탄압으로 국내 저항이 커졌습니다.', choices:[
+        { text:'토지 개혁과 계획 경제를 밀어붙인다', eff:{"ideology": "communist", "ind": 5, "mil": 2, "stability": -8, "popShift": {"communist": 25}, "relations": {"russia": 25}} },
+        { text:'부족·성직자와 타협하며 개혁 속도를 늦춘다', eff:{"stability": 8, "dip": 4, "relations": {"usa": 10}} } ] },
+    { id:'afg_soviet_invasion_1979', nation:'afghanistan', year:1979, month:12, name:'하피줄라 아민', title:'소련군의 침공과 10년 전쟁', desc:'1979년 12월 24일 소련군이 공수부대를 투입해 카불을 장악하고 아민을 처형한 뒤 바브라크 카르말을 세웠습니다. 무자헤딘 저항이 전국으로 번졌습니다.', choices:[
+        { text:'소련군과 함께 무자헤딘을 진압한다', eff:{"army": 7, "mil": 2, "warSupport": 10, "tension": 18, "stability": -8, "relations": {"russia": 25, "usa": -30}} },
+        { text:'무장 항쟁에 가담해 소련군에 맞선다', eff:{"army": 5, "warSupport": 15, "tension": 14, "stability": -4, "relations": {"russia": -40, "usa": 20}} } ] },
+    { id:'afg_geneva_1988', nation:'afghanistan', year:1988, month:4, name:'나지불라', title:'제네바 협정과 소련 철군', desc:'1988년 4월 14일 제네바 협정으로 소련은 철군을 약속했고, 1989년 2월 15일 마지막 부대가 국경을 넘었습니다. 나지불라는 일당제로 버텨야 했습니다.', choices:[
+        { text:'국민화해 정책으로 각 파벌을 끌어안는다', eff:{"stability": 9, "dip": 6, "popShift": {"nonaligned": 12}} },
+        { text:'군과 공산 체제를 굳히고 외부 원조를 구한다', eff:{"army": 5, "mil": 2, "stability": -3, "relations": {"russia": 15}} } ] },
+    { id:'afg_najibullah_1992', nation:'afghanistan', year:1992, month:4, name:'나지불라', title:'나지불라 정권 붕괴와 무자헤딘 내전', desc:'1992년 4월 나지불라 정권이 무너지고 무자헤딘 세력이 카불을 차지했지만, 파벌 간 내전으로 도시가 황폐해졌습니다.', choices:[
+        { text:'무자헤딘 파벌을 규합해 권력 분점 정부를 세운다', eff:{"dip": 6, "stability": -8, "army": 4, "popShift": {"democratic": 10}} },
+        { text:'지방 세력과 타협해 내전을 멈춘다', eff:{"stability": 6, "army": 3, "treasury": -60} } ] },
+    { id:'afg_taliban_1996', nation:'afghanistan', year:1996, month:9, name:'무함마드 오마르', title:'탈레반의 카불 입성', desc:'1996년 9월 27일 탈레반이 카불을 점령하고 이슬람 토후국을 선포했습니다. 2001년 3월 바미얀의 거대 불상을 파괴했습니다.', choices:[
+        { text:'엄격한 이슬람 율법으로 전국을 통제한다', eff:{"ideology": "fascist", "stability": 6, "army": 5, "warSupport": 12, "tension": 12, "dip": -8, "relations": {"usa": -35}} },
+        { text:'각 부족과 협의해 통치 기반을 넓힌다', eff:{"stability": 5, "dip": 5, "army": 3} } ] },
+    { id:'afg_bonn_2001', nation:'afghanistan', year:2001, month:12, name:'하미드 카르자이', title:'본 협정과 새 정부', desc:'2001년 12월 5일 본 협정으로 과도 행정부가 출범하고 카르자이가 수반에 올랐습니다. 2004년 1월 새 헌법으로 대통령제 공화국이 출범했습니다.', choices:[
+        { text:'국제 사회의 지원을 받아 새 정부와 헌법을 세운다', eff:{"dip": 8, "stability": 6, "treasury": 200, "ideology": "democratic", "popShift": {"democratic": 20}} },
+        { text:'지방 군벌과 타협해 치안과 군대를 재건한다', eff:{"army": 5, "stability": 4, "treasury": 80} } ] },
+    { id:'afg_obama_surge_2009', nation:'afghanistan', year:2009, month:12, name:'하미드 카르자이', title:'오바마의 증병과 전환', desc:'2009년 12월 오바마 미국 대통령이 3만 명을 추가 파병했습니다. 2011년 철수 계획이 발표되고 2014년 말 미군의 전투 임무가 끝났습니다.', choices:[
+        { text:'외국군 증파와 함께 반군 거점을 수색한다', eff:{"army": 5, "warSupport": 10, "tension": 8, "relations": {"usa": 15}} },
+        { text:'국가 건설과 치안 훈련에 집중한다', eff:{"ind": 4, "stability": 6, "dip": 5, "treasury": 120} } ] },
+    { id:'afg_doha_2020', nation:'afghanistan', year:2020, month:2, name:'아슈라프 가니', title:'도하 협정', desc:'2020년 2월 29일 미국과 탈레반이 도하에서 철군 협정을 맺었습니다. 아프가니스탄 정부는 협상에서 빠져 있어 혼란이 커졌습니다.', choices:[
+        { text:'정부 대표단을 협상에 투입해 휴전을 이끌어낸다', eff:{"dip": 6, "stability": 5, "army": 3, "relations": {"usa": 10}} },
+        { text:'탈레반과의 대결을 준비해 군을 재정비한다', eff:{"army": 6, "warSupport": 9, "tension": 8} } ] },
+    { id:'afg_taliban_2021', nation:'afghanistan', year:2021, month:8, name:'하이바툴라 아훈드자다', title:'카불 함락과 탈레반 재집권', desc:'2021년 8월 15일 가니 대통령이 망명하고 탈레반이 카불에 들어왔습니다. 8월 30일 마지막 미군 수송기가 철수하며 20년 전쟁이 끝났습니다.', choices:[
+        { text:'탈레반이 전국을 장악하고 이슬람 토후국을 다시 세운다', eff:{"ideology": "fascist", "stability": 5, "army": 5, "warSupport": 12, "dip": -10, "relations": {"usa": -30}} },
+        { text:'각 세력과 협상해 포용 정부를 구성한다', eff:{"stability": 6, "dip": 6, "treasury": 60} } ] },
+    { id:'ukr_tsentralna_rada_1917', nation:'ukraine', year:1917, month:11, name:'미하일로 흐루셰우스키', title:'중앙 라다와 우크라이나 인민공화국', desc:'1917년 11월 20일 중앙 라다가 우크라이나 인민공화국을 선포하고 1918년 1월 22일 완전 독립을 선언했습니다. 볼셰비키와의 전쟁이 곧 시작됩니다.', choices:[
+        { text:'독립을 선포하고 국민군을 조직한다', eff:{"army": 5, "warSupport": 12, "dip": 6, "tension": 10, "relations": {"russia": -35}} },
+        { text:'러시아 임시정부와 자치 협상을 시도한다', eff:{"dip": 5, "stability": 5, "relations": {"russia": 10}} } ] },
+    { id:'ukr_brest_litovsk_1918', nation:'ukraine', year:1918, month:2, name:'브세볼로트 홀루보비치', title:'브레스트-리토프스크 조약', desc:'1918년 2월 9일 독일·오스트리아와 브레스트-리토프스크 조약을 맺어 독립을 승인받았습니다. 그러나 독일군의 진주와 헤트만 정권 수립을 허용해야 했습니다.', choices:[
+        { text:'독일과의 조약으로 독립을 승인받고 군대를 재건한다', eff:{"dip": 6, "army": 4, "relations": {"germany": 20, "russia": -15}} },
+        { text:'외국군 철수를 요구하고 공화국 헌법을 준비한다', eff:{"stability": 5, "dip": 4, "popShift": {"democratic": 12}} } ] },
+    { id:'ukr_act_zlyk_1919', nation:'ukraine', year:1919, month:1, name:'볼로디미르 비니첸코', title:'통일 결의와 내전', desc:'1919년 1월 22일 서우크라이나 인민공화국과 통일 결의를 채택했습니다. 하지만 볼셰비키·백군·폴란드와의 전쟁 끝에 1921년 리가 조약 뒤 소련 우크라이나로 편입됐습니다.', choices:[
+        { text:'통일을 선언하고 독립 전쟁을 이어간다', eff:{"army": 5, "warSupport": 12, "tension": 10, "stability": -4, "relations": {"russia": -30, "poland": -20}} },
+        { text:'협상으로 영토 일부를 지키고 휴전한다', eff:{"dip": 5, "stability": 6, "treasury": 80} } ] },
+    { id:'ukr_holodomor_1932', nation:'ukraine', year:1932, month:11, name:'요시프 스탈린', title:'홀로도모르 대기근', desc:'1932~1933년 강제 집단화와 곡물 징발로 우크라이나에서 수백만 명이 굶어 죽었습니다.', choices:[
+        { text:'집단 농장에 협력하고 곡물 할당량을 채운다', eff:{"stability": 4, "ind": 4, "treasury": 120, "popShift": {"communist": 10}} },
+        { text:'농민의 저항과 자급 경작을 묵인한다', eff:{"stability": -6, "ind": 3, "popShift": {"democratic": 12}, "army": -2} } ] },
+    { id:'ukr_war_1941', nation:'ukraine', year:1941, month:6, name:'니키타 흐루쇼프', title:'독소전쟁과 키이우 함락', desc:'1941년 6월 22일 독일군이 침공해 9월 19일 키이우를 차지했고, 우크라이나는 전선이 됐습니다. 1943년 11월 키이우가 수복됐습니다.', choices:[
+        { text:'소련군과 함께 전선을 지키고 산업을 후방으로 옮긴다', eff:{"army": 6, "ind": 5, "warSupport": 12, "tension": 14, "stability": -4, "relations": {"russia": 20, "germany": -35}} },
+        { text:'독일 점령하에서도 주민과 문화를 지킨다', eff:{"stability": 5, "dip": 4, "treasury": -40} } ] },
+    { id:'ukr_crimea_transfer_1954', nation:'ukraine', year:1954, month:2, name:'니키타 흐루쇼프', title:'크림반도 이양', desc:'1954년 2월 19일 흐루쇼프의 제안으로 크림반도가 러시아 소비에트 공화국에서 우크라이나로 넘어왔습니다.', choices:[
+        { text:'크림을 받아들이고 흑해 함대·항구를 정비한다', eff:{"navy": 5, "ind": 4, "dip": 3, "stability": 3} },
+        { text:'이양의 실익을 따지며 재정 지원을 요구한다', eff:{"treasury": 150, "dip": 4} } ] },
+    { id:'ukr_chernobyl_1986', nation:'ukraine', year:1986, month:4, name:'볼로디미르 셰르비츠키', title:'체르노빌 원전 사고', desc:'1986년 4월 26일 체르노빌 4호기가 폭발해 방사능이 유럽 전역에 퍼졌습니다. 소련 당국은 5월 14일에서야 사고를 공개했습니다.', choices:[
+        { text:'투명하게 사고를 공개하고 주민을 대피시킨다', eff:{"stability": -4, "dip": 5, "treasury": -120, "popShift": {"democratic": 18}} },
+        { text:'사고를 은폐하고 원전 가동을 이어간다', eff:{"stability": 5, "ind": 3, "popShift": {"communist": 8}, "tension": 6} } ] },
+    { id:'ukr_sovereignty_1990', nation:'ukraine', year:1990, month:7, name:'레오니드 크라우추크', title:'국가 주권 선언', desc:'1990년 7월 16일 우크라이나 최고회의가 국가 주권 선언을 채택했습니다. 이는 1991년 독립 국민투표의 바탕이 됐습니다.', choices:[
+        { text:'주권 선언을 계기로 민주화와 시장 개혁을 준비한다', eff:{"dip": 6, "ind": 4, "popShift": {"democratic": 18}, "stability": 4} },
+        { text:'소련 연방 내 자치를 넓히는 협상에 나선다', eff:{"dip": 5, "stability": 6, "relations": {"russia": 12}} } ] },
+
 
 ];
 
@@ -5251,8 +5362,9 @@ function sideRepresentative(side) {
 }
 function worldWarAlignmentAt(id, year) {
     const y = year || state.year;
-    if (y >= 1914 && y <= 1918 && state.wwiHappened !== false) return { kind: 'wwi', align: worldWarAlignment('wwi', id) };
-    if (y >= 1939 && y <= 1945 && state.wwiiHappened !== false) return { kind: 'wwii', align: worldWarAlignment('wwii', id) };
+    const _wwiY = worldWarYears('wwi'), _wwiiY = worldWarYears('wwii');
+    if (y >= _wwiY.start && y <= _wwiY.end && state.wwiHappened !== false) return { kind: 'wwi', align: worldWarAlignment('wwi', id) };
+    if (y >= _wwiiY.start && y <= _wwiiY.end && state.wwiiHappened !== false) return { kind: 'wwii', align: worldWarAlignment('wwii', id) };
     return null;
 }
 function factionAllowedByAlignment(id, fid, year) {
@@ -5273,7 +5385,7 @@ function worldWarDeclareTargets(kind, side) {
     if (kind === 'wwi') return side === 'allies' ? ['axis'] : side === 'axis' ? ['allies'] : [];
     // 2차대전: 민주주의·공산주의 국가들은 서로 선전포고하지 않는다. 군국주의-공산주의 전쟁은 1941년부터다.
     if (side === 'allies' || side === 'comintern') return ['axis'];
-    if (side === 'axis') return state.year >= 1941 ? ['allies', 'comintern'] : ['allies'];
+    if (side === 'axis') return state.year >= worldWarYears('wwii').start + 2 ? ['allies', 'comintern'] : ['allies'];
     return rivalFactions(side);
 }
 function worldWarJoinEff(kind, side, declare, extra) {
@@ -5898,7 +6010,8 @@ const VIRTUAL_FIGURE_NAMES = {
     mexico: { democratic: '엘레나 바르가스', communist: '라몬 세르반테스', fascist: '엑토르 살리나스' },
     iraq: { democratic: '카림 하산', communist: '타리크 살림', fascist: '오마르 자바리' },
     israel: { democratic: '노아 레비', communist: '다니엘 아미르', fascist: '에탄 골드' },
-    syria: { democratic: '라미아 하다드', communist: '파라스 나세르', fascist: '사미르 칼릴' }
+    syria: { democratic: '라미아 하다드', communist: '파라스 나세르', fascist: '사미르 칼릴' },
+    afghanistan: { democratic: '파르하드 라힘', communist: '자밀 아흐마드', fascist: '누룰 카리미' }
 };
 function virtualFigureForIdeology(fig) {
     const ideo = state.ideology || 'nonaligned';
@@ -6561,16 +6674,422 @@ function germanyDivisionText() {
 function germanyDivisionLine() { return germanyDivisionText() + (state.germanyDivisionBasis ? ' · ' + state.germanyDivisionBasis : ''); }
 function recordAltOutcome(year, isAlt) { if (!state.altOutcomes) state.altOutcomes = {}; state.altOutcomes[year] = !!isAlt; }
 function nationIndependent(id) { return state.nationId === id ? !state.colonized : !!(state.world && state.world[id] && state.world[id].status === 'independent'); }
-const EVENT_MONTHS = { 1910:8, 1914:8, 1915:5, 1917:11, 1918:11, 1936:7, 1937:7, 1939:9, 1940:6, 1941:12, 1943:9, 1945:8, 1947:9, 1948:8, 1949:10, 1950:6, 1961:8, 1962:10, 1991:12, 2001:9, 2003:3, 2011:5, 2014:3, 2021:8, 2022:2, 2023:10, gulf1990:8, desert_storm_1991:2 };
+const EVENT_MONTHS = { 1910:8, 1914:8, 1915:5, 1917:11, 1918:11, 1936:7, 1937:7, 1939:9, 1940:6, 1941:12, 1943:9, 1945:8, 1947:9, 1948:8, 1949:10, 1950:6, 1961:8, 1962:10, 1991:12, 2001:9, 2003:3, 2011:5, 2014:3, 2021:8, 2022:2, 2023:10, gulf1990:8, desert_storm_1991:2, vietnam1965:3, vietnam_peace_1973:1 };
+// ===== 동적 전쟁·휴전 시점 엔진 (2026-12-27) =====
+// 역사 기준 연·월에 고정돼 있던 핵심 분쟁·휴전 이벤트를 그 시점의 세계 상태(긴장도·군비·국력비·동맹·안정도·경제·선행 분기)로
+// 앞당기거나 늦춘다. 기본은 정시(shift 0)이고, 조건 점수 합이 문턱(기본 10)을 넘을 때만 허용 창(±6~36개월) 안에서 움직인다.
+// follow: 선행 이벤트(발발 → 참전·함락·진주만)가 움직인 만큼 함께 움직이는 연쇄 규칙. 팝업·로그·연대기에 ⏱ 근거 줄을 남긴다.
+const TIMING_CFG = { threshold: 10, full: 26, minShift: 2 };
+let _eventTimingCtx = null;
+function timingIdx(y, m) { return y * 12 + (m - 1); }
+function timingAddMonths(y, m, delta) { const idx = y * 12 + (m - 1) + delta; return { y: Math.floor(idx / 12), m: (idx % 12) + 1 }; }
+function timingEventKey(e) { return String(e && (e.key || e.year)); }
+function timingT() { return Math.max(0, Math.min(100, Math.round(state.tension || 0))); }
+function timingDip() { return Math.round((state.stats && state.stats.dip) || 0); }
+function timingP(id) { try { return altPower(id); } catch (e) { return 0; } }
+function timingRel(a, b) { try { return altRel(a, b); } catch (e) { return 0; } }
+function timingPct(a, b) { return b > 0 ? Math.round(a / b * 100) : 0; }
+function timingSum(items) { let d = 0; (items || []).forEach(x => { d += x[0]; }); return d; }
+function timingTopLabels(items, wantSign) {
+    const all = [...(items || [])].sort((a, b) => Math.abs(b[0]) - Math.abs(a[0]));
+    const pick = list => {
+        const out = [];
+        for (const x of list) { if (Math.abs(x[0]) >= 3 && x[1] && !out.includes(x[1])) { out.push(x[1]); if (out.length >= 2) break; } }
+        return out;
+    };
+    let out = wantSign ? pick(all.filter(x => (x[0] > 0) === (wantSign > 0))) : pick(all);
+    if (!out.length) out = pick(all);
+    if (!out.length && all.length && all[0][1]) out.push(all[0][1]);
+    return out.join(' · ') || '기본 조건';
+}
+function timingShiftFromScore(net, rule) {
+    const th = rule.threshold || TIMING_CFG.threshold;
+    if (Math.abs(net) < th) return 0;
+    const span = net > 0 ? (rule.early || 0) : (rule.late || 0);
+    if (!span) return 0;
+    const full = rule.full || TIMING_CFG.full;
+    const k = Math.min(1, Math.max(0.3, (Math.abs(net) - th + 2) / Math.max(1, full - th)));
+    const m = Math.max(TIMING_CFG.minShift, Math.min(span, Math.round(span * k)));
+    return net > 0 ? -m : m;
+}
+// 규칙별 점수 배열 [점수, 근거]. 양수 = 앞당김(조기 발발·조기 종전·조기 휴전), 음수 = 늦춤(지연·장기화).
+const TIMING_RULES = {
+    1914: { name: '제1차 세계대전 발발', early: 12, late: 24, full: 26, tagEarly: '조기 발발', tagLate: '지연 발발', check: () => {
+        const it = [], T = timingT(), dip = timingDip();
+        const add = (p, l) => { if (p) it.push([p, l]); };
+        if (T >= 70) add(4 + (T - 65) * 0.5, '긴장도 높음(' + T + ')');
+        else if (T <= 20) add(-(7 + (20 - T) * 0.3), '긴장도 낮음(' + T + ')');
+        else if (T <= 35) add(-3, '긴장도 낮음(' + T + ')');
+        if ((factionOf('germany') !== 'nonaligned' && factionOf('france') !== 'nonaligned') || (state.bilateralPairs || []).length >= 3) add(7, '동맹 블록 결성');
+        const cen = timingP('germany') + timingP('austria'), ent = timingP('france') + timingP('uk') + timingP('russia');
+        if (cen > 0 && ent > 0) {
+            if (cen >= ent * 0.82) add(8, '열강 군비 경쟁(' + timingPct(cen, ent) + '%)');
+            else if (cen <= ent * 0.32) add(-10, '독일 군사력 열세(' + timingPct(cen, ent) + '%)');
+        }
+        const host = (timingRel('germany', 'france') + timingRel('germany', 'uk') + timingRel('russia', 'austria')) / 3;
+        if (host <= -40) add(8, '열강 적대(' + Math.round(host) + ')');
+        else if (host >= 40) add(-9, '열강 화해(+' + Math.round(host) + ')');
+        if (dip >= 65) add(-12, '외교력 높음(' + dip + ')');
+        if ((state.wars || []).length || (state.aiWars || []).length) add(6, '전쟁·분쟁 진행 중');
+        const ws = Math.round(state.warSupport === undefined ? 50 : state.warSupport);
+        if (ws >= 70) add(4, '전쟁 지지도 높음(' + ws + '%)');
+        return it;
+    } },
+    1915: { name: '이탈리아 참전', follow: '1914', early: 12, late: 12 },
+    1917: { name: '러시아 혁명', follow: '1914', early: 12, late: 12 },
+    1918: { name: '제1차 세계대전 종전', early: 10, late: 18, full: 26, tagEarly: '조기 종전', tagLate: '종전 지연', check: () => {
+        const it = [], T = timingT(), dip = timingDip(), S = Math.round(state.stability || 0);
+        const add = (p, l) => { if (p) it.push([p, l]); };
+        const cen = timingP('germany') + timingP('austria') + timingP('ottoman'), ent = timingP('france') + timingP('uk') + timingP('russia') + timingP('usa');
+        if (cen > 0 && ent > 0) {
+            if (cen <= ent * 0.45) add(14, '동맹국 전력 붕괴(' + timingPct(cen, ent) + '%)');
+            else if (cen >= ent * 1.02) add(-12, '동맹국 우세(' + timingPct(cen, ent) + '%)');
+        }
+        const ws = Math.round(state.warSupport === undefined ? 50 : state.warSupport);
+        if (ws <= 35) add(9, '전쟁 지지도 낮음(' + ws + '%)'); else if (ws >= 70) add(-6, '전쟁 지지도 높음(' + ws + '%)');
+        if (S <= 40) add(7, '본국 안정도 낮음(' + S + ')'); else if (S >= 80) add(-6, '본국 안정도 높음(' + S + ')');
+        if (T >= 70) add(-5, '긴장도 높음(' + T + ')');
+        if (dip >= 65) add(6, '외교력 높음(' + dip + ')');
+        if (altOutcome(1917)) add(-8, '러시아 혁명 좌절(1917)');
+        return it;
+    } },
+    1939: { name: '제2차 세계대전 발발', early: 18, late: 18, full: 28, tagEarly: '조기 발발', tagLate: '지연 발발', check: () => {
+        const it = [], T = timingT(), dip = timingDip();
+        const add = (p, l) => { if (p) it.push([p, l]); };
+        if (T >= 70) add(4 + (T - 65) * 0.5, '긴장도 높음(' + T + ')');
+        else if (T <= 20) add(-(7 + (20 - T) * 0.3), '긴장도 낮음(' + T + ')');
+        else if (T <= 35) add(-3, '긴장도 낮음(' + T + ')');
+        if (altOutcome(1933)) add(-14, '독일 공화정 존속(1933)');
+        if (altOutcome(1914)) add(-6, '1차대전 회피(1914)');
+        const ag = ideologyOf('germany') === 'fascist' ? 1 : 0, ai = ideologyOf('italy') === 'fascist' ? 1 : 0;
+        if (ag && ai) add(8, '파시즘 블록 결속'); else if (!ag) add(-8, '독일 비군국주의 체제');
+        const host = (timingRel('germany', 'poland') + timingRel('germany', 'france') + timingRel('germany', 'uk')) / 3;
+        if (host <= -40) add(8, '열강 적대(' + Math.round(host) + ')');
+        else if (host >= 40) add(-9, '열강 화해(+' + Math.round(host) + ')');
+        const ax = timingP('germany') + timingP('italy'), al = timingP('france') + timingP('uk');
+        if (ax > 0 && al > 0) {
+            if (ax >= al * 0.85) add(6, '추축 군사력 우세(' + timingPct(ax, al) + '%)');
+            else if (ax <= al * 0.35) add(-10, '추축 군사력 열세(' + timingPct(ax, al) + '%)');
+        }
+        if (dip >= 65) add(-12, '외교력 높음(' + dip + ')');
+        const ws = Math.round(state.warSupport === undefined ? 50 : state.warSupport);
+        if (ws >= 70) add(4, '전쟁 지지도 높음(' + ws + '%)');
+        if ((state.wars || []).length || (state.aiWars || []).length) add(5, '전쟁·분쟁 진행 중');
+        return it;
+    } },
+    1940: { name: '프랑스 함락', follow: '1939', early: 18, late: 18 },
+    1941: { name: '진주만 공습', follow: '1939', early: 18, late: 18 },
+    1943: { name: '이탈리아 항복', follow: '1939', early: 18, late: 18 },
+    1945: { name: '제2차 세계대전 종전', early: 7, late: 18, full: 26, tagEarly: '조기 종전', tagLate: '종전 지연', check: () => {
+        const it = [], T = timingT(), dip = timingDip(), S = Math.round(state.stability || 0);
+        const add = (p, l) => { if (p) it.push([p, l]); };
+        const ax = timingP('germany') + timingP('italy') + timingP('japan'), al = timingP('usa') + timingP('uk') + timingP('russia') + timingP('china');
+        if (ax > 0 && al > 0) {
+            if (ax <= al * 0.45) add(12, '추축 전력 붕괴(' + timingPct(ax, al) + '%)');
+            else if (ax >= al * 0.95) add(-12, '추축 우세(' + timingPct(ax, al) + '%)');
+        }
+        const ws = Math.round(state.warSupport === undefined ? 50 : state.warSupport);
+        if (ws <= 35) add(8, '전쟁 지지도 낮음(' + ws + '%)'); else if (ws >= 70) add(-6, '전쟁 지지도 높음(' + ws + '%)');
+        if (S <= 40) add(6, '본국 안정도 낮음(' + S + ')');
+        if (T >= 70) add(-4, '긴장도 높음(' + T + ')');
+        if (dip >= 65) add(6, '외교력 높음(' + dip + ')');
+        if (altOutcome(1943)) add(-6, '이탈리아 항복 지연(1943)');
+        return it;
+    } },
+    1950: { name: '6·25 전쟁 발발', early: 12, late: 24, full: 26, tagEarly: '조기 발발', tagLate: '지연 발발', check: () => {
+        const it = [], T = timingT(), dip = timingDip();
+        const add = (p, l) => { if (p) it.push([p, l]); };
+        if (state.koreaUnifiedBy || state.koreaDivided === false) return [[-30, '한반도 통일·분단 없음']];
+        if (T >= 70) add(5, '긴장도 높음(' + T + ')');
+        else if (T <= 20) add(-(9 + (20 - T) * 0.3), '긴장도 낮음(' + T + ')');
+        else if (T <= 35) add(-4, '긴장도 낮음(' + T + ')');
+        const kn = timingRel('korea', 'north_korea');
+        if (kn <= -60) add(8, '남북 적대(' + Math.round(kn) + ')'); else if (kn >= 15) add(-12, '남북 우호(+' + Math.round(kn) + ')');
+        const kp = timingP('korea'), np = timingP('north_korea');
+        if (kp > 0 && np > 0) {
+            if (np >= kp * 1.3) add(10, '북한 군사력 우세(' + timingPct(np, kp) + '%)');
+            else if (np <= kp * 0.6) add(-8, '남한 군사력 우세(' + timingPct(kp, np) + '%)');
+        }
+        if (altOutcome(1949)) add(-8, '중국 국민정부 승리(1949)');
+        if (dip >= 65) add(-10, '외교력 높음(' + dip + ')');
+        const ws = Math.round(state.warSupport === undefined ? 50 : state.warSupport);
+        if (ws >= 70 && (state.nationId === 'korea' || state.nationId === 'north_korea')) add(4, '전쟁 지지도 높음(' + ws + '%)');
+        return it;
+    } },
+    vietnam1965: { name: '베트남 전쟁 확대', early: 12, late: 24, full: 26, tagEarly: '조기 확대', tagLate: '확대 지연', check: () => {
+        const it = [], T = timingT(), dip = timingDip();
+        const add = (p, l) => { if (p) it.push([p, l]); };
+        if (T >= 70) add(6, '긴장도 높음(' + T + ')'); else if (T <= 20) add(-(8 + (20 - T) * 0.3), '긴장도 낮음(' + T + ')');
+        const vu = timingRel('vietnam', 'usa');
+        if (vu <= -40) add(8, '베트남-미국 적대(' + Math.round(vu) + ')'); else if (vu >= 20) add(-10, '베트남-미국 우호(+' + Math.round(vu) + ')');
+        const ws = Math.round(state.warSupport === undefined ? 50 : state.warSupport);
+        if (ws >= 70) add(6, '전쟁 지지도 높음(' + ws + '%)'); else if (ws <= 35) add(-6, '전쟁 지지도 낮음(' + ws + '%)');
+        const up = timingP('usa'), vp = timingP('vietnam');
+        if (up > 0 && vp > 0 && up >= vp * 2) add(6, '미국 압도적 군사력(' + timingPct(up, vp) + '%)');
+        if (dip >= 65) add(-10, '외교력 높음(' + dip + ')');
+        if (ideologyOf('vietnam') !== 'communist') add(-6, '베트남 비공산 체제');
+        return it;
+    } },
+    vietnam_peace_1973: { name: '베트남 파리 평화협정', early: 12, late: 24, full: 26, tagEarly: '조기 평화', tagLate: '전쟁 장기화', check: () => {
+        const it = [], T = timingT(), dip = timingDip(), S = Math.round(state.stability || 0);
+        const add = (p, l) => { if (p) it.push([p, l]); };
+        if (T <= 20) add(8, '긴장도 낮음(' + T + ')'); else if (T >= 70) add(-6, '긴장도 높음(' + T + ')');
+        const ws = Math.round(state.warSupport === undefined ? 50 : state.warSupport);
+        if (ws <= 35) add(10, '전쟁 지지도 낮음(' + ws + '%)'); else if (ws >= 70) add(-8, '전쟁 지지도 높음(' + ws + '%)');
+        const up = timingP('usa'), vp = timingP('vietnam');
+        if (up > 0 && vp > 0) { if (up >= vp * 2) add(-10, '미국 압도적 군사력(' + timingPct(up, vp) + '%)'); else if (up <= vp * 1.1) add(6, '전력 균형(' + timingPct(up, vp) + '%)'); }
+        if (dip >= 65) add(8, '외교력 높음(' + dip + ')');
+        if (S <= 40) add(6, '본국 안정도 낮음(' + S + ')');
+        if (state.ideology === 'communist') add(-4, '본국 공산 체제(강경 노선)');
+        return it;
+    } },
+    gulf1990: { name: '걸프전 발발', early: 6, late: 9, full: 24, tagEarly: '조기 발발', tagLate: '지연 발발', check: () => {
+        const it = [], T = timingT();
+        const add = (p, l) => { if (p) it.push([p, l]); };
+        if (T >= 70) add(6, '긴장도 높음(' + T + ')'); else if (T <= 20) add(-8, '긴장도 낮음(' + T + ')');
+        const iu = timingRel('iraq', 'usa');
+        if (iu <= -45) add(8, '이라크-미국 적대(' + Math.round(iu) + ')'); else if (iu >= 15) add(-8, '이라크-미국 우호(+' + Math.round(iu) + ')');
+        const isr = timingRel('iraq', 'saudi');
+        if (isr <= -25) add(6, '이라크-사우디 적대(' + Math.round(isr) + ')');
+        const ip = timingP('iraq'), sp = timingP('saudi');
+        if (ip > 0 && sp > 0 && ip >= sp * 1.3) add(6, '이라크 군사력 우세(' + timingPct(ip, sp) + '%)');
+        const ws = Math.round(state.warSupport === undefined ? 50 : state.warSupport);
+        if (ws >= 70) add(4, '전쟁 지지도 높음(' + ws + '%)');
+        if (state.nationId === 'iraq' && state.ideology === 'fascist') add(4, '본국 권위주의 체제');
+        return it;
+    } },
+    desert_storm_1991: { name: '사막의 폭풍', follow: 'gulf1990', early: 6, late: 9 },
+    1991: { name: '소련 해체와 냉전 종식', early: 12, late: 36, full: 28, tagEarly: '조기 냉전 종식', tagLate: '냉전 종식 지연', check: () => {
+        const it = [], T = timingT(), dip = timingDip();
+        const add = (p, l) => { if (p) it.push([p, l]); };
+        if (altOutcome(1985)) add(-16, '소련 강경 노선(1985)');
+        const rp = timingP('russia'), up = timingP('usa');
+        if (rp > 0 && up > 0) {
+            if (rp >= up * 0.9) add(-12, '소련 전력 유지(' + timingPct(rp, up) + '%)');
+            else if (rp <= up * 0.45) add(10, '소련 전력 약화(' + timingPct(rp, up) + '%)');
+        }
+        const ri = Math.round(altStat('russia', 'ind')), ui = Math.round(altStat('usa', 'ind'));
+        if (ri > 0 && ui > 0 && ri <= ui * 0.45) add(8, '소련 경제 침체(' + ri + '%)');
+        if (T <= 20) add(6, '긴장도 낮음(' + T + ')'); else if (T >= 60) add(-6, '긴장도 높음(' + T + ')');
+        if (state.ideology === 'communist') add(-8, '본국 공산 체제(소련 유지)');
+        const rw = altWarCount('russia');
+        if (rw > 0) add(6, '소련 전쟁 피로(' + rw + '건)');
+        if (state.nationId === 'russia' && Math.round(state.stability || 0) <= 40) add(5, '본국 안정도 낮음(' + Math.round(state.stability || 0) + ')');
+        if (dip >= 65) add(6, '외교력 높음(' + dip + ')');
+        return it;
+    } },
+    2001: { name: '9·11과 아프가니스탄 전쟁', early: 12, late: 12, full: 26, tagEarly: '조기 발발', tagLate: '지연 발발', check: () => {
+        const it = [], T = timingT(), dip = timingDip();
+        const add = (p, l) => { if (p) it.push([p, l]); };
+        if (T >= 70) add(4 + (T - 65) * 0.5, '긴장도 높음(' + T + ')'); else if (T <= 20) add(-(8 + (20 - T) * 0.3), '긴장도 낮음(' + T + ')');
+        const ua = timingRel('usa', 'afghanistan');
+        if (ua <= -40) add(6, '미국-아프가니스탄 적대(' + Math.round(ua) + ')'); else if (ua >= 20) add(-10, '미국-아프가니스탄 우호(+' + Math.round(ua) + ')');
+        const ws = Math.round(state.warSupport === undefined ? 50 : state.warSupport);
+        if (ws >= 70) add(6, '전쟁 지지도 높음(' + ws + '%)'); else if (ws <= 35) add(-5, '전쟁 지지도 낮음(' + ws + '%)');
+        if (altWarCount('usa') >= 2) add(-8, '미국 다중 전선(' + altWarCount('usa') + '건)');
+        if (dip >= 65) add(-8, '외교력 높음(' + dip + ')');
+        return it;
+    } },
+    2003: { name: '이라크 전쟁', early: 12, late: 24, full: 26, tagEarly: '조기 발발', tagLate: '지연 발발', check: () => {
+        const it = [], T = timingT(), dip = timingDip();
+        const add = (p, l) => { if (p) it.push([p, l]); };
+        const ui = timingRel('usa', 'iraq');
+        if (ui <= -45) add(10, '미국-이라크 적대(' + Math.round(ui) + ')'); else if (ui >= 15) add(-8, '미국-이라크 우호(+' + Math.round(ui) + ')');
+        if (T >= 70) add(6, '긴장도 높음(' + T + ')'); else if (T <= 20) add(-8, '긴장도 낮음(' + T + ')');
+        if (timingRel('usa', 'uk') >= 55) add(6, '미영 동맹(+' + Math.round(timingRel('usa', 'uk')) + ')');
+        const up = timingP('usa'), ip = timingP('iraq');
+        if (up > 0 && ip > 0 && up >= ip * 2.5) add(6, '압도적 군사력 우위(' + timingPct(up, ip) + '%)');
+        const ws = Math.round(state.warSupport === undefined ? 50 : state.warSupport);
+        if (ws >= 70) add(4, '전쟁 지지도 높음(' + ws + '%)');
+        if (dip >= 65) add(-10, '외교력 높음(' + dip + ')');
+        return it;
+    } },
+    2014: { name: '크림반도 병합과 IS의 발흥', early: 12, late: 12, full: 26, tagEarly: '조기 발발', tagLate: '지연 발발', check: () => {
+        const it = [], T = timingT(), dip = timingDip();
+        const add = (p, l) => { if (p) it.push([p, l]); };
+        const ru = timingRel('russia', 'ukraine');
+        if (ru <= -40) add(10, '러-우 적대(' + Math.round(ru) + ')'); else if (ru >= 20) add(-12, '러-우 우호(+' + Math.round(ru) + ')');
+        if (T >= 70) add(6, '긴장도 높음(' + T + ')'); else if (T <= 20) add(-8, '긴장도 낮음(' + T + ')');
+        const rp = timingP('russia'), up = timingP('ukraine');
+        if (rp > 0 && up > 0 && rp >= up * 1.6) add(8, '러시아 군사력 우세(' + timingPct(rp, up) + '%)');
+        if (dip >= 65) add(-8, '외교력 높음(' + dip + ')');
+        return it;
+    } },
+    2021: { name: '카불 함락과 미군 철군', early: 12, late: 6, full: 26, tagEarly: '조기 철군', tagLate: '철군 지연', check: () => {
+        const it = [], T = timingT(), dip = timingDip();
+        const add = (p, l) => { if (p) it.push([p, l]); };
+        const ws = Math.round(state.warSupport === undefined ? 50 : state.warSupport);
+        if (ws <= 35) add(10, '전쟁 지지도 낮음(' + ws + '%)'); else if (ws >= 70) add(-8, '전쟁 지지도 높음(' + ws + '%)');
+        if (altWarCount('usa') >= 2) add(6, '미국 다중 전선(' + altWarCount('usa') + '건)');
+        if (T <= 25) add(4, '긴장도 낮음(' + T + ')'); else if (T >= 70) add(-8, '긴장도 높음(' + T + ')');
+        if (state.nationId === 'afghanistan' && (state.stats.army || 0) <= 12) add(6, '정부군 약화(' + Math.round(state.stats.army || 0) + ')');
+        if (dip >= 65) add(-6, '외교력 높음(' + dip + ')');
+        return it;
+    } },
+    2022: { name: '러시아의 우크라이나 전면 침공', early: 12, late: 12, full: 26, tagEarly: '조기 발발', tagLate: '지연 발발', check: () => {
+        const it = [], T = timingT(), dip = timingDip();
+        const add = (p, l) => { if (p) it.push([p, l]); };
+        const ru = timingRel('russia', 'ukraine');
+        if (ru <= -45) add(12, '러-우 적대(' + Math.round(ru) + ')'); else if (ru >= 20) add(-14, '러-우 우호(+' + Math.round(ru) + ')');
+        if (T >= 70) add(6, '긴장도 높음(' + T + ')'); else if (T <= 20) add(-8, '긴장도 낮음(' + T + ')');
+        const rp = timingP('russia'), up = timingP('ukraine');
+        if (rp > 0 && up > 0) { if (rp >= up * 1.5) add(10, '러시아 군사력 우세(' + timingPct(rp, up) + '%)'); else if (rp <= up * 0.8) add(-10, '우크라이나 국력 대등(' + timingPct(rp, up) + '%)'); }
+        const ws = Math.round(state.warSupport === undefined ? 50 : state.warSupport);
+        if (state.nationId === 'russia' && ws >= 70) add(4, '전쟁 지지도 높음(' + ws + '%)');
+        if (dip >= 65) add(-10, '외교력 높음(' + dip + ')');
+        return it;
+    } },
+    2023: { name: '이스라엘-하마스 전쟁', early: 6, late: 12, full: 24, tagEarly: '조기 발발', tagLate: '지연 발발', check: () => {
+        const it = [], T = timingT(), dip = timingDip();
+        const add = (p, l) => { if (p) it.push([p, l]); };
+        const ii = timingRel('israel', 'iran'), isy = timingRel('israel', 'syria');
+        if (ii <= -60) add(4, '이스라엘-이란 적대(' + Math.round(ii) + ')');
+        if (isy <= -45) add(3, '이스라엘-시리아 적대(' + Math.round(isy) + ')');
+        if (T >= 70) add(4 + (T - 65) * 0.5, '긴장도 높음(' + T + ')'); else if (T <= 20) add(-(8 + (20 - T) * 0.3), '긴장도 낮음(' + T + ')');
+        if (Math.round(altStat('israel', 'army')) >= 40) add(3, '이스라엘 군사력 강화(' + Math.round(altStat('israel', 'army')) + ')');
+        if (dip >= 65) add(-8, '외교력 높음(' + dip + ')');
+        return it;
+    } }
+};
+function timingScoreOf(key) {
+    const meta = timingRuleMeta(key); if (!meta) return null;
+    const rule = meta.rule;
+    if (rule.follow) { const lp = timingPlanFor(rule.follow); return { key: String(key), follow: rule.follow, net: 0, items: [], label: lp ? (lp.label || '') : '', shift: lp ? (lp.shift || 0) : 0 }; }
+    const items = rule.check() || [];
+    const net = timingSum(items);
+    return { key: String(key), net, items, label: timingTopLabels(items), shift: timingShiftFromScore(net, rule) };
+}
+function timingRuleMeta(key) {
+    const rule = TIMING_RULES[key]; if (!rule) return null;
+    const ev = EVENTS.find(e => timingEventKey(e) === String(key)); if (!ev) return null;
+    const m = (ev.key && EVENT_MONTHS[ev.key]) || EVENT_MONTHS[ev.year] || 1;
+    return { rule, ev, base: { y: ev.year, m }, baseIdx: timingIdx(ev.year, m) };
+}
+function evYearOfKey(key) { const ev = EVENTS.find(e => timingEventKey(e) === String(key)); return ev ? ev.year : null; }
+function timingPlanFor(key) {
+    key = String(key);
+    if (!state.timingPlan || typeof state.timingPlan !== 'object') state.timingPlan = {};
+    const meta = timingRuleMeta(key); if (!meta) return null;
+    const cur = state.timingPlan[key];
+    if (cur && typeof cur === 'object' && cur.y) return cur;
+    const rule = meta.rule, base = meta.base, baseIdx = meta.baseIdx;
+    const nowIdx = timingIdx(state.year || 0, state.month || 1);
+    const openIdx = baseIdx - (rule.early || 0);
+    if (nowIdx < openIdx) return null;
+    let shift = 0, label = '';
+    if (rule.follow) {
+        const lp = timingPlanFor(rule.follow);
+        if (lp && lp.shift) {
+            shift = lp.shift;
+            if (shift < -(rule.early || 0)) shift = -(rule.early || 0);
+            if (shift > (rule.late || 0)) shift = rule.late || 0;
+            label = lp.label || '';
+        }
+    } else {
+        const items = rule.check() || [];
+        shift = timingShiftFromScore(timingSum(items), rule);
+        label = timingTopLabels(items, -shift);
+    }
+    const scStart = timingIdx(state.scenarioYear || 1870, 1);
+    // 시나리오의 기준 사건(1914 시나리오의 1914 대전 발발 등)은 그 시나리오가 정의하는 역사적 순간이므로 정시로 고정한다.
+    if (evYearOfKey(key) === (state.scenarioYear || 0)) shift = 0;
+    let dIdx = baseIdx + shift;
+    if (baseIdx > scStart && dIdx <= scStart) { dIdx = scStart + 1; shift = dIdx - baseIdx; }
+    const d = timingAddMonths(base.y, base.m, shift);
+    const lrule = rule.follow ? TIMING_RULES[rule.follow] : null;
+    const tag = !shift ? '' : (shift < 0 ? (rule.tagEarly || (lrule && lrule.tagEarly) || '조기') : (rule.tagLate || (lrule && lrule.tagLate) || '지연'));
+    const plan = { key, y: d.y, m: d.m, baseY: base.y, baseM: base.m, shift, tag, label, at: { y: state.year, m: state.month } };
+    state.timingPlan[key] = plan;
+    return plan;
+}
+function ensureTimingPlans() {
+    if (!state.timingPlan || typeof state.timingPlan !== 'object') state.timingPlan = {};
+    const scYear = state.scenarioYear || 1870;
+    Object.keys(TIMING_RULES).forEach(key => {
+        const ev = EVENTS.find(e => timingEventKey(e) === key);
+        if (!ev || ev.year < scYear || state.triggeredEvents.has(ev.key || ev.year)) return;
+        timingPlanFor(key);
+    });
+}
+function timingDueDateOf(e) {
+    const key = timingEventKey(e);
+    if (TIMING_RULES[key]) { const p = timingPlanFor(key); if (p) return { y: p.y, m: p.m }; }
+    return { y: e.year, m: (e.key && EVENT_MONTHS[e.key]) || EVENT_MONTHS[e.year] || 1 };
+}
+function timingYearText(ev) {
+    const tp = (state.timingPlan || {})[timingEventKey(ev)];
+    if (tp && tp.shift) return `${state.year}년 ${state.month}월`;
+    return `${ev.year}년`;
+}
+function timingLineOf(p) {
+    if (!p || !p.shift) return '';
+    const n = Math.abs(p.shift);
+    const when = p.shift < 0 ? '빠름' : '늦음';
+    return `⏱ ${p.tag} (${p.label} → 기준 ${p.baseY}년 ${p.baseM}월보다 ${n}개월 ${when} · ${p.y}년 ${p.m}월 발동)`;
+}
+function announceTimingLine(title, line) {
+    if (!line) return;
+    addLog('[동적 시점] ' + title + ' · ' + line, 'amber');
+    recordChronicle('[동적 시점] ' + title + ' · ' + line);
+}
+// 6·25 휴전 시점 동적화 — 기준 36개월(1953년 7월 정전 협정). 교착·외교 중재·전쟁 피로면 조기, 결정적 우세·높은 지지도면 장기화.
+const KOREA_TRUCE = { base: 36, min: 22, max: 56 };
+function computeKoreanTruceScore(w) {
+    const it = [], T = timingT(), dip = timingDip();
+    const add = (p, l) => { if (p) it.push([p, l]); };
+    const prog = Math.abs((w && w.progress) || 0);
+    if (prog <= 20) add(8, '전선 교착(' + Math.round(prog) + '%)');
+    else if (prog <= 35) add(4, '전선 교착(' + Math.round(prog) + '%)');
+    else if (prog >= 60) add(-10, '결정적 우세(' + Math.round(prog) + '%)');
+    if (w && w.unIntervention && w.chinaIntervention) add(8, '미·중 개입 교착');
+    else if (!(w && w.unIntervention) || !(w && w.chinaIntervention)) add(-6, '외부 개입 미약');
+    if (dip >= 65) add(8, '외교력 높음(' + dip + ')'); else if (dip <= 15) add(-4, '외교력 낮음(' + dip + ')');
+    if (T >= 75) add(8, '긴장도 높음(' + T + ')'); else if (T <= 25) add(4, '긴장도 낮음(' + T + ')');
+    const ws = Math.round(state.warSupport === undefined ? 50 : state.warSupport);
+    if (ws >= 70) add(-8, '전쟁 지지도 높음(' + ws + '%)'); else if (ws <= 35) add(8, '전쟁 지지도 낮음(' + ws + '%)');
+    if (typeof worldWarActive === 'function' && (worldWarActive('wwii') || worldWarActive('wwi'))) add(6, '세계대전 확산 우려');
+    return it;
+}
+function koreanWarTrucePlan(w) {
+    if (w && w.trucePlan) return w.trucePlan;
+    const rule = { early: KOREA_TRUCE.base - KOREA_TRUCE.min, late: KOREA_TRUCE.max - KOREA_TRUCE.base, full: 28 };
+    const items = computeKoreanTruceScore(w);
+    const shift = timingShiftFromScore(timingSum(items), rule);
+    const months = Math.max(KOREA_TRUCE.min, Math.min(KOREA_TRUCE.max, KOREA_TRUCE.base + shift));
+    const real = months - KOREA_TRUCE.base;
+    const plan = { shift: real, months, base: KOREA_TRUCE.base, label: timingTopLabels(items), tag: real < 0 ? '조기 휴전' : real > 0 ? '휴전 장기화' : '' };
+    if (w) w.trucePlan = plan;
+    return plan;
+}
+function koreanWarTruceMonth(w) { return koreanWarTrucePlan(w).months; }
+function timingTruceLine(t) {
+    if (!t || !t.shift) return '';
+    const n = Math.abs(t.shift);
+    const when = t.shift < 0 ? '빠름' : '늦음';
+    return `⏱ ${t.tag} (${t.label} → 기준 ${t.base}개월보다 ${n}개월 ${when} · ${t.months}개월 만에 휴전)`;
+}
+
 function checkEvents() {
     const evKeyOf = e => e.key || e.year;
     const evMonthOf = e => (e.key && EVENT_MONTHS[e.key]) || EVENT_MONTHS[e.year] || 1;
-    EVENTS.forEach(e => { if (e.year < (state.scenarioYear || 1870)) state.triggeredEvents.add(evKeyOf(e)); });
-    const pendingToday = EVENTS.filter(e => e.year === state.year && e.year >= (state.scenarioYear || 1870) && !state.triggeredEvents.has(evKeyOf(e)));
-    const ev = pendingToday.find(e => state.month >= evMonthOf(e)); // 실제 발생 월 전에는 뜨지 않는다
-    if (!ev && pendingToday.length) return; // 같은 해의 다른 이벤트가 아직 달하기 전이면 기다린다
+    const scStartYear = state.scenarioYear || 1870;
+    EVENTS.forEach(e => { if (e.year < scStartYear) state.triggeredEvents.add(evKeyOf(e)); });
+    // 동적 시점: 창이 열린 이벤트의 계획일을 먼저 세우고, 계획일이 도래한 이벤트를 이른 순서로 띄운다.
+    ensureTimingPlans();
+    const nowIdx = timingIdx(state.year, state.month);
+    const pend = EVENTS.filter(e => e.year >= scStartYear && !state.triggeredEvents.has(evKeyOf(e))).map(e => {
+        const d = timingDueDateOf(e);
+        return { e, y: d.y, m: d.m, idx: timingIdx(d.y, d.m) };
+    });
+    const dueNow = pend.filter(x => x.idx <= nowIdx).sort((a, b) => a.idx - b.idx);
+    const ev = dueNow.length ? dueNow[0].e : null;
+    if (!ev && pend.some(x => x.y === state.year)) return; // 같은 해의 다른 이벤트가 아직 달하기 전이면 기다린다
     if (ev) {
         state.triggeredEvents.add(evKeyOf(ev));
+        const _tp = (state.timingPlan || {})[timingEventKey(ev)] || null;
+        const _tline = timingLineOf(_tp);
+        _eventTimingCtx = _tline || null;
+        if (_tline) announceTimingLine(ev.title || '', _tline);
         if (!state.eventStats) state.eventStats = { historical: 0, alt: 0, replaced: 0 };
         // 연쇄 정합성: 대전이 회피·연기된 세계에서는 종전·전후 이벤트를 그 세계 기준으로 교체
         const wwiiEnded = worldWarFlag('wwii').ended && state.wwiiHappened === true;
@@ -6615,7 +7134,7 @@ function checkEvents() {
             }[ev.year];
             if (ev.year === 1940 && wwiiEnded) chainEv = ['전쟁은 이미 끝났다', '2차 대전이 이미 종료된 세계에서는 프랑스 함락 같은 후속 사건이 일어나지 않습니다. 전후 질서 속에서 유럽이 재편되고 있습니다.'];
             if (ev.year === 1945 && wwiiEnded) chainEv = ['전후 질서 정착', '대전은 이미 앞서 끝났습니다. 종전 선언 대신 전후 질서의 정착이 이어집니다.'];
-            showModal('대체역사', `${ev.year}년`, chainEv[0], chainEv[1], isProvisionalGov() ? provisionalEventChoices(ev.year) : [
+            showModal('대체역사', timingYearText(ev), chainEv[0], chainEv[1], isProvisionalGov() ? provisionalEventChoices(ev.year) : [
                 { text: '새 질서에 맞춰 외교를 재정비한다', eff: { dip: 5, stability: 6, tension: -6 } },
                 { text: '군비 경쟁에 뒤처지지 않게 전력을 키운다', eff: { army: 5, navy: 4, tension: 6 } }
             ]);
@@ -6629,18 +7148,18 @@ function checkEvents() {
             if (ev.year === 1922) state.ussrOutcome = 'unresolved';
             if (ev.year === 1933) state.naziOutcome = 'unresolved';
             if (ev.year === 1949) { applyChina1949Unresolved(); rollGermanyDivision(); addLog(`[독일 분단 판정] ${germanyDivisionLine()}`, 'sky'); }
-            if (ev.year === 1914) setWorldWarFlag('wwi', { happened: false, ended: true, endedYear: 1914 });
-            if (ev.year === 1939) setWorldWarFlag('wwii', { happened: false, ended: true, endedYear: 1939 });
+            if (ev.year === 1914) setWorldWarFlag('wwi', { happened: false, ended: true, endedYear: state.year });
+            if (ev.year === 1939) setWorldWarFlag('wwii', { happened: false, ended: true, endedYear: state.year });
             state.eventStats.replaced++;
             addLog(`[대체역사] ${josa("'" + ev.title + "'", '은/는')} 바뀐 세계 정세로 일어나지 않았습니다.`, 'sky');
-            showModal('대체역사', `${ev.year}년`, '바뀐 세계의 질서', `역사책에 적힐 뻔한 사건은 이 세계에서는 일어나지 않았습니다. 합병·괴뢰로 바뀐 세력 구도가 새로운 질서를 만들고 있습니다.`, isProvisionalGov() ? provisionalEventChoices(ev.year) : [
+            showModal('대체역사', timingYearText(ev), '바뀐 세계의 질서', `역사책에 적힐 뻔한 사건은 이 세계에서는 일어나지 않았습니다. 합병·괴뢰로 바뀐 세력 구도가 새로운 질서를 만들고 있습니다.`, isProvisionalGov() ? provisionalEventChoices(ev.year) : [
                 { text: '새 질서에 맞춰 외교를 재정비한다', eff: { dip: 4, stability: 4, tension: -4 } },
                 { text: '힘의 공백을 노려 군비를 확충한다', eff: { army: 3, navy: 3, tension: 4 } }
             ]);
         } else if ((_altRoll = altRollHistory(ev)).ok) {
             recordAltOutcome(evKeyOf(ev), true);
-            if (ev.year === 1914) setWorldWarFlag('wwi', { happened: false, ended: true, endedYear: 1914, austriaOutcome: 'survives', ottomanOutcome: 'survives' });
-            if (ev.year === 1939) setWorldWarFlag('wwii', { happened: false, ended: true, endedYear: 1939 });
+            if (ev.year === 1914) setWorldWarFlag('wwi', { happened: false, ended: true, endedYear: state.year, austriaOutcome: 'survives', ottomanOutcome: 'survives' });
+            if (ev.year === 1939) setWorldWarFlag('wwii', { happened: false, ended: true, endedYear: state.year });
             state.eventStats.alt++;
             if (ev.year === 1941 && state.wwiiHappened === true && !worldWarFlag('wwii').ended) {
                 // 태평양 전쟁만 회피된 세계다. 독일-러시아 등 나머지 핵심 전쟁은 그대로 벌어진다.
@@ -6655,13 +7174,13 @@ function checkEvents() {
             if (alt) {
                 let altTitle = alt.title, altDesc = alt.desc;
                 if (ev.year === 1949) altDesc = `역사와 달리 중국 내전이 국민정부 승리로 끝나 대만 분단 없이 중화민국이 본토와 대만을 함께 다스립니다. ${germanyDivisionText()}`;
-                showModal('대체역사 이벤트', `${ev.year}년`, sanitizeRegimeText(altTitle), sanitizeRegimeText(altDesc), contextualizeEventChoices(ev, alt.choices, true), { basis: _altRoll.basis });
+                showModal('대체역사 이벤트', timingYearText(ev), sanitizeRegimeText(altTitle), sanitizeRegimeText(altDesc), contextualizeEventChoices(ev, alt.choices, true), { basis: _altRoll.basis });
             }
-            else showModal('대체역사 이벤트', `${ev.year}년`, sanitizeRegimeText(ev.title) + ' — 다른 전개', sanitizeRegimeText(ev.desc) + '\n\n그러나 역사는 예상과 다른 방향으로 흘러갑니다.', contextualizeEventChoices(ev, ev.choices.map(c => ({ text: c.text, eff: { ...(c.eff || {}), tension: -((c.eff || {}).tension || 0) } })), true), { basis: _altRoll.basis });
+            else showModal('대체역사 이벤트', timingYearText(ev), sanitizeRegimeText(ev.title) + ' — 다른 전개', sanitizeRegimeText(ev.desc) + '\n\n그러나 역사는 예상과 다른 방향으로 흘러갑니다.', contextualizeEventChoices(ev, ev.choices.map(c => ({ text: c.text, eff: { ...(c.eff || {}), tension: -((c.eff || {}).tension || 0) } })), true), { basis: _altRoll.basis });
         } else {
             recordAltOutcome(evKeyOf(ev), false);
-            if (ev.year === 1914) setWorldWarFlag('wwi', { happened: true, ended: false, endedYear: null, startedYear: 1914 });
-            if (ev.year === 1939) setWorldWarFlag('wwii', { happened: true, ended: false, endedYear: null, startedYear: 1939 });
+            if (ev.year === 1914) setWorldWarFlag('wwi', { happened: true, ended: false, endedYear: null, startedYear: state.year });
+            if (ev.year === 1939) setWorldWarFlag('wwii', { happened: true, ended: false, endedYear: null, startedYear: state.year });
             // 팝업이 뜨는 순간 실제 전쟁도 시작돼 있어야 한다. 플레이어 선택과 무관하게 핵심 쌍을 만든다.
             if (ev.year === 1937) ensurePrincipalWar('japan', 'china', { breakAlliance: false });
             if (ev.year === 1914) ensureWorldWarCoreWars('wwi');
@@ -6690,9 +7209,11 @@ function checkEvents() {
                 histTitle = state.germanyDivisionOutcome === 'divided' ? '중화인민공화국 수립 · 대만 분단 · 독일 분단' : '중화인민공화국 수립 · 대만 분단';
                 histDesc = `${state.wwiiHappened === false ? '세계대전은 회피됐지만 중국 내전은 역사대로 공산당 승리로 끝났습니다.' : '국공내전에서 공산당이 승리했습니다.'} 본토에 중화인민공화국이 수립됐고, 국민정부는 대만으로 옮겨가 중화민국으로 존속합니다. ${germanyDivisionText()}`;
             }
-            showModal('세계사 이벤트', `${ev.year}년`, sanitizeRegimeText(histTitle), sanitizeRegimeText(histDesc), contextualizeEventChoices(ev, ev.choices, false));
+            showModal('세계사 이벤트', timingYearText(ev), sanitizeRegimeText(histTitle), sanitizeRegimeText(histDesc), contextualizeEventChoices(ev, ev.choices, false));
         }
-    } else if (state.month === 1 && Math.random() < 0.14) {
+    }
+    _eventTimingCtx = null;
+    if (!ev && state.month === 1 && Math.random() < 0.14) {
         if (isProvisionalGov()) {
             const inIndependenceWar = (state.wars || []).some(w => w.target === 'japan' && !w.defensive);
             showModal('임시정부 돌발 이벤트', `${state.year}년`,
@@ -6765,7 +7286,7 @@ function isImportantModal(cat, title, choices, opts) {
     if (opts && (opts.important || opts.force)) return true;
     if (/바뀐 세계의 질서|통일 한반도의 외교|핵 대결 없는|독립 조선과의 관계|민족자결주의|무장 평화의 균열|열강 협조 체제|유럽 긴장 고조|러시아 개혁 위기/.test(title)) return false;
     const head = `${cat} ${title}`;
-    if (/프롤로그|불러오기|선전포고 확인|영토 처리|전쟁 승리|전쟁 패배|저항 전쟁|교착|원정|적 원정|평화협정|핵무기|핵 충돌|쿠바|통일|독립 봉기|파산|전후 동맹|한일합방|6·25|남침|세계대전|대전 발발|대전 종전|합병|독립운동 폭발|양자 동맹 체결|양자 동맹 해지|광복|정부 수립|분단|혁명|대공황|개혁개방|소련 해체|정상회담|평화 프로세스|중요인물|9·11|걸프전|이라크 전쟁|아프가니스탄|빈 라덴|크림반도|하마스|이슬람국가|우크라이나 전면/.test(head)) return true;
+    if (/프롤로그|불러오기|선전포고 확인|영토 처리|전쟁 승리|전쟁 패배|저항 전쟁|교착|원정|적 원정|평화협정|핵무기|핵 충돌|쿠바|통일|독립 봉기|파산|전후 동맹|한일합방|6·25|남침|세계대전|대전 발발|대전 종전|합병|독립운동 폭발|양자 동맹 체결|양자 동맹 해지|광복|정부 수립|분단|혁명|대공황|개혁개방|소련 해체|정상회담|평화 프로세스|중요인물|9·11|걸프전|이라크 전쟁|아프가니스탄|빈 라덴|크림반도|하마스|이슬람국가|우크라이나 전면|베트남/.test(head)) return true;
     return false;
 }
 function isMinorModal(cat, title, desc, choices, opts) {
@@ -6864,6 +7385,7 @@ function stripFoldDetail(text) {
 }
 function showModal(cat, yearText, title, desc, choices, opts) {
     opts = opts || {};
+    if (!opts.timing && _eventTimingCtx) opts = { ...opts, timing: _eventTimingCtx };
     const y = minorModalYear(yearText);
     const minorYear = (cat.includes('세계사') || cat.includes('대체역사')) && y && MINOR_EVENT_YEARS.has(y);
     if (!isImportantModal(cat, title, choices, opts) && (isMinorModal(cat, title, desc, choices, opts) || minorYear || (choices && choices.length <= 1 && !/프롤로그|불러오기/.test(cat)))) {
@@ -6885,6 +7407,12 @@ function _renderModal(item) {
         const basisText = (opts && opts.basis) ? String(opts.basis) : '';
         basisEl.innerText = basisText ? ('🔎 ' + basisText) : '';
         if (basisText) basisEl.classList.remove('hidden'); else basisEl.classList.add('hidden');
+    }
+    const timingEl = document.getElementById('event-timing');
+    if (timingEl) {
+        const timingText = (opts && opts.timing) ? String(opts.timing) : '';
+        timingEl.innerText = timingText;
+        if (timingText) timingEl.classList.remove('hidden'); else timingEl.classList.add('hidden');
     }
     const hint = document.getElementById('event-hint');
     const important = opts.important !== undefined ? opts.important
@@ -7070,8 +7598,8 @@ function applyEffect(e) {
         });
         state.eventWar = false;
         state.inWar = false;
-        if (state.year >= 1939 && state.year <= 1946 && state.wwiiHappened === true) markWorldWarEnded('wwii', '종전 이벤트');
-        if (state.year >= 1914 && state.year <= 1919 && state.wwiHappened === true) markWorldWarEnded('wwi', '종전 이벤트');
+        if (state.year >= worldWarYears('wwii').start && state.year <= worldWarYears('wwii').end + 1 && state.wwiiHappened === true) markWorldWarEnded('wwii', '종전 이벤트');
+        if (state.year >= worldWarYears('wwi').start && state.year <= worldWarYears('wwi').end + 1 && state.wwiHappened === true) markWorldWarEnded('wwi', '종전 이벤트');
         if (ended.length) s.push(`전쟁 ${ended.length}건 종전·불가침 ${e.truceYears || 10}년`, ...endedLines);
         else s.push('종전 상태 확인');
     }
@@ -7808,7 +8336,7 @@ function ensurePrincipalWar(attackerId, defenderId, opts) {
 function ensureWorldWarCoreWars(kind, opts) {
     opts = opts || {};
     const pairs = (WORLD_WAR_CORE_PAIRS[kind] || []).filter(([a, b, entry]) =>
-        entry <= state.year && !(opts.excludePairs || []).some(([x, y]) => (x === a && y === b) || (x === b && y === a)));
+        entry + worldWarEntryShift(kind) <= state.year && !(opts.excludePairs || []).some(([x, y]) => (x === a && y === b) || (x === b && y === a)));
     const started = [];
     const qualify = ([a, b]) => {
         if (!nationIndependent(a) || !nationIndependent(b)) return false;
@@ -7849,14 +8377,14 @@ function startFactionWar(fidA, fidB, opts) {
     const addPair = (a, b) => { if (a && b && a !== b && cross(a, b) && !pairs.some(([x, y]) => (x === a && y === b) || (x === b && y === a))) pairs.push([a, b]); };
     if (opts.principalPair && opts.principalPair.length >= 2) addPair(opts.principalPair[0], opts.principalPair[1]);
     // 핵심 참전국 쌍은 참전 시점이 된 것부터 전부 당사국 전쟁으로 만든다.
-    (WORLD_WAR_CORE_PAIRS[warKind] || []).forEach(([a, b, entry]) => { if (entry <= state.year) addPair(a, b); });
+    (WORLD_WAR_CORE_PAIRS[warKind] || []).forEach(([a, b, entry]) => { if (entry + (warKind ? worldWarEntryShift(warKind) : 0) <= state.year) addPair(a, b); });
     // 본국이 참전하면 핵심 상대 최소 2개국과는 당사국으로 싸운다(고정 쌍에 없는 편성에서도 보장).
     if (inA.has(state.nationId) || inB.has(state.nationId)) {
         const opponents = (inA.has(state.nationId) ? membersB : membersA)
             .filter(id => {
                 const role = warKind && WORLD_WAR_ALIGNMENT[warKind] ? WORLD_WAR_ALIGNMENT[warKind][id] : null;
                 if (role && (role.tier === 'neutral' || role.tier === 'support' || role.tier === 'unavailable')) return false;
-                if (role && role.entryYear && role.entryYear > state.year) return false;
+                if (role && role.entryYear && role.entryYear + (warKind ? worldWarEntryShift(warKind) : 0) > state.year) return false;
                 return !isBilateralPair(state.nationId, id);
             })
             .sort((x, y) => nationPowerForFaction(y) - nationPowerForFaction(x));
@@ -8469,14 +8997,14 @@ function endFactionWar(fidA, fidB, truceYears, opts) {
     const endedFw = (state.factionWars || []).find(fw => factionWarPairKey(fw.a, fw.b) === factionWarPairKey(fidA, fidB));
     state.factionWars = (state.factionWars || []).filter(fw => factionWarPairKey(fw.a, fw.b) !== factionWarPairKey(fidA, fidB));
     const winnerFaction = opts && opts.winnerFaction;
-    const warKind = (endedFw && endedFw.worldWar) || (state.year >= 1914 && state.year <= 1919 && ['allies','axis'].includes(fidA) && ['allies','axis'].includes(fidB) ? 'wwi' : null);
+    const warKind = (endedFw && endedFw.worldWar) || (state.year >= worldWarYears('wwi').start && state.year <= worldWarYears('wwi').end + 1 && ['allies','axis'].includes(fidA) && ['allies','axis'].includes(fidB) ? 'wwi' : null);
     if (warKind === 'wwi' && winnerFaction) {
         setWorldWarFlag('wwi', { winnerSide: winnerFaction, loserSide: winnerFaction === fidA ? fidB : fidA });
         evaluateWwiOutcome('austria'); evaluateWwiOutcome('ottoman');
     }
     if (endedFw && endedFw.worldWar) markWorldWarEnded(endedFw.worldWar, '양자 동맹국 전쟁 종전');
-    else if (state.year >= 1939 && state.year <= 1946 && ['allies','axis','comintern'].includes(fidA) && ['allies','axis','comintern'].includes(fidB)) markWorldWarEnded('wwii', '양자 동맹국 전쟁 종전');
-    else if (state.year >= 1914 && state.year <= 1919 && ['allies','axis'].includes(fidA) && ['allies','axis'].includes(fidB)) markWorldWarEnded('wwi', '양자 동맹국 전쟁 종전');
+    else if (state.year >= worldWarYears('wwii').start && state.year <= worldWarYears('wwii').end + 1 && ['allies','axis','comintern'].includes(fidA) && ['allies','axis','comintern'].includes(fidB)) markWorldWarEnded('wwii', '양자 동맹국 전쟁 종전');
+    else if (state.year >= worldWarYears('wwi').start && state.year <= worldWarYears('wwi').end + 1 && ['allies','axis'].includes(fidA) && ['allies','axis'].includes(fidB)) markWorldWarEnded('wwi', '양자 동맹국 전쟁 종전');
     state.tension = Math.max(0, state.tension - 12);
     syncFactionState(true);
     addLog(`[집단 정전] 양자 동맹국 전쟁 ${endedLines.length}건이 함께 끝났습니다: ${endedLines.map(x => x.replace(/^· /, '')).join(' / ') || '종료된 양자 전쟁 없음'}`, 'sky');
@@ -8665,10 +9193,10 @@ function processFactionMaintenance() {
     ensureBilateralPairs();
     normalizePuppetOwnership();
     // 구세이브 복구: 핵심 참전국 전쟁이 빠진 채 대전이 진행 중이면 한 번만 채워 넣는다.
-    if (state.wwiiHappened === true && !worldWarFlag('wwii').ended && !state.wwiiCoreWarsEnsured && state.year >= 1939 && state.year <= 1945) {
+    if (state.wwiiHappened === true && !worldWarFlag('wwii').ended && !state.wwiiCoreWarsEnsured && state.year >= worldWarYears('wwii').start && state.year <= worldWarYears('wwii').end) {
         ensureWorldWarCoreWars('wwii', { excludePairs: altOutcome(1937) ? [['japan', 'china']] : [] });
     }
-    if (state.wwiHappened === true && !worldWarFlag('wwi').ended && !state.wwiCoreWarsEnsured && state.year >= 1914 && state.year <= 1918) {
+    if (state.wwiHappened === true && !worldWarFlag('wwi').ended && !state.wwiCoreWarsEnsured && state.year >= worldWarYears('wwi').start && state.year <= worldWarYears('wwi').end) {
         ensureWorldWarCoreWars('wwi');
     }
     // 대전이 실제로 끝났을 때만 전후 체제를 켠다. 연도만으로 켜지 않는다.
@@ -8929,9 +9457,10 @@ const GEO = {
     new_zealand:{lat:-41.29,lon:174.78,terrain:0.09,depth:'두 섬·산악·해협'},
     iraq:{lat:33.32,lon:44.36,terrain:0.09,depth:'메소포타미아 평원·사막'},
     israel:{lat:31.78,lon:35.22,terrain:0.08,depth:'레반트 해안·네게브 사막'},
-    syria:{lat:33.51,lon:36.29,terrain:0.10,depth:'시리아 사막·고원'}
+    syria:{lat:33.51,lon:36.29,terrain:0.10,depth:'시리아 사막·고원'},
+    afghanistan:{lat:34.53,lon:69.17,terrain:0.16,depth:'힌두쿠시 산맥·고원'}
 };
-const LAND_PAIRS = new Set(['france|germany','germany|russia','china|korea','china|north_korea','china|russia','korea|russia','korea|north_korea','north_korea|russia','austria|germany','austria|italy','austria|russia','austria|ottoman','france|italy','france|spain','ottoman|russia','china|india','canada|usa','mexico|usa','iran|ottoman','india|iran','egypt|saudi','ottoman|saudi','iran|saudi','austria|poland','germany|poland','poland|russia','poland|ukraine','russia|ukraine','germany|netherlands','portugal|spain','greece|ottoman','china|vietnam','argentina|brazil','argentina|chile','finland|russia','finland|sweden','iran|iraq','iraq|ottoman','iraq|syria','iraq|saudi','israel|egypt','israel|syria','saudi|syria']);
+const LAND_PAIRS = new Set(['france|germany','germany|russia','china|korea','china|north_korea','china|russia','korea|russia','korea|north_korea','north_korea|russia','austria|germany','austria|italy','austria|russia','austria|ottoman','france|italy','france|spain','ottoman|russia','china|india','canada|usa','mexico|usa','iran|ottoman','india|iran','egypt|saudi','ottoman|saudi','iran|saudi','austria|poland','germany|poland','poland|russia','poland|ukraine','russia|ukraine','germany|netherlands','portugal|spain','greece|ottoman','china|vietnam','argentina|brazil','argentina|chile','finland|russia','finland|sweden','iran|iraq','iraq|ottoman','iraq|syria','iraq|saudi','israel|egypt','israel|syria','saudi|syria','iran|afghanistan','afghanistan|china']);
 const SHORT_SEA_PAIRS = new Set(['france|uk','germany|uk','japan|korea','japan|north_korea','china|japan','china|taiwan','japan|taiwan','korea|taiwan','japan|russia','italy|spain','italy|ottoman','spain|uk','france|ottoman','netherlands|uk','portugal|uk','greece|uk','greece|italy','australia|indonesia','indonesia|vietnam','indonesia|japan','ottoman|ukraine','poland|sweden','australia|new_zealand','japan|philippines','philippines|taiwan','philippines|vietnam','thailand|vietnam','australia|philippines']);
 const CAPTURE_ORDER = {
     germany:['함부르크','쾰른','베를린','뮌헨'], uk:['포츠머스','리버풀','런던','에든버러'],
@@ -8951,7 +9480,8 @@ const CAPTURE_ORDER = {
     south_africa:['더반','케이프타운','프리토리아','요하네스버그'], ukraine:['오데사','하르키우','키이우','리비우'],
     ethiopia:['디레다와','곤다르','메켈레','아디스아바바'], thailand:['푸껫','치앙마이','콘깬','방콕'], philippines:['다바오','세부','일로일로','마닐라'],
     chile:['안토파가스타','콘셉시온','발파라이소','산티아고'], finland:['오울루','투르쿠','탐페레','헬싱키'], new_zealand:['더니딘','크라이스트처치','오클랜드','웰링턴'],
-    iraq:['바스라','모술','아르빌','바그다드'], israel:['하이파','텔아비브','베어셰바','예루살렘'], syria:['알레포','홈스','라타키아','다마스쿠스']
+    iraq:['바스라','모술','아르빌','바그다드'], israel:['하이파','텔아비브','베어셰바','예루살렘'], syria:['알레포','홈스','라타키아','다마스쿠스'],
+    afghanistan:['칸다하르','헤라트','마자르이샤리프','카불']
 };
 function pairKey(a,b){ return [a,b].sort().join('|'); }
 function haversineKm(a,b){
@@ -9029,7 +9559,7 @@ const TERRAIN_TAGS = {
     uk: ['island'], japan: ['island'], australia: ['island'], new_zealand: ['island'], indonesia: ['island', 'jungle'], taiwan: ['island'], philippines: ['island', 'jungle'],
     austria: ['mountain'], ottoman: ['mountain'], iran: ['mountain'], greece: ['mountain'], korea: ['mountain'], ethiopia: ['mountain'], chile: ['mountain', 'desert'],
     vietnam: ['jungle'], thailand: ['jungle'], brazil: ['jungle'],
-    saudi: ['desert'], egypt: ['desert'], iraq: ['desert'], syria: ['desert'], israel: ['desert']
+    saudi: ['desert'], egypt: ['desert'], iraq: ['desert'], syria: ['desert'], israel: ['desert'], afghanistan: ['mountain', 'desert']
 };
 const SEASON_EMOJI = { spring: '🌱', summer: '☀️', autumn: '🍂', winter: '❄️' };
 function seasonOf(month){ const m = month || state.month || 1; return (m >= 3 && m <= 5) ? 'spring' : (m >= 6 && m <= 8) ? 'summer' : (m >= 9 && m <= 11) ? 'autumn' : 'winter'; }
@@ -9464,7 +9994,7 @@ function processWars() {
         // 보급 상한은 진격만 막는다. 후퇴는 항상 가능하고, 상한 위 전선은 서서히 물러난다.
         const wwCap = w.worldWar ? worldWarFrontCap(w.months, w.worldWar) : 100;
         w.progress = clampFrontProgress(w.progress, nextProgress, Math.min(w.frontUpperCap, wwCap), Math.max(w.frontLowerCap, -wwCap));
-        if (w.koreanWar && w.months < 36) w.progress = Math.max(-80, Math.min(80, w.progress)); // 개입 국면에서는 조기 완전 통일 불가
+        if (w.koreanWar && w.months < koreanWarTruceMonth(w)) w.progress = Math.max(-80, Math.min(80, w.progress)); // 개입 국면에서는 조기 완전 통일 불가
         // 상한에 붙은 채 압도하면 돌파가 일어나 결정전으로 이어진다. 돌파 후에는 점령 거점으로 보급을 이어야 한다.
         if(w.progress>=w.frontUpperCap-1&&ratio>=1.85&&w.frontUpperCap>=58) w.breakthrough=(w.breakthrough||0)+1;
         else if(w.progress<=w.frontLowerCap+1&&ratio<=0.62&&w.frontLowerCap<=-58) w.breakthrough=(w.breakthrough||0)-1;
@@ -9549,7 +10079,7 @@ function processWars() {
         const strainLimit=(supplyInfo.supply<0.18?9:14) + (w.worldWar ? 18 : 0);
         if(w.supplyStrain>=strainLimit && Math.abs(w.progress)<100){ w.expeditionFailed=true; w.pending=true; showWarResolution(w); return; }
         const stalemateDue = !(w.nextResolutionAt && w.months < w.nextResolutionAt);
-        if (w.progress >= 100 || w.progress <= -100 || (stalemateDue && (w.months >= (w.worldWar === 'wwii' ? 84 : w.worldWar === 'wwi' ? 60 : 72) || (w.koreanWar && w.months >= 36 && Math.abs(w.progress) < 75)))) { w.pending = true; showWarResolution(w); return; }
+        if (w.progress >= 100 || w.progress <= -100 || (stalemateDue && (w.months >= (w.worldWar === 'wwii' ? 84 : w.worldWar === 'wwi' ? 60 : 72) || (w.koreanWar && w.months >= koreanWarTruceMonth(w) && Math.abs(w.progress) < 75)))) { w.pending = true; showWarResolution(w); return; }
         // AI가 불리하면 평화협정을 제안한다.
         const enemyDisadvantaged=!w.koreanWar && !(w.worldWar && w.months < 48) && (w.progress>=35 || (w.months>=18&&w.progress>=15) || (supplyInfo.supply<0.30&&w.months>=6&&w.progress>=0)); // 대전은 4년 전 단독 강화 제안 없음
         if(enemyDisadvantaged && !(w.aiPeaceCooldown>0) && Math.random()<0.10){ aiProposePeace(w); return; }
@@ -9949,12 +10479,14 @@ function showWarResolution(w) {
         ]);
         return;
     }
-    if (w.unificationWar && (w.months >= 72 || (w.koreanWar && w.months >= 36)) && Math.abs(w.progress) < 100) {
+    if (w.unificationWar && (w.months >= 72 || (w.koreanWar && w.months >= koreanWarTruceMonth(w))) && Math.abs(w.progress) < 100) {
+        const _ktLine = timingTruceLine(koreanWarTrucePlan(w));
+        if (_ktLine && !w._truceAnnounced) { w._truceAnnounced = true; announceTimingLine('남북한 휴전 협정', _ktLine); }
         showModal('교착 상태', `${state.year}년`, '휴전 협정',
             `통일 전쟁이 길게 교착됐습니다. 휴전선을 긋고 전쟁을 멈출 것인지 선택하십시오.`, [
             { text: '휴전 협정을 맺는다 (불가침 20년 · 분단 유지)', action: () => { e.truceUntil = state.year + 20; state.relations[w.target] = -70; state.tension = Math.max(0, state.tension - 14); state.stability = Math.min(100, state.stability + 6); endWar(w); addLog('[휴전 협정] 통일 전쟁이 휴전으로 끝났습니다. 분단은 이어집니다.', 'sky'); renderDiplomacy(); updateUI(); return ['휴전 20년']; } },
             { text: '총력전으로 통일을 강행한다 (안정도 -8)', action: () => { w.nextResolutionAt = (w.months || 0) + 24; w.pending = false; state.stability = Math.max(0, state.stability - 8); addLog('[총력전] 통일을 위해 전쟁을 계속합니다.', 'rose'); renderDiplomacy(); updateUI(); return []; } }
-        ]);
+        ], { timing: _ktLine });
         return;
     }
     if (w.expeditionFailed) {
@@ -10495,7 +11027,7 @@ function processAIWars() {
         if (x.koreanWar) { if (x.months <= 3) delta += 3; else if (x.months >= 12) delta = delta * 0.25 - x.progress * 0.045; else delta *= 0.5; }
         const aiWwCap = x.worldWar ? worldWarFrontCap(x.months, x.worldWar) : 100;
         let next=clampFrontProgress(x.progress, x.progress+delta, Math.min(infoA.frontCap, aiWwCap), Math.max(-infoB.frontCap, -aiWwCap));
-        if (x.koreanWar && x.months < 36) next = Math.max(-80, Math.min(80, next));
+        if (x.koreanWar && x.months < koreanWarTruceMonth(x)) next = Math.max(-80, Math.min(80, next));
         // 상한에 붙은 채 압도하면 돌파가 일어나 결정전으로 이어진다.
         if(next>=infoA.frontCap-1&&ratio>=1.6&&infoA.frontCap>=58) x.breakthrough=(x.breakthrough||0)+1;
         else if(next<=-infoB.frontCap+1&&ratio<=0.62&&infoB.frontCap>=58) x.breakthrough=(x.breakthrough||0)-1;
@@ -10533,14 +11065,16 @@ function processAIWars() {
             state.aiWars = state.aiWars.filter(y => y !== x);
             continue;
         }
-        if (x.progress >= 100 || x.progress <= -100 || x.months >= (x.worldWar === 'wwii' ? 84 : x.worldWar === 'wwi' ? 60 : 72) || (x.koreanWar && x.months >= 36 && Math.abs(x.progress) < 75)) {
+        if (x.progress >= 100 || x.progress <= -100 || x.months >= (x.worldWar === 'wwii' ? 84 : x.worldWar === 'wwi' ? 60 : 72) || (x.koreanWar && x.months >= koreanWarTruceMonth(x) && Math.abs(x.progress) < 75)) {
             const winner = x.progress >= 0 ? x.a : x.b, loser = x.progress >= 0 ? x.b : x.a;
             const W = state.world[winner], L = state.world[loser];
             const roll = Math.random();
-            if ((x.months >= (x.worldWar === 'wwii' ? 84 : x.worldWar === 'wwi' ? 60 : 72) || (x.koreanWar && x.months >= 36)) && Math.abs(x.progress) < 100) {
+            if ((x.months >= (x.worldWar === 'wwii' ? 84 : x.worldWar === 'wwi' ? 60 : 72) || (x.koreanWar && x.months >= koreanWarTruceMonth(x))) && Math.abs(x.progress) < 100) {
                 setAiTruce(x.a, x.b, x.unificationWar ? 20 : 10);
                 addLog(x.unificationWar ? `[휴전 협정] 남북한 통일 전쟁이 교착 끝에 휴전으로 끝났습니다. 분단은 이어집니다.` : `[해외 휴전] ${nationName(x.a)}와 ${nationName(x.b)}의 전쟁이 교착 끝에 끝났습니다.`, 'sky');
-                worldNewsPopup(`🕊 ${nationName(x.a)} ↔ ${nationName(x.b)} 휴전`, [x.unificationWar ? '남북한 통일 전쟁이 교착 끝에 휴전으로 끝났습니다.' : '전쟁이 교착 끝에 휴전으로 끝났습니다.']);
+                const _ktAi = x.koreanWar ? timingTruceLine(koreanWarTrucePlan(x)) : '';
+                if (_ktAi) announceTimingLine('남북한 휴전 협정', _ktAi);
+                worldNewsPopup(`🕊 ${nationName(x.a)} ↔ ${nationName(x.b)} 휴전`, [x.unificationWar ? '남북한 통일 전쟁이 교착 끝에 휴전으로 끝났습니다.' : '전쟁이 교착 끝에 휴전으로 끝났습니다.', _ktAi].filter(Boolean));
             } else if (x.role === 'support') {
                 // 지원 참전국은 패전국의 영토를 가져가지 않는다. 배상만 받고 철수하며, 처리는 당사국 전쟁에서 정해진다.
                 L.army = Math.max(1, Math.floor(L.army * 0.7)); W.ind += 2;
@@ -10698,6 +11232,7 @@ const MAP_SHAPES = {
     iraq: { d:'M567.2,184.1L566.1,180L572.2,176.6L573.3,172.6L573,170.1L574.5,169.3L576,167.3L577.2,166.7L580.4,167.2L581.4,168L582.7,167.4L584.5,171.4L586.3,172.4L586.5,174.3L585.1,175.5L584.5,178.1L586.4,181.2L589.8,183.1L591.2,185.6L590.8,188L591.7,188L591.7,189.7L593.2,191.5L589.7,191.1L587.7,194.2L582.5,194L574.7,187.3L570.6,185Z', label:[614,206], fs:11, color:'#d97706', short:'이라크', leader:[580.6,181.3] },
     israel: { d:'M557.6,182.3L557.1,183.3L556.1,182.8L555.5,185.1L556.2,185.4L555.5,185.9L555.3,186.8L556.7,186.3L556.7,187.6L555.3,192.9L553.5,187.2L554.3,186.1L555.8,181L556.8,181L557.1,180.4L557.8,180.4Z', label:[468,214], fs:10, color:'#38bdf8', short:'이스라엘', leader:[555.3,185.3] },
     syria: { d:'M557.6,182.3L558.5,178.6L560,177.3L559.6,176L558.3,175.8L558.1,173.3L558.7,171.9L560.2,170.5L560.4,168.6L561.3,169.3L564.4,168.3L565.8,169L568.1,169L571.3,167.7L576,167.3L574.5,169.3L573,170.1L573.3,172.6L572.2,176.6L560.6,183.6Z', label:[557,191], fs:11, color:'#a78bfa', short:'시리아', leader:[563.9,174.7] },
+    afghanistan: { d:'M643.1,166.8L644.7,166.8L647.6,167.9L649.6,166.9L650.5,167.5L651.4,166L653.1,166.1L653.8,164.2L655,163.1L656.5,163.8L656.2,164.9L657.1,165L656.8,167.8L657.9,168.9L660.1,167.9L661.8,166.4L666.6,166.6L667.1,167.6L664.1,168.6L657.9,169.6L656.3,171.1L657.3,174.1L655.9,175.5L656,176.8L655.2,178L652.6,177.9L653.7,180.1L651.9,180.9L650.7,182.9L650.9,184.9L649.8,185.9L648.8,185.6L646.7,186L646.3,186.9L644.3,186.9L642.7,188.8L642.6,191.6L639,193L637.1,192.7L636.5,193.4L634.9,193L632.1,193.5L627.4,191.8L630,188.8L629.7,186.7L627.6,186.1L626.5,181.4L627.7,179.5L626.5,179L628.4,172.5L631.2,173.8L633.3,173.3L633.9,171.8L636.1,171.3L637.6,170.3L638.2,167.6L640.5,167L641,165.8Z', label:[706,174], fs:10, color:'#7c3aed', short:'아프가니스탄', leader:[641.7,178] },
 };
 const KOREA_WHOLE_PATH = 'M808.8,165.5L810.2,165.3L811.3,163.8L814.5,163.5L814.9,162.7L817.3,166.6L817.9,168.7L818,172.6L816.9,174.4L814.4,175L812.2,176.4L809.7,176.7L809.4,174.9L809.9,172.4L808.7,168.9L810.7,168.4Z' + 'M821.2,150.1L821.6,150.7L820.6,150.5L818.5,152.7L818.6,155.1L817.2,155.9L815.7,157.4L813.8,158L812.6,158.9L812.2,160.7L814.9,162.7L814.5,163.5L811.3,163.8L810.2,165.3L808.8,165.5L807.5,164.9L807.1,165.5L806.3,165.8L806.2,165.2L804.8,164.3L805.5,162.9L806.2,162.5L805.9,161.9L806.6,160.1L806.5,159.5L804.8,159.2L803.5,158.3L805.8,156.2L808.8,154.4L810.8,152L812.1,153.1L814.5,153.2L814,151.4L818.3,150L819.4,148.1Z';
 const MAP_CITIES = {
@@ -10742,17 +11277,18 @@ const MAP_CITIES = {
     iraq: [['바그다드',581.6,180.2], ['바스라',591.1,189.6], ['모술',578.1,170.2], ['아르빌',580.6,170.7]],
     israel: [['예루살렘',556.2,185.3], ['텔아비브',554.9,184.3], ['하이파',555.5,182], ['베어셰바',555,187.1]],
     syria: [['다마스쿠스',559.1,179.6], ['알레포',561.5,170.7], ['홈스',560.3,175.5], ['라타키아',557.8,172.9]],
+    afghanistan: [['카불',650.6,176.1], ['칸다하르',640.9,185.9], ['헤라트',631.1,176.8], ['마자르이샤리프',644.8,169]],
 };
 const MAP_CONTINENTS = [
     'M552.5,294L563,301.1L563.2,303L567.2,306.4L565.9,310.4L566.1,312.3L567.9,313.5L567.2,319L569.3,324.4L570.3,325.1L568.1,327L565.1,328.3L563.4,328.2L562.4,329.2L559.8,329.7L556.4,328.8L554.3,329.1L553.6,324.6L552.1,322.1L549.3,321.5L543.7,318.5L542.2,314.3L540.6,312.5L540.1,310.6L540.3,308.8L539.8,305.8L541,305.6L543.8,302L543,298.8L543.8,298.4L543.9,296.5L542.8,294.6ZM434.3,199L434.2,204.9L425.1,204.7L425.2,213.2L422.6,213.5L421.9,215.2L422.4,220L411.5,220L410.9,221.1L411.1,219.7L417.4,219.5L418.8,216.8L419.7,212.2L423.6,208.6L424.9,204.4L425.8,204.2L426.7,201.6L429,201.2L431.3,201.7L432.2,200.9L433.9,200.8L433.8,199ZM539.8,305.8L540.6,312.5L542.2,314.3L543.7,318.5L542.6,318.2L538.1,319.1L537.4,321.3L538,322.7L537.1,330L539.8,331.9L540.6,331.3L540.8,334.8L538.7,334.8L536.5,331.6L534.4,331.1L533.8,329.4L532.1,330.4L529.9,330L528.9,328.4L525.9,328.2L525.7,327.2L523.5,326.9L519.9,327.6L520,323.7L519.1,322.4L519.3,318.4L518.7,315L515.3,315.1L515.6,313.9L514.1,313.9L514,314.5L512.3,314.6L511.2,317.4L509.6,316.9L506.9,317.6L505.2,314.8L503.7,310.3L495.5,310.3L492.6,311.1L492.2,310.1L492.9,309.7L493.4,307.4L494.4,306.7L495.2,307L496.1,305.8L497.6,305.8L497.8,306.7L498.8,307.3L502.8,302.6L502.7,299.8L503.9,296.6L507,293.3L507.3,292.2L508,285.1L509.4,281.2L509.8,276.9L510.9,275.2L512.4,274.1L516.5,276.5L520.6,277.5L521.8,275.2L523,275.5L526.1,273.9L527.2,274.6L528.1,274.5L528.5,273.7L529.6,273.4L533.5,273.8L534.4,273.5L536.1,276.2L537.3,276.6L540.9,275.6L541.5,277L544,279.2L543.8,283.1L544.9,283.5L543,285.6L541.3,288.8L540.5,295.3L539.7,296.2L539,300.3L539.7,301.8ZM573.8,296.4L572.2,293.7L572.2,281.6L575.4,276.8L577.1,276.7L579.6,274.4L583.2,274.2L594.3,259.5L594.3,253L600.3,250.9L600.1,255.5L598.8,260.3L593.3,273.1L587.7,281.4L578.2,289.9ZM567.2,306.4L563.2,303L563,301.1L552.5,294L552.5,290.5L555.7,284.5L554.1,279L552.8,276.7L556.4,272.6L557.8,273.1L557.8,275L558.8,276.1L560.7,276.1L564.2,278.9L568.2,279.5L569,278.1L571.6,276.7L572.7,277.8L574.6,277.8L572.2,281.6L572.2,293.7L573.8,296.4L571.9,297.7L571.2,299.1L570.2,299.4L568.3,305.3ZM526.6,263.5L523.5,261.1L523.8,257.3L522.2,255.3L521.9,253L520.9,252.1L520.2,248.9L519.3,249L520.3,246.4L519.9,245.1L520.9,244.1L520.3,243.3L522.3,238.8L524.7,239L524.6,224.4L527.8,224.4L527.8,217.8L560.7,217.8L561.6,221.1L561,221.7L561.4,225.1L562.4,229L565,231.1L563.6,233L561.6,233.5L560.7,234.5L559.2,241.6L559.1,245.8L558,249.1L556.3,250.7L554.8,254.6L553.5,255.5L552.7,259L552.7,262L552,256.6L550.6,255.3L550.6,250.4L549.3,250.2L549.1,250.9L547.4,251.1L548.1,252.1L548.3,254.1L545.4,258.3L544,258.6L541.7,256.7L540.6,257.4L540.3,258.3L538.9,259L538.8,259.6L536,259.6L535.6,259L533.6,258.8L532.6,259.4L531.9,259.1L530,256.3L528,256.7L526.5,261.2L524.7,262.2ZM524.5,225.8L524.7,239L522.3,238.8L520.3,243.3L520.9,244.1L519.9,245.1L520.3,246.4L519.3,249L520.2,248.9L520.9,252.1L521.9,253L521.8,253.8L520.1,254.4L518.7,255.8L516.7,259.4L514.1,260.9L510.6,261L510.9,262.2L508.2,264.6L504.7,265.9L503.6,265.1L503.1,265.9L500.8,266.2L501.2,265.3L499.9,261.6L498.7,261.1L497.1,259.1L497.7,257.6L501.3,257.7L499.8,254.7L499.7,250.3L498.6,248.1L498.9,246.6L497.1,246.5L497.1,244.4L495.9,243.1L497.1,238.8L500.7,235.6L500.8,231.3L502.5,223.2L500.3,220.1L499.6,214.9L502.4,213.1ZM538.8,387L539.8,388L538.5,390.6L536.9,391.2L536.4,392.2L535.4,392.6L533.3,390L536.3,386.6L537.6,385.9ZM545,364.7L540.1,364.2L538.3,362.7L536.2,362.2L535.3,358.9L534.2,358.5L531,354.9L528.5,349.7L533.5,350.4L537.4,345.5L538.4,345.2L538.7,344.1L540.3,342.8L542.4,342.3L542.6,343.5L544.9,343.5L549.6,346.3L549.1,358.2L547.9,360.9ZM540.1,364.2L536.2,366.6L533.7,369.1L531.9,372.5L530.4,372.8L529.6,375.4L527.8,376.2L525.6,376L523.1,374.7L521.7,375.5L521.1,377.1L518.3,379.6L516.4,379.9L515.7,378.7L516,376.7L514.3,373.5L513.6,373.1L513.6,363.4L516.3,363.2L516.4,351.4L522.8,350.2L523.8,351.5L525.6,350.2L528.5,349.7L531,354.9L534.2,358.5L535.3,358.9L536.2,362.2L538.3,362.7ZM513.6,373.1L513.6,385.3L511.1,387L509.6,387.2L506.6,386.4L506.2,385L505.1,384.1L503.7,385.7L501.7,383.2L500.6,380.8L498.4,370L497.9,364.2L495.4,360.1L493.4,354.1L491.1,350.8L490.9,348.3L493.9,347.1L495.7,347.2L497.4,348.7L509.1,348.3L511,349.9L517.7,350.4L525.1,348.2L526.9,348.4L528,349.2L523.8,351.5L522.8,350.2L516.4,351.4L516.3,363.2L513.6,363.4ZM411.9,245.7L410.8,243.1L409.4,241.9L410.6,241.3L413.6,236.2L414.9,236.5L416.3,235.8L417.8,235.7L421,237.6L424.5,242.3L425.2,246.3L426.2,247.2L426.3,249.5L423.6,249.9L421.6,249.1L415.1,248.9L412,249.7L411.5,247.2L414.1,247.2L416.3,246L418.7,246.7L419.9,246L419.3,245L417.5,245.6L416.4,244.8L415.6,244.8L414.9,245.6ZM426.3,249.5L426.2,247.2L425.2,246.3L424.5,242.3L425.5,241.7L425.9,239.8L428.7,240.6L430.3,239.9L431.4,240.2L431.8,239.4L442.9,239.4L443.6,237.1L443.1,236.6L440.4,208L444.7,207.9L463.4,222.4L464.1,224L467.1,225.5L467.1,227.6L470.2,227.2L470.2,234.9L468.7,237.1L468.4,239.2L462.2,240L461.2,241.1L457.6,241.3L456.9,240.7L455.4,241.1L452.8,242.5L449.7,245.9L448.5,246.6L447.2,246.1L446.4,246.9L446,249.2L443.8,252L443.9,253.1L443.1,254.5L443.3,256.4L441.5,257.3L441.1,255.9L439.8,256.2L439.3,257.2L436,257L435.2,256L435.3,255L435,254.6L434.4,254.9L435.1,253L433,250L430.1,251.5L427.7,250.3L426.5,250.7ZM410.9,221.1L411.5,220L422.4,220L421.9,215.2L422.6,213.5L425.2,213.2L425.1,204.7L434.2,204.9L434.2,199.9L444.7,207.9L440.4,208L443.1,236.6L443.6,237.1L442.9,239.4L431.8,239.4L431.4,240.2L430.3,239.9L428.7,240.6L425.9,239.8L425.5,241.7L424.5,242.3L421,237.6L417.8,235.7L416.3,235.8L414.9,236.5L413.6,236.2L412.6,237.3L412.4,235.5L413.1,233.9L413.5,230.7L412.8,225.8L413.1,224.1ZM465.8,270.1L463.5,270.4L462.8,268.2L463,260.5L462.3,258.2L460.5,256.1L460.8,254.3L461.8,254L462.3,252.5L463.7,252.2L465.2,250.2L466.2,250.2L468.4,252.1L468.9,255.2L468.3,256.5L468.6,257.4L466.4,260.5L465.9,262.6ZM499.6,214.9L500.3,220.1L502.5,223.2L500.8,231.3L500.7,235.6L497.1,238.8L495.9,243.1L497.1,244.4L497.1,246.5L498.9,246.6L497.7,249.4L497.2,249.5L495.3,245.8L494.7,245.7L492.5,247.6L488.9,246.4L486.4,246.8L484.8,248.2L483.4,248.3L480,246.5L478.7,247.4L477.3,247.3L476.2,246L473.4,244.8L470.5,245.2L469.7,245.9L468.6,249.2L468.4,252.1L466.2,250.2L465.2,250.2L464.3,251.2L464.4,248.9L461.2,248.2L461.1,246.6L459.5,244.4L459.4,241.3L461.2,241.1L462.2,240L468.4,239.2L468.7,237.1L470.2,234.9L470.2,227.2L474.1,225.8L482.1,219.2L491.7,212.9L496.1,214.4L497.6,216.2ZM465.8,270.1L465.9,262.6L466.4,260.5L468.6,257.4L468.6,249.2L470.5,245.2L473.4,244.8L476.2,246L477.3,247.3L478.7,247.4L480,246.5L483.4,248.3L484.8,248.2L486.4,246.8L488.9,246.4L492.5,247.6L494.7,245.7L495.3,245.8L497.2,249.5L497.7,249.4L498.8,250.7L498.4,252.4L496,255L493.8,261.9L492.3,263.3L491,267.7L489,268.8L487.5,267.4L486.4,267.5L484.8,269.4L484,269.4L481.9,275L476.9,276.8L474.7,276.7L472.3,272.2L470.3,270ZM498.6,248.1L499.7,250.3L499.8,254.7L501.3,257.7L497.7,257.6L497.1,259.1L498.7,261.1L499.9,261.6L501.2,265.3L498.7,270.2L498.5,275.1L501.1,279.8L502.4,280.8L502.6,285.1L498.2,283.4L485.1,283.3L485.5,280.6L484.5,278.4L483.2,277.9L481.9,275.9L482.7,272.6L484,269.4L484.8,269.4L486.4,267.5L487.5,267.4L489,268.8L491,267.7L492.3,263.3L493.8,261.9L496,255L498.4,252.4L498.8,250.7L497.7,249.4L497.8,248.3ZM460.8,254.3L460.5,256.1L462.3,258.2L463,260.5L462.8,268.2L463.5,270.4L461.3,271.2L459.9,267.9L459.7,266.2L460.3,263.2L459.6,262L459.4,257L458.2,255.3L458.4,254.3ZM458.4,254.3L458.2,255.3L459.4,257L459.6,262L460.3,263.2L459.7,266.2L459.9,267.9L461.3,271.2L452.9,275.2L450.4,274.3L450.5,272.9L449.3,270.1L451.2,263.5L450.2,254.4ZM436,257L439.3,257.2L439.8,256.2L441.1,255.9L441.5,257.3L443.3,256.4L446.3,258.9L447.3,258.1L448.6,258L450.5,258.8L451.2,263.5L449.3,270.1L450.5,272.9L450.4,274.3L445.4,273.7L442.1,274.3L436.9,276.3L437.3,271.9L434.4,269.4L435,267.9L434.8,266.3L434.9,265.3L435.3,265.3L435.3,263.2L436.6,262.4L435.2,258.3L435.5,257.2ZM420.3,249.1L423.6,249.9L426.3,249.5L426.5,250.7L427.7,250.3L430.1,251.5L433,250L435.1,253L434.4,254.9L435,254.6L435.3,255L435.2,256L436,257L435.5,257.2L435.2,258.3L436.6,262.4L435.3,263.2L435.3,265.3L434.1,265.2L433.5,266.6L432.8,266.6L432.2,265.8L432.4,264.5L431.2,262.5L429.1,263.1L428.8,260.1L427.4,257.5L425.2,257.5L423.8,258.2L421.5,261.3L419.2,258L417.8,256.9L417.5,255.5L416.3,254.2L417.5,252.6L420.2,251.6ZM412,249.7L415.1,248.9L420.3,249.1L420.2,251.6L417.5,252.6L416.3,254.2L414.8,252.8L413.6,252.6ZM434.9,265.3L435,267.9L434.4,269.4L437.3,271.9L436.9,276.3L433.3,274.8L426.6,268.3L427.4,266.3L429.9,262.9L431.2,262.5L432.4,264.5L432.2,265.8L432.8,266.6L433.5,266.6L434.1,265.2ZM421.5,261.3L423.8,258.2L425.2,257.5L427.4,257.5L428.8,260.1L429.1,263.1L429.9,262.9L427.4,266.3L426.6,268.3L423.8,266.7L422.4,264.9ZM443.3,256.4L443.1,254.5L443.9,253.1L443.8,252L446,249.2L446.4,246.9L447.2,246.1L448.5,246.6L449.7,245.9L452.8,242.5L455.4,241.1L456.9,240.7L457.6,241.3L459.4,241.3L459.5,244.4L461.1,246.6L461.2,248.2L464.4,248.9L464.3,251.2L463.7,252.2L462.3,252.5L461.8,254L460.8,254.3L457.1,254L456.2,254.5L450.2,254.4L450.5,258.8L448.6,258L447.3,258.1L446.3,258.9ZM534.4,273.5L533.5,273.8L529.6,273.4L527.2,274.6L526.1,273.9L523,275.5L521.8,275.2L520.6,277.5L516.5,276.5L512.4,274.1L510.9,275.2L509.8,276.9L509.6,279.2L505.9,278.5L504.3,280.2L502.8,283.3L502.4,280.8L501.1,279.8L498.5,275.1L498.5,272.7L498.7,270.2L500.8,266.2L503.1,265.9L503.6,265.1L504.7,265.9L508.2,264.6L510.9,262.2L510.6,261L514.1,260.9L516.7,259.4L518.7,255.8L520.1,254.4L521.8,253.8L522.2,255.3L523.8,257.3L523.5,261.1L528.1,264.9L528.1,265.9L531.1,269.1L531.8,271.1L533.9,272.4ZM509.6,279.2L509.4,281.2L508,285.1L507.3,292.2L507,293.3L503.9,296.6L502.7,299.8L502.8,302.6L498.8,307.3L497.8,306.7L497.6,305.8L496.1,305.8L495.2,307L493.4,305.6L491.4,307.6L489.1,304L491.3,302.2L490.2,300L491.2,299.2L493,298.8L493.3,297.3L494.7,298.9L497.2,299L498.4,295.3L498.1,292.7L496.8,290.7L498,286.9L497.3,286.2L495.2,286.5L494.4,284.8L494.7,283.3L498.2,283.4L502.6,285.1L502.8,283.3L504.3,280.2L505.9,278.5ZM489.7,283.3L492.7,283.6L494.3,283.1L495.2,286.5L497.3,286.2L498,286.9L496.8,290.7L498.1,292.7L498.4,295.3L497.2,299L494.7,298.9L493.3,297.3L493,298.8L491.2,299.2L490.2,300L491.3,302.2L489.1,304L484.5,297.9L482.8,294.5L484.7,287.5L489.7,287.3ZM485.1,283.3L489.7,283.3L489.7,287.3L484.7,287.5L484.2,287ZM543.7,318.5L549.3,321.5L550.6,323L551.3,325.8L550.3,329.4L550.8,332.1L550,333.3L549.1,336.4L550.6,337.2L542.2,339.9L542.4,342.3L540.3,342.8L538.7,344.1L538.4,345.2L537.4,345.5L533.5,350.4L528.5,349.7L526.9,348.4L525.1,348.2L522.8,349L519.1,344.2L519.3,333.6L525,333.7L524.8,327.1L525.7,327.2L525.9,328.2L528.9,328.4L529.9,330L532.1,330.4L533.8,329.4L534.4,331.1L536.5,331.6L538.7,334.8L540.8,334.8L540.6,331.3L539.8,331.9L537.1,330L538,322.7L537.4,321.3L538.1,319.1L538.9,318.7L542.6,318.2ZM549.3,321.5L552.1,322.1L553.6,324.6L554.3,329.1L553.6,331.6L554.3,335.9L555.3,335.9L556.3,336.9L557.5,339.3L557.7,343.6L556.5,344.3L555.6,346.6L553.8,344.6L554.1,339.3L553,338.5L552.2,338.8L549.1,336.4L550,333.3L550.8,332.1L550.3,329.4L551.3,325.8L550.6,323ZM554.3,329.1L556.4,328.8L559.8,329.7L562.4,329.2L563.4,328.2L565.1,328.3L568.1,327L570.3,325.1L571.6,339.6L569.7,344.3L567.9,346.3L562.2,349.2L555,356.5L554.7,358.9L556,361.4L556.6,364.3L557.1,364.2L556.6,369L557.2,369.5L556.8,370.9L555.7,372.1L550,375L548.8,376.2L549.1,377.6L549.8,377.9L549.5,379.6L547.4,379.6L546.5,375.4L547,371.7L545,364.7L547.9,360.9L549.1,358.2L549.6,346.3L544.9,343.5L542.6,343.5L542.2,339.9L550.6,337.2L552.2,338.8L553,338.5L554.1,339.3L553.8,344.6L555.6,346.6L556.5,344.3L557.7,343.6L557.5,339.3L556.3,336.9L555.3,335.9L554.3,335.9L553.6,331.6ZM547.4,379.6L546.9,381.1L545.2,381.4L543.6,379.6L544.6,376.2L545.4,376L546.8,376.6ZM494.4,306.7L493.4,307.4L492.9,309.7L492.2,310.1L491.4,307.6L493.4,305.6ZM492.6,311.1L495.5,310.3L503.7,310.3L505.2,314.8L506.9,317.6L509.6,316.9L511.2,317.4L512.3,314.6L514,314.5L514.1,313.9L515.6,313.9L515.3,315.1L518.7,315L519.3,318.4L519.1,322.4L520,323.7L519.9,327.6L523.5,326.9L524.8,327.1L525,328.1L525,333.7L519.3,333.6L519.1,344.2L522.8,349L517.7,350.4L511,349.9L509.1,348.3L497.4,348.7L495.7,347.2L493.9,347.1L490.9,348.3L490.7,346.2L492.2,338.8L493.7,334.4L496.2,330.8L496.5,328.3L496.3,326.5L494.1,321.3L495.1,319.3L493.7,313.8L492.3,311.7ZM543,298.8L543.8,302L541,305.6L539.8,305.8L539.7,301.8L539,300.3L540.6,300.5L541.5,298.6ZM557.8,180.4L555.9,181L556.9,178.3L558.3,175.8L559.6,176L560,177.3L558.5,178.6ZM595.9,332.2L597.4,335.8L597.8,339.8L598.5,341.4L598.3,343L597.8,343.9L596.8,342L596.3,343L596.6,346.8L595.8,347.6L595.6,350.4L589.2,373.6L584.5,375.8L580.7,373.8L578.7,366.4L578.5,364L579,361.7L580.3,361.1L581.8,355.3L580.7,351.7L580.4,348.6L581.8,344.7L587,343.2L590.8,339.3L591.7,337.6L591.3,336.2L592.5,336.6L594,334.3L594.1,332.3L595,330.8ZM556.7,186.3L555.3,186.8L555.5,185.9L556.2,185.4L555.5,185.1L556.1,182.8L557.1,183.3ZM411.9,245.7L414.9,245.6L415.6,244.8L416.4,244.8L417.5,245.6L419.3,245L419.9,246L418.7,246.7L416.3,246L414.1,247.2L411.5,247.2ZM484.7,190.2L483.5,184.3L479.5,180.1L479.2,177.6L480.9,175.8L481.6,173.1L481.2,169.9L481.7,168.2L484.7,166.9L486.7,167.3L486.6,168.9L489,167.7L489.2,168.3L487.8,170L487.8,171.5L488.7,172.3L488.4,175.2L486.5,176.9L487.1,178.7L488.5,178.7L489.2,180.3L490.2,180.8L490.1,183.4L486,186.7L486,189.5ZM434.2,199.9L434.2,195.1L438.7,192.6L443.8,191.2L444.8,189.6L448.1,188.3L448.2,185.8L449.8,185.5L451.1,184.3L454.7,183.7L455.2,182.4L454.5,181.7L453.3,176.2L452.3,174.1L455,172.3L458,171.7L459.7,170.3L462.4,169.3L471.7,168.5L473.1,169L475.7,167.6L478.7,167.6L479.8,168.4L481.7,168.2L481.2,169.9L481.6,173.1L480.9,175.8L479.2,177.6L479.5,180.1L483.5,184.3L485.6,193.2L485.3,202.8L484.2,204.2L485.9,206.6L487,209.9L488.3,209.3L490.4,210.8L491.7,212.9L482.1,219.2L474.1,225.8L470.2,227.2L467.1,227.6L467.1,225.5L464.1,224L463.4,222.4ZM557.1,183.3L557.6,182.3L560.6,183.6L566.1,180L567.2,184.1L561.1,186.2L563.9,189.6L562.5,191.2L560.4,191.7L558.5,193.9L555.4,193.4L555.3,192.9L556.7,187.6ZM601.6,210.4L602.1,210.2L602.2,211.1L604.4,210.6L608.4,210.8L614.1,204.3L614.6,205.5L615,208.1L613.6,208.1L613.3,210.3L613.8,210.7L612.6,211.4L612.6,212.7L611.1,216.2L602.8,214.5ZM599.5,208.7L599.3,206.2L600,204.5L600.8,204.1L601.6,205.2L601.7,207.1L601.1,209.1L600.3,209.3ZM591.6,191.3L592.8,196.1L590.9,196.1L590.2,194.6L587.7,194.2L589.7,191.1ZM559.5,243L559.2,241.6L560.7,234.5L561.6,233.5L563.6,233L565,231.1L567.4,238L572.7,242.7L576.6,247.7L578,248.7L577.2,249.5L576,249.2L571.9,244L569.5,242.6L567.6,242.6L566.9,241.9L565.3,242.7L563.6,241.2L562.8,243.7ZM602.8,227.8L605.9,235.6L603.8,236.5L603.2,239.1L596,242L593.5,244.4L591.5,244.3L589.9,245.7L585.1,246.7L583.3,248.7L579.1,248.9L578.4,246.9L578.5,245.1L576.7,240.3L577.2,240.2L577.2,236.6L578.4,235.5L578.1,234.1L578.8,232.5L580,233.3L583.9,233L588.2,233.5L588.9,234.6L590.2,234L592.2,230.5L594.8,229ZM549.3,174.2L549.8,173.4L551.8,173.4L554.4,172.4L552.5,173.8L552.7,174.5ZM549.3,174.2L551.1,174.1L551.3,174.6L552.4,174.3L552.8,174.7L549.9,176.1L548.6,175.6L547.9,174.3ZM452.3,174.1L453.3,176.2L454.5,181.7L455.2,182.4L454.7,183.7L451.1,184.3L449.8,185.5L448.2,185.8L448.1,188.3L444.8,189.6L443.8,191.2L438.7,192.6L434.2,195.1L433.9,200.8L432.2,200.9L431.3,201.7L429,201.2L426.7,201.6L425.8,204.2L424.9,204.4L423.6,208.6L419.7,212.2L418.8,216.8L417.4,219.5L411.1,219.7L411.2,218.2L413.2,215.6L413,214.4L413.9,212.1L416.4,209.4L418.2,203.7L420.1,202.5L421.8,199.1L423.3,197.8L425.9,197.4L431.8,191.5L431.1,187.3L432.5,182.7L434.3,180.5L439.1,177.6L441.9,172.1L443.9,172.1L445.6,173.6L448.2,173.3ZM527.8,217.8L527.8,224.4L524.6,224.4L524.5,225.8L502.4,213.1L497.6,216.2L496.1,214.4L491.7,212.9L490.4,210.8L488.3,209.3L487,209.9L485.9,206.6L484.2,204.2L485.3,202.8L485.2,197.4L485.7,194.7L484.7,190.2L486,189.5L486,186.7L490.1,183.4L490.2,180.8L493.5,182L494.7,181.7L497,182.2L500.7,183.7L502,186.7L508.4,188.7L511.3,190.4L514,188L513.4,185.4L514.3,183.8L516.3,182.3L518.2,181.8L521.9,182.5L522.9,184L527.6,184.9L528.2,186L527.2,187.6L527.7,189.1L526.9,191.1L527.8,193.8ZM576,249.2L577.2,249.5L578,248.7L578.7,249.7L578.6,251.1L577,251.9L578.2,252.8L577.2,254.6L576.5,254L574.3,254.1L574.1,252.2ZM594.3,253L594.3,259.5L591.1,264.3L588.7,264.3L579.7,260.3L576.5,255.7L578.2,252.8L580.9,256.2L587.9,254.9L592.7,253.1ZM552.5,294L543.8,294.2L541.2,295.6L540.5,295.3L541.3,288.8L543,285.6L544.9,283.5L543.8,283.1L544,279.2L545.1,278.3L546.9,279L549.1,278.2L551.1,278.3L552.8,276.7L554.1,279L555.7,284.5L552.5,290.5ZM542.8,294.6L543.9,296.5L543.8,298.4L541.5,298.6L540.6,300.5L539,300.3L539.7,296.2L540.5,295.3L541.2,295.6ZM544,279.2L541.5,277L540.9,275.6L537.3,276.6L536.1,276.2L533.9,272.4L531.8,271.1L531.1,269.1L528.1,265.9L528.1,264.9L524.7,262.2L526.5,261.2L528,256.7L530,256.3L531.9,259.1L532.6,259.4L533.6,258.8L535.6,259L536,259.6L538.8,259.6L538.9,259L540.3,258.3L540.6,257.4L541.7,256.7L544,258.6L545.4,258.3L548.3,254.1L548.1,252.1L547.4,251.1L549.1,250.9L549.3,250.2L550.6,250.4L550.6,255.3L552,256.6L552.7,262L552.3,263L550.8,263.1L549.9,265L551.6,265.2L553,266.8L553.5,268.2L554.7,268.9L556.4,272.6L551.1,278.3L549.1,278.2L546.9,279L545.1,278.3Z',
     'M544.7,59.9L537.8,61.6L538.9,59.2L535.4,57.9L531.1,59.1L529.7,61.5L527,63L524.1,62.2L520.4,62.3L517.3,60.6L515.7,61.4L514,61.6L513.5,63.8L508.3,63.2L507.6,65.1L504.9,65.1L496,75.8L497,76.9L496,78.2L493.3,78.2L491.5,81.3L491.6,85.7L493.4,87.4L492.5,91.3L489,95.5L487.1,93.4L481.6,97.3L477.9,98L474.1,96.4L473.1,92.8L472.2,85.1L474.8,83L482.1,80.2L487.6,76.8L499.3,65.7L511.6,59.1L517.7,57.6L522.3,57.8L526.5,55.1L531.6,55.2L536.6,54.5L545.3,57L541.7,57.9ZM587.5,162.1L586.5,162.2L585.4,159.8L584.2,159.8L583.3,158.9L579.6,157.2L579.9,155.6L579.4,154.4L583.3,153.9L584.9,155.4L584.3,156.2L585.8,157.3L585,158.4L587.4,159.8ZM536.6,104.4L539.5,105.2L539.9,106L541.4,105.6L544.1,106.4L544.4,108L543.8,108.9L545.5,111.1L546.6,111.7L546.5,112.3L548.3,112.9L549.1,113.7L548.1,114.5L545.3,114.7L546.6,117.9L544.2,118.1L543.4,118.8L543.2,120.5L539.6,120.3L538.9,119.5L537.8,120.1L528.7,118.5L526.5,118.6L523.7,119.6L523.6,118.1L522.8,116.6L524.4,115.9L523.6,111.9L526.2,111.9L529.3,110.6L529.9,108.8L532.2,107.7L531.9,106.2ZM519.7,130.1L521.2,131L521.4,131.9L519.7,132.6L516.7,137.1L514.5,137.7L512.8,137.6L509.6,138.9L507.3,138.3L503.3,135.3L504.3,133.2L503.7,132.5L505.3,132.4L505.5,131.1L507.9,132.3L514.5,130.4L516.1,129.4L519.1,130.4ZM532.3,130.8L534.8,129.9L538,131.1L539.2,132L539,133.1L540,133.7L541.7,136.7L538.5,136.7L538.7,137.3L536.8,139.8L536.3,138.3L536.5,135.5L533.1,131.1ZM536.8,139.8L538,140.5L539.3,139.9L540.6,140.5L540.6,141.3L539.3,142.1L538.4,141.7L537.7,145.7L534,144.2L529.4,145.8L522.1,145.4L520.8,143.4L521.4,142.9L520.7,142.4L519.8,143.2L518.2,142.2L518,140.9L516.3,140.1L516,139L514.5,137.7L516.7,137.1L519.7,132.6L522.6,131.2L526.1,131.6L527.4,132.4L530.4,131.5L531.1,130.8L532.3,130.8L533.1,131.1L536.5,135.5L536.3,138.3ZM531.9,106.2L532.2,107.7L529.9,108.8L529.3,110.6L526.2,111.9L523.6,111.9L522.9,110.9L521.5,110.5L521.5,108.7L517.4,107.6L516.8,104.8L520,103.8L527.4,103.7L527.8,104.4L529.3,104.6ZM534.1,100L535.5,100.8L536.6,104.4L531.9,106.2L529.3,104.6L527.8,104.4L527.4,103.7L520,103.8L516.8,104.8L516.9,102.3L518.3,100.3L520.9,99.1L523.1,101.6L525.3,101.5L525.9,99L528.2,98.4L531.8,100ZM536.1,93.4L536.5,94L534.5,95.9L535.3,99L534.1,100L531.8,100L528.2,98.4L525.9,99L526.2,97L525.2,97.5L523.4,96.3L523.2,94.4L526.7,93.4L530.2,93ZM521.3,144L522.1,145.4L529.4,145.8L534,144.2L537.7,145.7L536.2,147.1L535.2,149.5L536.1,151.4L533.7,150.9L530.9,152L530.8,153.6L528.3,154L526.4,152.8L524.1,153.7L522.1,153.6L521.9,151.4L520.5,150.4L521.1,148.4L522.2,147.4L520.8,146L520.6,144.7ZM516.7,155.3L516.7,156.1L515.8,156.6L515.6,157.7L514.3,159.3L512.2,157.2L512,155.6L512.6,152.3L512,150.8L513.2,149.1L513.3,149.8L514.1,149.5L515.3,150.7L515.6,154.5ZM504.3,136.5L507.3,138.3L509.6,138.9L510.6,138.4L512.2,140.7L511.1,141.9L509.9,141.2L505.6,140.7L504.3,140.8L503.7,141.4L502.7,140.7L502.1,142.1L507.4,148L509.9,149.3L509.6,149.8L502.8,146.4L500.5,144L501,143.7L499.8,142.3L499.7,141.2L497.9,140.7L497.1,142.1L496.3,141L496.4,139.8L498.4,139.9L498.9,139.3L500.9,140L500.9,139L501.9,138.7L502.1,137.3ZM485,133.1L484.7,134.5L487.3,135.2L487.1,136.5L485.9,137.1L483.8,136.7L483.2,138L481.9,138.1L481.4,137.6L479.9,138.7L478.5,138.9L477.3,138.2L476.4,136.7L475.1,137.2L475.1,135.7L477.1,133.9L477,133L478.3,133.3L479.1,132.8L481.4,132.8L482,132.1ZM475.1,124.4L475.7,125.2L475.5,126.6L474.7,126.7L474.1,126.4L474.4,124.6ZM475.4,122.2L475.1,124.4L474.4,124.6L474.1,126.4L471.7,124.9L470.2,125.2L467,122.3L465.7,122.2L465.3,121.1L472.1,120ZM441.1,112L441.6,114.4L439.5,117.4L434.5,119.3L430.6,118.8L432.9,115.4L431.4,112L437.3,107.8L437.9,109.6L437.3,111.4ZM485.9,108.3L484.1,108.8L482,108.4L480.9,106.5L480.8,103.2L482.1,101.3L484.5,101.1L487.7,99.2L487.6,100.9L486.8,102L487.1,102.9L488.6,103.4L488,104.7L487.1,104.3L485.1,106.7ZM492.7,104.6L493.6,106.2L491.9,108.9L489,107.1L488.6,105.7ZM587.2,151.9L588,152L589.9,154L591.1,154.2L593.3,152.1L596.2,156.2L597.5,156.3L598.3,157.2L596,157.5L595.1,161.2L594,162L594.1,163.6L593.4,163.8L591.7,162.1L592.6,160.4L591.8,159.4L587.5,162.1L587.4,159.8L585,158.4L585.8,157.3L584.3,156.2L584.9,155.4L583.3,153.9L583.9,153.4L587.5,154.5L587.9,154.1L586.5,152.3ZM586.5,162.2L584.6,161.8L582.8,159L583.3,158.9L584.2,159.8L585.4,159.8ZM569.3,146.7L569.7,146.3L576.1,147.4L580.4,149.6L582,149.1L584.6,149.7L585.5,151.1L587.2,151.9L586.5,152.3L587.9,154.1L587.5,154.5L586,154.3L583.9,153.4L583.3,153.9L579.4,154.4L576.7,152.8L573.8,153L574.2,151.5L573.5,149.3ZM496.7,136.5L499,136.7L500.4,136L502.8,135.9L503.3,135.3L504.3,136.5L502.1,137.3L501.9,138.7L500.9,139L500.9,140L498.9,139.3L498.4,139.9L496.4,139.8L497,139.5L496.4,138.1ZM521,127.9L519.1,130.4L516.1,129.4L514.5,130.4L507.9,132.3L505.5,131.1L505.2,129.9L505.8,128.8L508,128.5L509.9,126.5L512,126.3L513.4,127.5L515,126.7L516.4,127.1L518.4,126.6ZM500,121.2L501.4,122.3L503.4,122.5L503.3,123.5L504.8,124.1L505.2,123.3L507.1,123.7L507.4,124.7L509.4,124.9L510.7,126.5L508.8,127.3L508,128.5L505.8,128.8L505.4,129.5L500.7,128.1L498.2,129.7L493.1,126.4L492.3,124L498.1,121.2L498.8,121.5ZM509.9,149.3L507.4,148L504,144.6L502.1,142.1L502.7,140.7L503.7,141.4L504.3,140.8L505.6,140.7L512.1,141.9L511.4,143.4L512.8,144.6L512.4,146.2L510.3,147.4ZM520.5,150.4L521.9,151.4L522.1,153.6L521.1,154.3L519.6,154.2L516.7,155.3L515.6,154.5L515.2,153L516,151.2ZM510.6,138.4L512.8,137.6L514.5,137.7L516,139L516.3,140.1L518,140.9L518.2,142.2L519.8,143.2L520.7,142.4L521.4,142.9L520.8,143.4L521.3,144L520.6,144.7L520.8,146L522.2,147.4L521.1,148.4L520.5,150.4L518.3,150.6L518.8,149.1L516.1,147.2L514.6,148.7L514.8,148.4L511.7,146.4L512.4,146.2L512.8,144.6L511.4,143.4L512.1,141.9L511.1,141.9L512.2,140.7ZM514.1,149.5L513.3,149.8L513.2,149.1L512,150.8L512.1,151.8L509.6,149.8L510.3,147.4L511.7,146.4L514.8,148.4ZM515.5,151.9L515.3,150.7L514.1,149.5L516.1,147.2L518.8,149.1L518.3,150.6L516,151.2Z',
-    'M701,127.5L698.9,129.7L696.6,130L696.5,133.3L694.9,134.8L689.4,133.7L687.4,139.7L680.5,141.7L683,147.5L681.1,148.4L681.3,150.3L679.6,149.8L678.2,148.6L669.4,148.1L668.4,148.5L664.5,147.1L662.9,147.8L662.5,149.8L657.9,148.6L656.1,149.1L655.5,150.5L650.2,153.5L649,155.8L647.9,155.9L647.2,154.3L643.7,154.2L643.1,151.5L641.7,151.4L641.9,148.1L638.6,145.7L630.6,146.4L627.9,143.4L620.8,139.5L613.7,141.5L613.8,153.7L612.4,153.9L610.4,151.3L608.5,150.3L605.4,151L604.2,152.1L604.7,149.9L604.2,148.8L600.9,147.7L599.7,144.7L598.2,143.8L598.1,142.8L600.8,143.1L600.9,140.6L603.2,140.1L605.7,140.6L606.2,137.4L605.7,135.3L602.9,135.5L600.5,134.7L594.7,136.8L593.3,136.3L593.6,134.6L591.8,132.3L589.8,132.4L587.4,130.2L589,127.7L588.2,127L590.4,123.4L593.3,125.3L593.6,122.9L599.3,119.2L603.7,119.2L613.1,122.8L616,121.4L620.4,121.3L624,123.1L624.8,122.1L628.7,122.2L629.4,120.6L624.9,118.4L627.6,116.7L627.1,115.8L629.7,115L627.7,112.7L629,111.6L639.4,110.4L640.7,109.6L647.7,108.4L650.2,107L655.2,107.7L656.1,111.1L659,110.3L662.5,111.5L662.3,113.3L665,113.1L671.9,110L670.9,111L674.5,113.6L680.7,122L682.1,120.3L686,122.2L690,121.3L691.5,121.9L692.8,123.8L694.8,124.5L696,125.9L699.5,125.4ZM613.8,153.7L613.7,141.5L620.8,139.5L627.9,143.4L630.6,146.4L638.6,145.7L641.9,148.1L641.7,151.4L643.1,151.5L643.7,154.2L647.2,154.3L647.9,155.9L649,155.8L650.2,153.5L655.5,150.5L656.3,150.9L653.9,153L656,154.3L658,153.4L661.3,155.2L657.7,157.6L654.5,157.3L654.1,156.4L654.6,154.9L650.9,155.6L648.7,159.6L646.4,159.4L645.7,160.9L647.7,161.7L648.3,164.2L646.8,167.5L643.1,166.8L643.2,164.8L636.6,161.7L631.6,157.9L630.2,154.5L629.3,153.9L626.3,154L625.2,153.3L624.9,150.7L621.2,148.9L616.5,152L616.9,153.7ZM611.7,215.5L612.6,211.4L613.8,210.7L613.3,210.3L613.6,208.1L615,208.1L616.2,210.4L617.8,211.6L621.5,212.6L623.5,215.6L624.5,216L624.5,216.8L620.8,223L619.5,222.8L619,223.6L618.6,227.9L617.3,227.9L615.6,229.2L614.7,231.5L612.9,231.5L611.9,232.3L611.9,233.6L610.5,234.6L609,234.3L605.9,235.6L602.8,227.8L611.1,224.4L613,217.8ZM743.3,250.4L742.6,246.4L744.4,243.6L748,243L750.6,243.5L752.9,244.8L754.2,242.5L756.6,243.7L757.3,245.9L756.9,249.9L752.3,252.4L753.5,254.4L750.6,254.7L748.2,256L745.8,255.5ZM756.6,243.7L754.2,242.5L752.9,244.8L750.6,243.5L751.5,242L751.6,239.1L749.4,236.3L749.2,233L747.1,230.3L745,230.1L744.4,231.2L742.8,231.3L742,230.7L739.1,232.7L739.7,226.2L737.8,226.1L737.6,224.1L736.4,223.1L737,221.8L739.4,219.7L739.6,220.5L741.1,220.5L740.7,216.7L742.1,216.3L745,221.9L748.4,221.9L749.5,224.8L747.7,225.7L746.9,226.9L750.3,228.9L754.3,235.7L756.4,238L757.1,240.4ZM736.4,223.1L733.2,225.3L731.3,225.4L730,229L728.8,229.6L733.1,237.1L732.1,240L731.1,240.6L733.6,244.9L733.9,248.3L735,251.4L732.1,257.9L731.8,255.4L732.7,252.9L731.7,250.9L732,247.3L730.8,245.6L729.4,237.4L728.2,234.6L723.3,238.7L720,237.6L720.9,233.5L720.4,230.4L718.2,226.5L718.5,225.3L716.9,224.9L714.9,222.2L714.7,219.5L715.7,220.1L715.8,217.7L717.1,216.9L716.8,215.5L717.5,214.3L717.6,210.9L719.7,211.7L721,208.9L721.1,207.3L722.7,204.5L722.6,202.6L726.2,200.3L728.2,200.9L727.9,198.9L728.9,198.3L728.7,197L730.3,196.8L731.2,198.7L732.5,199.5L732.4,204.8L729.8,207.6L729.5,211.5L732.4,211L733.1,214L734.8,214.7L734,217.4L737.3,219.3L739.3,218.3L739.4,219.7L737,221.8ZM702.1,127.2L705,126.6L710.3,123.8L714.5,122.2L717,123.2L719.9,123.3L721.7,124.8L728.5,125.8L731.2,123.5L730.1,121.5L733,118.1L736.1,119.4L741.9,120.7L742.4,123.2L746.3,124.6L752.5,123.5L755.3,123.9L758,125.5L759.7,127.2L765.7,127.7L771.9,126.4L776,124L777.7,124.4L779.1,125.5L782.4,125.2L779.1,131.1L779.8,132.4L781.4,132L784.2,132.5L786.3,131.3L788.5,132.3L791,134.7L790.7,135.8L788.5,135.5L784.5,135.9L782.6,136.8L780.5,139L776.3,140.3L773.5,142.1L769.1,141.1L767.6,143.3L769,145.6L765,148.5L761.8,149.7L757.6,149.8L753.1,151L749.9,152.8L748.7,151.7L745.3,151.7L741.2,149.7L738.5,149.2L734.8,149.7L726,149L724.3,147L723.1,144L721.4,143.6L718,141.5L711,140.5L710,139.1L711,135.2L709.1,132.5L705.2,131.3L702.8,129.5ZM715.8,217.7L715.7,220.1L714.7,219.5L714.9,222.2L713.4,217.2L712.3,215.3L709.7,215.1L710,216.5L709.1,218.3L707.9,217.7L707.5,218.3L705.6,217.6L704.3,212.4L704.7,210.4L703,209.5L703.6,208.3L705.4,207.1L703.4,205.3L704.3,203L706.5,204.5L707.9,204.6L708.1,206.9L714.9,207.9L713.7,210.7L712.4,210.9L711.6,212.8L713.1,214.5L713.5,212.4L714.3,212.4ZM713.1,198.6L714.2,199.7L714,201.7L709.4,201.6L707.6,202.1L705.1,200.9L705,200.2L706.9,197.7L708.4,196.9L711.8,197.8ZM703.1,198.3L702.9,203.2L700.6,203.2L695.1,202.1L693.5,200.4L689.7,200L680.8,195.3L681.9,192.1L684.8,189.8L691.4,193.5L692.3,195.1L696.7,197.2ZM674.6,173L671.9,175.8L668.8,176.3L664.6,175.5L663.2,176.9L665.1,182.1L667.4,183.7L665,185.6L665.1,188L657.7,198.2L654.5,197.9L651.4,201.4L653.3,202.9L653.6,205.4L655.1,207.1L655.7,210L649.6,210L647.7,212.2L645.7,211.3L644.9,209L642.7,206.4L629.2,207.6L630.2,203.7L634.2,202L634,200.5L632.7,199.9L632.6,197L629.9,195.6L627.4,191.8L632.1,193.5L634.9,193L636.5,193.4L637.1,192.7L639,193L642.6,191.6L642.7,188.8L644.3,186.9L646.3,186.9L646.7,186L649.8,185.9L650.9,184.9L650.7,182.9L651.9,180.9L653.7,180.1L652.6,177.9L655.2,178L656,176.8L655.9,175.5L657.3,174.1L656.3,171.1L657.9,169.6L667.1,167.6L669.2,169.1L670,171.7ZM643.1,166.8L644.7,166.8L647.6,167.9L649.6,166.9L650.5,167.5L651.4,166L653.1,166.1L653.8,164.2L655,163.1L656.5,163.8L656.2,164.9L657.1,165L656.8,167.8L657.9,168.9L661.8,166.4L666.6,166.6L667.1,167.6L657.9,169.6L656.3,171.1L657.3,174.1L655.9,175.5L656,176.8L655.2,178L652.6,177.9L653.7,180.1L651.9,180.9L650.7,182.9L650.9,184.9L649.8,185.9L646.7,186L646.3,186.9L644.3,186.9L642.7,188.8L642.6,191.6L639,193L637.1,192.7L636.5,193.4L634.9,193L632.1,193.5L627.4,191.8L630,188.8L629.7,186.7L627.6,186.1L626.5,181.4L627.7,179.5L626.5,179L628.4,172.5L631.2,173.8L633.3,173.3L633.9,171.8L636.1,171.3L637.6,170.3L638.2,167.6L640.5,167L641,165.8ZM646.8,167.5L648.3,164.2L647.7,161.7L645.7,160.9L646.4,159.4L648.7,159.6L650.9,155.6L654.6,154.9L654.1,156.4L654.5,157.3L655.6,157.2L654.6,158.3L651.6,157.7L651.3,159.6L654.3,159.4L657.7,160.4L663,159.9L663.7,163L664.6,162.7L666.3,163.4L666.6,166.6L661.8,166.4L657.9,168.9L656.8,167.8L657.1,165L656.2,164.9L656.5,163.8L655,163.1L653.8,164.2L653.1,166.1L651.4,166L650.5,167.5L649.6,166.9L647.6,167.9ZM655.5,150.5L656.1,149.1L657.9,148.6L662.5,149.8L662.9,147.8L664.5,147.1L668.4,148.5L669.4,148.1L678.2,148.6L679.6,149.8L681.3,150.3L680.9,151L676.5,152.8L675.5,154.1L672,154.5L670.9,156.6L668,156.2L663.4,158.4L663.8,159.2L663,159.9L657.7,160.4L654.3,159.4L651.3,159.6L651.6,157.7L654.6,158.3L655.6,157.2L657.7,157.6L661.3,155.2L658,153.4L656,154.3L653.9,153L656.3,150.9ZM604.2,152.1L605.4,151L608.5,150.3L610.4,151.3L612.4,153.9L616.9,153.7L616.5,152L621.2,148.9L624.9,150.7L625.2,153.3L626.3,154L629.3,153.9L630.2,154.5L631.6,157.9L636.6,161.7L643.2,164.8L643.1,166.8L641,165.8L640.5,167L638.2,167.6L637.6,170.3L636.1,171.3L633.9,171.8L633.3,173.3L631.2,173.8L628.4,172.5L628.1,169.7L626.1,169.6L622.9,166.6L620.7,166.3L617.6,164.6L615.6,164.3L614.4,164.9L612.5,164.8L610.6,166.7L608.1,167.4L607.6,165L608,161.5L605.8,160.4L606.5,158.1L604.7,157.9L605.3,155.1L607.9,156L610.4,154.9L608.4,152.9L607.6,151L605.3,151.9L605,154.3ZM685.5,265.9L685.1,269.3L683.9,270.3L681.5,271L680.2,268.4L679.7,263.6L681,258.2L682.9,260.1Z',
+    'M701,127.5L698.9,129.7L696.6,130L696.5,133.3L694.9,134.8L689.4,133.7L687.4,139.7L680.5,141.7L683,147.5L681.1,148.4L681.3,150.3L679.6,149.8L678.2,148.6L669.4,148.1L668.4,148.5L664.5,147.1L662.9,147.8L662.5,149.8L657.9,148.6L656.1,149.1L655.5,150.5L650.2,153.5L649,155.8L647.9,155.9L647.2,154.3L643.7,154.2L643.1,151.5L641.7,151.4L641.9,148.1L638.6,145.7L630.6,146.4L627.9,143.4L620.8,139.5L613.7,141.5L613.8,153.7L612.4,153.9L610.4,151.3L608.5,150.3L605.4,151L604.2,152.1L604.7,149.9L604.2,148.8L600.9,147.7L599.7,144.7L598.2,143.8L598.1,142.8L600.8,143.1L600.9,140.6L603.2,140.1L605.7,140.6L606.2,137.4L605.7,135.3L602.9,135.5L600.5,134.7L594.7,136.8L593.3,136.3L593.6,134.6L591.8,132.3L589.8,132.4L587.4,130.2L589,127.7L588.2,127L590.4,123.4L593.3,125.3L593.6,122.9L599.3,119.2L603.7,119.2L613.1,122.8L616,121.4L620.4,121.3L624,123.1L624.8,122.1L628.7,122.2L629.4,120.6L624.9,118.4L627.6,116.7L627.1,115.8L629.7,115L627.7,112.7L629,111.6L639.4,110.4L640.7,109.6L647.7,108.4L650.2,107L655.2,107.7L656.1,111.1L659,110.3L662.5,111.5L662.3,113.3L665,113.1L671.9,110L670.9,111L674.5,113.6L680.7,122L682.1,120.3L686,122.2L690,121.3L691.5,121.9L692.8,123.8L694.8,124.5L696,125.9L699.5,125.4ZM613.8,153.7L613.7,141.5L620.8,139.5L627.9,143.4L630.6,146.4L638.6,145.7L641.9,148.1L641.7,151.4L643.1,151.5L643.7,154.2L647.2,154.3L647.9,155.9L649,155.8L650.2,153.5L655.5,150.5L656.3,150.9L653.9,153L656,154.3L658,153.4L661.3,155.2L657.7,157.6L654.5,157.3L654.1,156.4L654.6,154.9L650.9,155.6L648.7,159.6L646.4,159.4L645.7,160.9L647.7,161.7L648.3,164.2L646.8,167.5L643.1,166.8L643.2,164.8L636.6,161.7L631.6,157.9L630.2,154.5L629.3,153.9L626.3,154L625.2,153.3L624.9,150.7L621.2,148.9L616.5,152L616.9,153.7ZM611.7,215.5L612.6,211.4L613.8,210.7L613.3,210.3L613.6,208.1L615,208.1L616.2,210.4L617.8,211.6L621.5,212.6L623.5,215.6L624.5,216L624.5,216.8L620.8,223L619.5,222.8L619,223.6L618.6,227.9L617.3,227.9L615.6,229.2L614.7,231.5L612.9,231.5L611.9,232.3L611.9,233.6L610.5,234.6L609,234.3L605.9,235.6L602.8,227.8L611.1,224.4L613,217.8ZM743.3,250.4L742.6,246.4L744.4,243.6L748,243L750.6,243.5L752.9,244.8L754.2,242.5L756.6,243.7L757.3,245.9L756.9,249.9L752.3,252.4L753.5,254.4L750.6,254.7L748.2,256L745.8,255.5ZM756.6,243.7L754.2,242.5L752.9,244.8L750.6,243.5L751.5,242L751.6,239.1L749.4,236.3L749.2,233L747.1,230.3L745,230.1L744.4,231.2L742.8,231.3L742,230.7L739.1,232.7L739.7,226.2L737.8,226.1L737.6,224.1L736.4,223.1L737,221.8L739.4,219.7L739.6,220.5L741.1,220.5L740.7,216.7L742.1,216.3L745,221.9L748.4,221.9L749.5,224.8L747.7,225.7L746.9,226.9L750.3,228.9L754.3,235.7L756.4,238L757.1,240.4ZM736.4,223.1L733.2,225.3L731.3,225.4L730,229L728.8,229.6L733.1,237.1L732.1,240L731.1,240.6L733.6,244.9L733.9,248.3L735,251.4L732.1,257.9L731.8,255.4L732.7,252.9L731.7,250.9L732,247.3L730.8,245.6L729.4,237.4L728.2,234.6L723.3,238.7L720,237.6L720.9,233.5L720.4,230.4L718.2,226.5L718.5,225.3L716.9,224.9L714.9,222.2L714.7,219.5L715.7,220.1L715.8,217.7L717.1,216.9L716.8,215.5L717.5,214.3L717.6,210.9L719.7,211.7L721,208.9L721.1,207.3L722.7,204.5L722.6,202.6L726.2,200.3L728.2,200.9L727.9,198.9L728.9,198.3L728.7,197L730.3,196.8L731.2,198.7L732.5,199.5L732.4,204.8L729.8,207.6L729.5,211.5L732.4,211L733.1,214L734.8,214.7L734,217.4L737.3,219.3L739.3,218.3L739.4,219.7L737,221.8ZM702.1,127.2L705,126.6L710.3,123.8L714.5,122.2L717,123.2L719.9,123.3L721.7,124.8L728.5,125.8L731.2,123.5L730.1,121.5L733,118.1L736.1,119.4L741.9,120.7L742.4,123.2L746.3,124.6L752.5,123.5L755.3,123.9L758,125.5L759.7,127.2L765.7,127.7L771.9,126.4L776,124L777.7,124.4L779.1,125.5L782.4,125.2L779.1,131.1L779.8,132.4L781.4,132L784.2,132.5L786.3,131.3L788.5,132.3L791,134.7L790.7,135.8L788.5,135.5L784.5,135.9L782.6,136.8L780.5,139L776.3,140.3L773.5,142.1L769.1,141.1L767.6,143.3L769,145.6L765,148.5L761.8,149.7L757.6,149.8L753.1,151L749.9,152.8L748.7,151.7L745.3,151.7L741.2,149.7L738.5,149.2L734.8,149.7L726,149L724.3,147L723.1,144L721.4,143.6L718,141.5L711,140.5L710,139.1L711,135.2L709.1,132.5L705.2,131.3L702.8,129.5ZM715.8,217.7L715.7,220.1L714.7,219.5L714.9,222.2L713.4,217.2L712.3,215.3L709.7,215.1L710,216.5L709.1,218.3L707.9,217.7L707.5,218.3L705.6,217.6L704.3,212.4L704.7,210.4L703,209.5L703.6,208.3L705.4,207.1L703.4,205.3L704.3,203L706.5,204.5L707.9,204.6L708.1,206.9L714.9,207.9L713.7,210.7L712.4,210.9L711.6,212.8L713.1,214.5L713.5,212.4L714.3,212.4ZM713.1,198.6L714.2,199.7L714,201.7L709.4,201.6L707.6,202.1L705.1,200.9L705,200.2L706.9,197.7L708.4,196.9L711.8,197.8ZM703.1,198.3L702.9,203.2L700.6,203.2L695.1,202.1L693.5,200.4L689.7,200L680.8,195.3L681.9,192.1L684.8,189.8L691.4,193.5L692.3,195.1L696.7,197.2ZM674.6,173L671.9,175.8L668.8,176.3L664.6,175.5L663.2,176.9L665.1,182.1L667.4,183.7L665,185.6L665.1,188L657.7,198.2L654.5,197.9L651.4,201.4L653.3,202.9L653.6,205.4L655.1,207.1L655.7,210L649.6,210L647.7,212.2L645.7,211.3L644.9,209L642.7,206.4L629.2,207.6L630.2,203.7L634.2,202L634,200.5L632.7,199.9L632.6,197L629.9,195.6L627.4,191.8L632.1,193.5L634.9,193L636.5,193.4L637.1,192.7L639,193L642.6,191.6L642.7,188.8L644.3,186.9L646.3,186.9L646.7,186L649.8,185.9L650.9,184.9L650.7,182.9L651.9,180.9L653.7,180.1L652.6,177.9L655.2,178L656,176.8L655.9,175.5L657.3,174.1L656.3,171.1L657.9,169.6L667.1,167.6L669.2,169.1L670,171.7ZM646.8,167.5L648.3,164.2L647.7,161.7L645.7,160.9L646.4,159.4L648.7,159.6L650.9,155.6L654.6,154.9L654.1,156.4L654.5,157.3L655.6,157.2L654.6,158.3L651.6,157.7L651.3,159.6L654.3,159.4L657.7,160.4L663,159.9L663.7,163L664.6,162.7L666.3,163.4L666.6,166.6L661.8,166.4L657.9,168.9L656.8,167.8L657.1,165L656.2,164.9L656.5,163.8L655,163.1L653.8,164.2L653.1,166.1L651.4,166L650.5,167.5L649.6,166.9L647.6,167.9ZM655.5,150.5L656.1,149.1L657.9,148.6L662.5,149.8L662.9,147.8L664.5,147.1L668.4,148.5L669.4,148.1L678.2,148.6L679.6,149.8L681.3,150.3L680.9,151L676.5,152.8L675.5,154.1L672,154.5L670.9,156.6L668,156.2L663.4,158.4L663.8,159.2L663,159.9L657.7,160.4L654.3,159.4L651.3,159.6L651.6,157.7L654.6,158.3L655.6,157.2L657.7,157.6L661.3,155.2L658,153.4L656,154.3L653.9,153L656.3,150.9ZM604.2,152.1L605.4,151L608.5,150.3L610.4,151.3L612.4,153.9L616.9,153.7L616.5,152L621.2,148.9L624.9,150.7L625.2,153.3L626.3,154L629.3,153.9L630.2,154.5L631.6,157.9L636.6,161.7L643.2,164.8L643.1,166.8L641,165.8L640.5,167L638.2,167.6L637.6,170.3L636.1,171.3L633.9,171.8L633.3,173.3L631.2,173.8L628.4,172.5L628.1,169.7L626.1,169.6L622.9,166.6L620.7,166.3L617.6,164.6L615.6,164.3L614.4,164.9L612.5,164.8L610.6,166.7L608.1,167.4L607.6,165L608,161.5L605.8,160.4L606.5,158.1L604.7,157.9L605.3,155.1L607.9,156L610.4,154.9L608.4,152.9L607.6,151L605.3,151.9L605,154.3ZM685.5,265.9L685.1,269.3L683.9,270.3L681.5,271L680.2,268.4L679.7,263.6L681,258.2L682.9,260.1Z',
     'M953.1,348.9L953.8,348.4L954.8,349.4L954.3,351.1L952.6,351.5L951.1,351.1L950.8,349.7L951.9,348.5ZM958.3,344.2L958.9,344L958.6,345.6L954.8,347.3L954.4,346.1ZM850,299.5L860,303.7L863.4,307L863.8,309L868.5,311L869.1,312.8L866.6,313.1L867.2,315.4L869.7,317.5L871.5,321.1L873.1,320.9L873,322.4L875.1,323L874.3,323.6L877.2,325L876.9,326L875.1,326.2L874.4,325.3L869.2,324.5L865.5,320.5L864,317.6L860.4,316.2L856.4,318.2L856.7,320.7L854.5,321.8L850.1,321.1ZM882.3,303L883.4,304L883.7,305.8L882.9,306.7L881.7,303.4L878.8,300.9L876.8,299.9L877.6,299.1L881.2,301.6ZM878.6,310.2L875.7,311.8L874.2,311.8L870.3,309.9L870.6,308.9L874.6,309.1L875.4,307.4L875.7,309.2L877.2,308.9L879.6,306.6L879.3,304.7L880.9,304.6L881.5,305.2L881.4,307L880.5,309L879.1,309.3ZM888.2,308.6L891.7,312.5L891.3,313.5L890.6,313.8L889.4,312.5L888.1,310.4L887.5,307.9L887.9,307.6ZM805.5,320.4L805.8,319.6L808.2,318.8L811,318.3L812,318.7L805.8,322ZM921.6,342.8L921.2,339.4L922.5,340.4L923,343.1ZM918.8,360.8L922.6,364.4L921.5,365.2L920,364.3L916.2,361L914,357.6L915.2,357.6ZM908.7,325.6L909.4,326.8L907.5,326.7L906.4,324.7ZM907.4,322.7L907,323.3L905,320.4L904.4,318.5L905.3,318.5ZM905.1,323.6L902.4,323.3L901.8,322.8L902,321.5L903.8,322ZM901.8,317.5L902.6,319.2L897.8,315.5L898.2,315.1Z',
     'M259.1,225.4L259.2,228.5L258.5,229L259.1,230.9L254.3,230.4L253,231L251.5,229.9L251.7,228.9L256.4,229.6L257.4,228.9L256.1,227.4L256.2,226.2L254.4,225.6L255,224.7ZM259.1,230.9L258.5,229L259.2,228.5L259.5,224.8L261.6,224.8L264,225.6L264.5,226.8L266,226.7L266,227.7L267.2,227.8L268.6,229.1L267.5,230.4L266.2,229.7L264,229.7L262.5,230.5L262,229.7L261.1,230.1L260,232.4L259.3,231.9ZM238.9,201.9L242.1,201.7L242.2,202.6L239.1,203.1ZM242.2,201.1L244.4,202.6L244,204.9L243.5,204.5L243.5,202.8ZM241.1,207.2L242,207.3L242.9,210L243,212L242.3,212.1L241.6,210.2L240.5,209.3ZM226,254.5L225.3,255.2L223.1,254L222.5,254.5L220.7,253.6L220.2,254L214.8,248L215.1,247.5L215.6,248L216.6,247.6L217.4,246.8L217.3,245.2L218.6,245.1L219.2,244.2L220,244.9L221.8,243.2L222.4,241.7L223.8,242.3L226.4,241L227.4,241.1L227.3,243.3L226.3,245.8L226.5,249.6L225.4,253.1ZM227.4,241.1L226.4,241L223.8,242.3L222.4,241.7L221.8,243.2L220,244.9L219.2,244.2L218.6,245.1L217.3,245.2L217.4,246.8L215.8,247.7L215.3,246.7L214.5,246.4L214.3,244.7L212.5,244.9L210.1,243L210.7,240.8L214.2,238.2L216.9,238.5L219.4,237.7L221,238.1L222.3,237.7L224,238.3ZM210.1,243L212.5,244.9L213.7,244.5L214.7,245.1L214.2,247.2L212.5,247.1L208.1,245.2ZM202.1,242.6L202.5,240.8L202.1,240.2L203.5,237.5L207,237.5L207.1,236.4L204.3,233.6L205.5,233.6L205.6,231.7L210.7,231.7L210.5,238.1L213.3,238.6L210.7,240.8L210.1,243L208.1,245.2L204.9,244.6ZM210.7,231.7L211,231.1L211.5,231.5L212.5,229.5L213.6,229.9L212.9,236L211.3,238.1L210.5,238.1ZM274.2,229.4L275.6,229.7L276.1,230.3L275.4,231.2L271.7,231.3L271.9,229.4ZM242.9,229.5L244.7,229.8L246.2,230.6L246.7,231.5L244.7,231.5L243.9,232.1L242.3,231.5L240.7,230.3L241.1,229.6ZM229.8,213.9L234.4,214.1L237,215.3L238.1,216.5L240.7,216.1L245.8,220.4L248.3,221.1L248.1,222L250.2,222.1L252.3,223.5L252,224.3L242.3,224.9L244.2,223.1L243.1,222.2L241.3,222L240.3,221L239.7,219.1L238.1,219.3L234.7,217.7L231.1,217.2L230.1,216.5L231.1,215.7L228.4,215.5L226.4,217.2L225.3,217.3L224.9,218.1L222.3,218.2L225.6,215.2ZM287,255.1L289.2,254.8L289.1,257.3L286.2,257.3L287.1,256.4Z',
     'M288.3,462.9L291.7,461L294,461.8L295.7,460.5L297.9,461.9L297.1,463.1L293.3,464.1L292.1,462.9L289.7,464.4ZM298.3,391.1L300.1,390.8L302.9,393.3L303.9,393.2L308.9,397.2L310.5,399.5L309.3,401L310.1,402.9L308.9,405L305.7,406.9L303.7,406.2L302.2,406.5L299.6,405.1L297.7,405.2L296,403.4ZM265.2,327.2L268.7,327.4L269.3,326.4L273.2,323.8L276.8,323.2L276.7,329.2L279.7,332.2L282.8,332.7L283.9,334L286.9,335.6L288.7,335.6L290.3,336.6L291,340.9L290.2,340.9L291.2,344.8L296.6,344.9L296.4,348.2L298,349.1L298.6,351.2L297.4,355.2L297.6,357.1L296.8,357.8L296.7,356.8L294.1,355.1L291.5,355L286.7,356L285.4,358.9L284.2,364.7L283.8,364L280.6,363.8L279.5,366.5L277.9,364.1L274.2,363.3L271.9,366.3L269.9,366.8L267.3,358.5L268.2,355.2L266.8,353.8L266.4,351.4L265,349.2L266.8,345.6L265.6,342.8L266.2,341.7L265.7,340.5L266.8,338.8L267,333.7L267.6,332.5ZM264.2,305.1L261.7,304.9L255.9,308.3L254.9,311L255.2,312.8L253.5,313.8L253.5,315.2L252.8,315.8L254,318.8L255.5,320.8L254.9,322.2L256.8,322.4L257.8,324.2L260.3,324.3L262.5,322.3L262.4,327.4L263.6,327.8L265.2,327.2L267.6,332.5L267,333.7L266.8,338.8L265.7,340.5L266.2,341.7L265.6,342.8L266.8,345.6L264.3,350.9L262.9,351.7L260.1,349.8L259.8,348.5L254.3,345.1L247.2,339.5L246,336.7L246.5,335.8L236.8,314.7L232.6,311.2L233.5,309.7L232.2,306.6L233.1,304.2L235.3,302.1L235.6,303.5L234.8,304.3L234.9,305.5L237.2,305.6L238.3,307.3L239.9,305.9L240.4,303.7L242.1,300.8L245.5,299.5L248.5,296L249.3,293.9L249,291.3L249.7,291L253.7,295L255.4,298.5L257.4,298.9L259,298L260,298.6L261.6,298.3L263.8,299.9L262,303.3L262.8,303.3ZM272.6,286.7L272,287.1L270.7,284.1L269.8,285.2L264.4,285.1L264.4,287.2L266.1,287.6L266,288.8L265.4,288.5L263.8,289L263.8,291.4L265.1,292.7L265.5,294.6L264.2,305.1L262.8,303.3L262,303.3L263.8,299.9L261.6,298.3L260,298.6L259,298L257.4,298.9L255.4,298.5L253.7,295L249.7,291L249,291.3L246.4,289.5L245.6,290L243.3,289.5L242.6,288.1L239.3,286.2L238.9,285.2L239.9,285L239.8,283.3L240.5,282.1L241.9,281.9L244.1,278.1L243.1,277.3L243.6,275.3L243,272.3L243.6,271.4L243.1,268.6L242,266.9L242.4,265.2L243.2,265.5L243.8,264.5L243.1,262.5L243.5,262.1L244.9,262.2L247,259.8L248.1,259.5L248.7,255.6L250.3,254L252,254L252.2,253.3L254.4,253.6L259,249.5L260,249.8L260.7,250.6L260.2,251.7L258.4,252.3L255.8,256.1L254.7,260.5L256.1,260.7L257.1,262.9L257.1,266.2L258.4,267.6L262,267.3L263.6,267.7L265.6,270.6L270.3,270L271.3,270.6L270.2,273.5L269.9,275.9L271.4,279.8L270,281.5L271.7,283.4ZM243.5,262.1L243.1,262.5L243.8,264.5L243.2,265.5L242.4,265.2L242,266.9L241.1,265.9L240.5,264.1L241.2,263.2L238.6,261L237.3,261.2L236.8,262.3L235,263.3L234.8,264L236.1,265.8L234.9,266.7L233.6,266.9L233.2,264.9L232.8,265.4L231.9,265.3L231.3,263.9L228.3,263.3L228.2,264L227.9,263.5L228.6,261.2L228,260.7L228,259.4L229,259.1L230,260.3L230,261L231.3,260.9L232.1,261.7L236.3,259.9L237.3,258.9L238.8,259.1L241.5,260.1ZM229,259.1L228,259.4L228,260.7L228.6,261.2L227.9,263.5L226.4,262.8L225.8,262.1L226,260.8L223.2,258.9L222.3,257.4L222.5,258.3L221.9,259.1L220.4,257.9L220,257.2L220.4,255.1L219.6,254.7L220.7,253.6L222.5,254.5L223.1,254L224,254.3L225.3,255.2L226,254.5L226.7,256.3ZM289.6,273.6L290,274.5L289,275.8L283.9,277.5L283.1,278.3L278.8,277.1L278.3,277.4L279.5,278.2L279.8,282.5L282.2,282.8L282.3,283.5L280.3,284.5L280,285.9L276.8,287.2L276.3,288.2L274.1,288.4L272.6,286.7L271.7,283.4L270,281.5L271.4,279.8L269.9,275.9L270.2,273.5L271.3,270.6L270.3,270L265.6,270.6L263.6,267.7L262,267.3L258.4,267.6L257.1,266.2L257.1,262.9L256.1,260.7L254.7,260.5L255.8,256.1L258.4,252.3L260.2,251.7L260.1,252.5L258.5,252.9L259.4,254.4L259.4,256.2L258.1,258.1L259.2,260.7L260.4,260.5L261,258.1L260.1,256.9L260,254.4L263.5,253.1L263.1,251.5L264,250.5L265,252.8L267,252.8L268.8,254.7L268.9,255.8L274.4,255.5L276,257L278.1,257.4L279.6,256.3L279.7,255.5L286.4,255.3L284.1,256.2L285,257.8L287.3,258.1L289.4,259.7L289.8,262.4L291.2,262.3L292.3,263.1L290.1,265L289.9,266.2L290.8,267.5L288.4,268.6L288.5,270.1L287.7,271.1ZM301.3,284.5L299.1,284.4L298.2,285.2L296,286L295.7,286.6L294.4,286.5L292.6,284.9L291.7,281.7L292.2,278.9L292.9,277.7L292.3,276.2L291.4,275.6L291.7,274.2L291.1,273.4L289.6,273.6L287.7,271.1L288.5,270.1L288.4,268.6L290.8,267.5L289.9,266.2L290.1,265L292.3,263.1L294.2,264.3L295.9,266.4L296,268.2L297,268.2L299.6,271L299.1,274L297.5,274.9L297.1,277.4L298.3,279.8L299.2,279.8L299.6,281.6ZM306.9,283.2L305.3,282.5L302.9,282.5L302.8,284.8L301.3,284.5L299.6,281.6L299.2,279.8L298.3,279.8L297.1,277.4L297.5,274.9L299.1,274L299.6,271L302.9,271.7L303.2,271.1L305.5,270.8L308.4,271.7L307,274.6L307.2,276.8L308.3,278.8ZM249,291.3L249.3,293.9L248.5,296L245.5,299.5L242.1,300.8L240.4,303.7L239.9,305.9L238.3,307.3L237.2,305.6L234.9,305.5L234.8,304.3L235.6,303.5L235.3,302.1L236.7,299.7L236.1,298.2L235.1,299.7L233.4,298.3L234,297.4L233.5,294.3L234.5,293.8L236.1,289.6L235.9,288.3L239.3,286.2L242.6,288.1L243.3,289.5L245.6,290L246.4,289.5ZM296.8,357.8L297.6,359.7L297.4,364.2L300.3,364.8L301.5,364.1L303.3,365L304.4,370.4L306.5,370L307.5,370.6L306.1,379.2L303.6,381.7L301.4,382.3L295.5,380.9L298.2,375.8L297.8,374.4L295,373.1L291.6,370.6L289.3,370.1L284.2,364.7L285.4,358.9L286.7,356L291.5,355L294.1,355.1L296.7,356.8ZM314.8,277L312.3,282.5L311.3,283.8L309.9,284L309.6,283.1L308.9,282.9L308.1,283.8L306.9,283.2L308.3,278.8L307.2,276.8L307,274.6L308.4,271.7L311.4,272.9L314.4,275.7Z',
     'M500.4,26.4L501.4,25.2L505.5,25.1L518.2,28.7L511.2,30L509.6,32.5L507.2,33.1L505.9,35.9L502.5,36L496.6,34L499.1,32.8L494.9,31.8L489.5,29L487.3,26.4L494.9,25.2L496.4,26.4ZM534.5,25.1L530.3,26.9L522.3,27.3L514.1,26.7L513.6,25.8L509.6,25.7L506.6,24.2L515.2,23.3L519.2,24.1L522,23.1ZM527,32.4L520.8,33.8L515.9,33L517.8,32.1L516.1,31.1L521.9,30.4L523,31.7ZM328.4,16.6L337.8,14.6L347.5,14.7L351,13.5L383.1,13.6L400.4,16.2L395.3,17.5L369.7,18L371.1,18.6L381,18.2L389.3,19.3L394.7,18.3L397,19.5L394,21.5L401,20.2L414.5,18.9L422.9,19.6L424.4,21L413.1,23.4L411.5,24.1L402.6,24.7L409.1,24.8L403.6,29.4L403.7,33.1L407,35.3L402.7,35.4L398.1,36.5L403.2,38.2L403.9,41.1L400.9,41.4L404.5,44.2L398.3,44.4L401.6,45.8L400.7,47L392.9,47.5L396.3,49.7L396.4,51.2L390.9,49.8L389.5,50.7L393.2,51.6L396.9,53.6L397.9,56.3L393,56.9L387.4,53.7L388.3,56L385.1,57.7L396.3,58L381.3,63.6L370.1,64.7L367.2,66L363.3,69.5L357.4,71.8L347.7,73.5L345.4,75.6L345.3,77.9L343.9,80.1L339.4,82.8L340.5,85.4L337.8,91.3L333.9,91.5L329.8,88.8L324.3,88.8L321.6,87L319.7,83.8L314.9,79.6L313.5,77.5L313.1,74.5L309.3,71.4L310.3,69L308.4,67.8L311.2,63.9L315.3,62.7L316.4,61.3L317,58.7L309.8,60.8L306.4,59.8L306.2,57.5L307.3,55.7L315.6,56.6L308.3,53.3L305.6,53.8L303.2,53L306.3,49.9L299.1,42.8L295.6,41.5L295.6,40.2L288.1,38.2L268,38.4L260,35.2L267.3,34.2L272.9,34L261,33.1L254.7,31.8L255.1,30.5L275.8,27.3L276.9,26.1L269.4,24.9L271.8,23.6L281.4,21.2L285.5,20.9L284.3,19.4L299.4,18L308,18L311,19L318.4,17.2L334.7,19.8L328.1,18ZM649.8,452.2L651.6,453.3L654.2,453.7L653.6,455.8L649.3,456.1ZM418,70.2L417.4,72.4L420.5,74.6L416.9,77.2L406.5,80.1L395.1,78.5L397.8,77.1L391.8,75.4L396.7,74.8L396.6,73.8L390.8,73L392.6,70.9L396.8,70.4L401.2,72.6L405.4,70.8L408.9,71.8L413.4,70ZM736.4,269.4L736.8,268.8L739.1,270.2L739.3,271.9L741.2,271.5L742.1,270.2L744.3,272.5L745.5,274.7L745.8,281.6L746.8,282.5L747.9,286.5L745.9,286.8L740,281.7L739.7,280L738,277.8L737.7,275L736.7,273.2L737,270.8ZM785.8,277.1L780.2,276.5L779.2,280.3L778.2,281.5L776.7,286.1L774.5,286.8L771.8,285.9L770.5,286.2L768.9,287.8L767.1,287.6L765.3,288.3L763.4,286.4L763,284.2L765,285.3L767.1,284.7L767.7,281.9L772.2,280.5L775.6,275.8L776.8,277.5L777.4,276.4L778.7,276.5L779,272.8L781.2,270.4L782.6,267.8L783.7,267.8L785.1,269.5L785.3,271L789.4,272.9L789.2,274.2L787.3,274.3L787.8,276ZM779,272.8L778.7,276.5L777.4,276.4L776.8,277.5L775.6,275.8Z',
 ];
-const SEA_NAMES = { germany:'북해', uk:'영국 해협', france:'지중해', russia:'발트해·태평양', usa:'대서양·태평양', japan:'동해', korea:'황해·동해', north_korea:'황해·동해', china:'남중국해', taiwan:'대만 해협', italy:'지중해', ottoman:'에게해·흑해', austria:'아드리아해', spain:'지중해·대서양', india:'인도양', brazil:'대서양', canada:'북대서양·북극해', australia:'태평양·인도양', iran:'페르시아만', saudi:'홍해·페르시아만', egypt:'지중해·홍해', mexico:'태평양·멕시코만', poland:'발트해', netherlands:'북해', sweden:'발트해', portugal:'대서양', greece:'에게해·지중해', vietnam:'남중국해', indonesia:'자바해·인도양', argentina:'남대서양', south_africa:'희망봉·인도양', ukraine:'흑해', ethiopia:'홍해·아덴만', thailand:'남중국해·안다만해', philippines:'필리핀해·남중국해', chile:'태평양·남극해', finland:'발트해', new_zealand:'태즈먼해·태평양', iraq:'페르시아만', israel:'지중해·홍해', syria:'지중해' };
+const SEA_NAMES = { germany:'북해', uk:'영국 해협', france:'지중해', russia:'발트해·태평양', usa:'대서양·태평양', japan:'동해', korea:'황해·동해', north_korea:'황해·동해', china:'남중국해', taiwan:'대만 해협', italy:'지중해', ottoman:'에게해·흑해', austria:'아드리아해', spain:'지중해·대서양', india:'인도양', brazil:'대서양', canada:'북대서양·북극해', australia:'태평양·인도양', iran:'페르시아만', saudi:'홍해·페르시아만', egypt:'지중해·홍해', mexico:'태평양·멕시코만', poland:'발트해', netherlands:'북해', sweden:'발트해', portugal:'대서양', greece:'에게해·지중해', vietnam:'남중국해', indonesia:'자바해·인도양', argentina:'남대서양', south_africa:'희망봉·인도양', ukraine:'흑해', ethiopia:'홍해·아덴만', thailand:'남중국해·안다만해', philippines:'필리핀해·남중국해', chile:'태평양·남극해', finland:'발트해', new_zealand:'태즈먼해·태평양', iraq:'페르시아만', israel:'지중해·홍해', syria:'지중해', afghanistan:'내륙국 · 산악 보급로' };
 // ===== 지도 확대·지역 포커스·드래그 이동 (2026-12-20) =====
 const MAP_LAND_SVG = MAP_CONTINENTS.map(d => '<path class="map-land" d="' + d + '"/>').join('');
 const MAP_FOCUS = {
@@ -11080,7 +11616,7 @@ const NATION_SEARCH_ALIASES = {
     italy:'이탈리아 이탈리아 왕국', ottoman:'오스만 오스만 제국 튀르키예 터키', austria:'오스트리아 오스트리아-헝가리 헝가리', spain:'스페인 스페인 왕국 스페인 공화국 프랑코', india:'인도 영국령 인도 인도 자치령', brazil:'브라질 브라질 제국', canada:'캐나다 자치령 오타와', australia:'호주 오스트레일리아 연방 캔버라', iran:'이란 페르시아 테헤란', saudi:'사우디 사우디아라비아 아라비아 리야드', egypt:'이집트 보호령 카이로 수에즈', mexico:'멕시코 멕시코시티',
     poland:'폴란드 바르샤바', netherlands:'네덜란드 홀란드 암스테르담', sweden:'스웨덴 스톡홀름', portugal:'포르투갈 리스본', greece:'그리스 아테네', vietnam:'베트남 월남 하노이', indonesia:'인도네시아 자카르타', argentina:'아르헨티나 부에노스아이레스', south_africa:'남아공 남아프리카 프리토리아', ukraine:'우크라이나 키이우 키예프',
     ethiopia:'에티오피아 에티오피아 제국 아디스아바바', thailand:'태국 시암 방콕 타이', philippines:'필리핀 마닐라', chile:'칠레 산티아고', finland:'핀란드 헬싱키', new_zealand:'뉴질랜드 웰링턴',
-    iraq:'이라크 이라크 왕국 바그다드 메소포타미아', israel:'이스라엘 예루살렘 텔아비브', syria:'시리아 다마스쿠스'
+    iraq:'이라크 이라크 왕국 바그다드 메소포타미아', israel:'이스라엘 예루살렘 텔아비브', syria:'시리아 다마스쿠스', afghanistan:'아프가니스탄 아프간 카불 힌두쿠시'
 };
 function diplomacyNationCards() {
     ensureWorld();
@@ -11503,6 +12039,7 @@ function loadGame(fromStart) {
     if (!d.provisionalActionCooldowns || typeof d.provisionalActionCooldowns !== 'object') state.provisionalActionCooldowns = {};
     if (!d.altOutcomes || typeof d.altOutcomes !== 'object') state.altOutcomes = {};
     if (!d.altBasis || typeof d.altBasis !== 'object') state.altBasis = {};
+    if (!d.timingPlan || typeof d.timingPlan !== 'object') state.timingPlan = {};
     if (d.germanyDivisionBasis === undefined) state.germanyDivisionBasis = null;
     if (!Array.isArray(d.warSupportPledges)) state.warSupportPledges = [];
     state.wars.forEach(w=>{ if(!w.role) w.role='principal'; });

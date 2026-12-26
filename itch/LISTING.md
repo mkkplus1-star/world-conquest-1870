@@ -49,6 +49,15 @@ itch 빌드에서 바꾼 것(게임 로직·밸런스·localStorage 저장키 �
 - 설명: 37개국 목록(에티오피아·태국·필리핀·칠레·핀란드·뉴질랜드 추가), 국가별 이벤트 321종(251종 보강), 6 eras × 37 playable nations로 교체.
 - 라이브 확인: 공개 페이지 HTML에서 `37 playable nations` 7회·`321 nation-specific` 1회 검출.
 
+## 2026-12-27 41개국(아프가니스탄)·동적 전쟁 시점 빌드 (업로드 대기)
+- 로컬 zip `world-war-superpower-1870-itch.zip` (355,075B) 새로 만듦 → itch.io Uploads에 올려 `This file will be played in the browser` 체크 → Save.
+- 태그라인(제안): `Lead 41 playable nations from 1870 through two World Wars and the Cold War to global hegemony by 2030.`
+- 새 내용:
+  - **Afghanistan** added (playable from 1870): Hindu Kush map, capital Kabul, 19 figure events (Second/Third Anglo-Afghan War, Durand Line, Daoud coup, Saur Revolution, Soviet invasion, Geneva Accords, Taliban rise, Bonn Agreement, Doha Agreement, fall of Kabul), era names Emirate → Kingdom → Republic → Democratic Republic → Islamic State → Taliban → Islamic Republic → Taliban.
+  - **Ukraine** opened from 1870 (was 1991-only) with era names (Russian-ruled → Ukrainian People's Republic → Ukrainian SSR → Ukraine) and 8 early events (Tsentralna Rada, Brest-Litovsk, Act of Unity, Holodomor, Eastern Front 1941, transfer of Crimea, Chernobyl, Declaration of Sovereignty).
+  - **Dynamic war & ceasefire timing**: WWI/WWII outbreak & end, Korean War outbreak & armistice (36 → 22–56 months), Vietnam escalation & Paris peace, Gulf War/Desert Storm, Cold War end, 9/11, Iraq War, Crimea/IS, fall of Kabul, Russia–Ukraine invasion and Israel–Hamas war now shift within allowed windows (±6–36 months) only when world-state conditions (tension, power ratio, arms race, blocs, diplomacy, stability, war support, prior branches, war fatigue) clear a threshold; neutral state stays on the historical date. A one-line amber tag `⏱ Early outbreak (… → 10 months earlier than baseline 1939-9 · triggered 1938-11)` appears in popup, log and chronicle. Follow-on events (Italy 1915, Russian Revolution 1917, Fall of France 1940, Pearl Harbor 1941, Italy 1943, Desert Storm) move with their leader.
+  - Copy updates: 41 playable nations; 409 nation-specific events; 76 world events.
+
 ## 2026-12-26 40개국·현대 전쟁 빌드 갱신 (완료)
 - 새 zip `world-war-superpower-1870-itch.zip` (331,231B) 업로드 → `This file will be played in the browser` 체크 → Save.
 - 태그라인: `Lead 40 playable nations from 1870 through two World Wars and the Cold War to global hegemony by 2030.`

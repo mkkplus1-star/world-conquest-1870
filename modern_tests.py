@@ -37,13 +37,13 @@ def serve():
 def static_tests():
     s = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
     en = open(os.path.join(ROOT, "en", "index.html"), encoding="utf-8").read()
-    rec("static", "NATIONS 41항목 · 플레이 가능 40개국 문구", s.count("{ id: '") >= 41 and "40개국" in s)
+    rec("static", "NATIONS 42항목 · 플레이 가능 41개국 문구", s.count("{ id: '") >= 42 and "41개국" in s)
     for nid in NEW3:
         rec("static", f"신규 3개국 데이터 완비: {nid}", (f"id: '{nid}'" in s) and (f"\n    {nid}: {{ d:" in s) and (f"\n    {nid}: [[" in s) and (f"\n    {nid}:{{lat:" in s))
     rec("static", "기참전 가드 문구 존재", "worldWarOngoingChoices" in s and "playerAlreadyAtWar" in s and "총력전 결속을 굳히고 공세를 이어간다" in s)
     rec("static", "현대 전쟁 세계 이벤트 제목 반영", all(x in s for x in ["걸프전 발발", "사막의 폭풍", "9·11 테러와 아프가니스탄 전쟁", "이라크 전쟁 발발", "오사마 빈 라덴 사살", "크림반도 병합과 IS의 발흥", "카불 함락과 미군의 아프가니스탄 철군", "러시아의 우크라이나 전면 침공", "이스라엘-하마스 전쟁"]))
     rec("static", "EVENT_MONTHS 정확 월 반영", all(x in s for x in ["2001:9", "2003:3", "2011:5", "2014:3", "2021:8", "2022:2", "2023:10", "gulf1990:8", "desert_storm_1991:2"]))
-    rec("static", "영문판: 40 playable nations · 40-Nation · 한글 누수 0", "40 playable nations" in en and "40-Nation" in en and "이(가)" not in en and "Iraq" in en and "Israel" in en and "Syria" in en)
+    rec("static", "영문판: 41 playable nations · 41-Nation · 한글 누수 0", "41 playable nations" in en and "41-Nation" in en and "이(가)" not in en and "Iraq" in en and "Israel" in en and "Syria" in en and "Afghanistan" in en)
     rec("static", "조사 괄호형 잔존 0", all(t not in s for t in ["이(가)", "을(를)", "은(는)"]))
 
 
@@ -58,14 +58,14 @@ def browser_tests(b, port):
         evs: EVENTS.length, keys: EVENTS.filter(e=>e.key).map(e=>e.key),
         n3: ['iraq','israel','syria'].map(id => ({id, figs: FIGURE_EVENTS.filter(f=>f.nation===id).length, era: !!ERA_PROFILES[1870][id], map: !!MAP_SHAPES[id], cities: (MAP_CITIES[id]||[]).length, geo: !!GEO[id], land: typeof LAND_PAIRS !== 'undefined'})),
         ids: FIGURE_EVENTS.map(f=>f.id)})""")
-    rec("data", "NATIONS 41 · 플레이 가능 40개국 · FIGURE_EVENTS 382건", meta["nations"] == 41 and meta["playable"] == 40 and meta["figs"] == 382, (meta["nations"], meta["playable"], meta["figs"]))
+    rec("data", "NATIONS 42 · 플레이 가능 41개국 · FIGURE_EVENTS 409건", meta["nations"] == 42 and meta["playable"] == 41 and meta["figs"] == 409, (meta["nations"], meta["playable"], meta["figs"]))
     rec("data", "FIGURE_EVENTS ID 중복 0", len(meta["ids"]) == len(set(meta["ids"])))
     rec("data", "신규 3개국: 인물 이벤트 14건·ERA·지도·도시 4·GEO", all(x["figs"] == 14 and x["era"] and x["map"] and x["cities"] == 4 and x["geo"] for x in meta["n3"]), meta["n3"])
-    rec("data", "같은 해 두 번째 세계 이벤트 키(gulf1990·desert_storm_1991)", meta["keys"] == ["gulf1990", "desert_storm_1991"], meta["keys"])
+    rec("data", "키가 붙은 세계 이벤트(vietnam1965·vietnam_peace_1973·gulf1990·desert_storm_1991)", meta["keys"] == ["vietnam1965", "vietnam_peace_1973", "gulf1990", "desert_storm_1991"], meta["keys"])
 
     # ---------- start screen counts ----------
     counts = pg.evaluate("""() => { const out = {}; for (const y of [1870,1914,1936,1945,1962,1991]) { state.scenarioYear = y; renderScenarioGrid(); renderNationGrid(); out[y] = document.querySelectorAll('#nation-grid button').length; } state.scenarioYear = 1870; renderScenarioGrid(); renderNationGrid(); return out; }""")
-    rec("start", "시점별 선택 가능 국가 30/31/33/37/39/40", counts == {str(k): v for k, v in {1870: 30, 1914: 31, 1936: 33, 1945: 37, 1962: 39, 1991: 40}.items()}, counts)
+    rec("start", "시점별 선택 가능 국가 32/33/35/39/41/41", counts == {str(k): v for k, v in {1870: 32, 1914: 33, 1936: 35, 1945: 39, 1962: 41, 1991: 41}.items()}, counts)
     cards = pg.evaluate("""() => { state.scenarioYear = 1936; renderScenarioGrid(); renderNationGrid(); const t36 = [...document.querySelectorAll('#nation-grid button')].map(b=>b.innerText);
         state.scenarioYear = 1991; renderScenarioGrid(); renderNationGrid(); const t91 = [...document.querySelectorAll('#nation-grid button')].map(b=>b.innerText);
         state.scenarioYear = 1870; renderScenarioGrid(); renderNationGrid(); return {t36, t91}; }""")
@@ -191,23 +191,39 @@ def browser_tests(b, port):
         state.paused = false; state.modalOpen = false;
         try { tick(); } catch(e) { bad.push(String(e)); break; }
       }
-      return {got, bad, y: state.year};
+      return {got, bad, y: state.year, plan: state.timingPlan || {}};
     }""")
+    # 2026-12-27 동적 시점 엔진: 발동 연·월은 계획(state.timingPlan)이 있으면 그 날짜, 없으면 역사 기준일.
+    #   허용 창(early/late 개월)은 규칙별 상한을 넘지 않아야 한다.
     want = {
-      (1990, 8): "걸프전 발발 — 이라크의 쿠웨이트 침공",
-      (1991, 2): "사막의 폭풍 — 걸프전 지상전과 쿠웨이트 해방",
-      (1991, 12): "소련 해체와 냉전 종식",
-      (2001, 9): "9·11 테러와 아프가니스탄 전쟁",
-      (2003, 3): "이라크 전쟁 발발 — 미국·영국의 이라크 침공",
-      (2011, 5): "오사마 빈 라덴 사살과 아랍의 봄",
-      (2014, 3): "크림반도 병합과 IS의 발흥",
-      (2021, 8): "카불 함락과 미군의 아프가니스탄 철군",
-      (2022, 2): "러시아의 우크라이나 전면 침공",
-      (2023, 10): "이스라엘-하마스 전쟁과 중동 위기",
+      "gulf1990": ((1990, 8), (6, 9), "걸프전 발발 — 이라크의 쿠웨이트 침공"),
+      "desert_storm_1991": ((1991, 2), (6, 9), "사막의 폴풍 — 걸프전 지상전과 쿠웨이트 해방"),
+      "1991": ((1991, 12), (12, 36), "소련 해체와 냉전 종식"),
+      "2001": ((2001, 9), (12, 12), "9·11 테러와 아프가니스탄 전쟁"),
+      "2003": ((2003, 3), (12, 24), "이라크 전쟁 발발 — 미국·영국의 이라크 침공"),
+      "2011": ((2011, 5), (0, 0), "오사마 빈 라덴 사살과 아랍의 봄"),
+      "2014": ((2014, 3), (12, 12), "크림반도 병합과 IS의 발흥"),
+      "2021": ((2021, 8), (12, 6), "카불 함락과 미군의 아프가니스탄 철군"),
+      "2022": ((2022, 2), (12, 12), "러시아의 우크라이나 전면 침공"),
+      "2023": ((2023, 10), (6, 12), "이스라엘-하마스 전쟁과 중동 위기"),
     }
+    want["desert_storm_1991"] = ((1991, 2), (6, 9), "사막의 폭풍 — 걸프전 지상전과 쿠웨이트 해방")
     got = {(g[0], g[1]): g[2] for g in w["got"]}
-    miss = [(k, v, got.get(k)) for k, v in want.items() if got.get(k) != v]
-    rec("world", "현대 전쟁 세계 이벤트 10건이 정확한 연·월에 발동(1990.8~2023.10)", not miss and not w["bad"] and w["y"] >= 2030, miss[:4] or "all fired")
+    miss = []; outwin = []; shifts = {}
+    for key, ((by, bm), (eWin, lWin), title) in want.items():
+        p = w["plan"].get(key)
+        if p:
+            ey, em = p["y"], p["m"]
+            shifts[key] = p["shift"]
+            base_idx = by * 12 + bm; got_idx = ey * 12 + em; d = got_idx - base_idx
+            if d != p["shift"] or d < -eWin or d > lWin:
+                outwin.append((key, p["shift"], d, eWin, lWin))
+        else:
+            ey, em = by, bm
+        if got.get((ey, em)) != title:
+            miss.append((key, (ey, em), title, got.get((ey, em))))
+    rec("world", "현대 전쟁 세계 이벤트 10건이 계획일(동적 시점, 허용 창 내)에 발동(1990.8~2023.10)",
+        not miss and not outwin and not w["bad"] and w["y"] >= 2030, (miss[:4], outwin[:3], shifts) if (miss or outwin) else "all fired")
 
     # ---------- 1945/1962 israel popup check for 2023 war priority: israel 1962 campaign completes ----------
     camps = pg.evaluate("""(ids) => {
