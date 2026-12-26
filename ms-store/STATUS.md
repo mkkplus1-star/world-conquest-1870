@@ -72,3 +72,8 @@
 - 시도: Partner Center `9NNPFNSMTT0C` 개요 → 인증 리다이렉트(`login.microsoftonline.com` / `login.live.com/oauth20_authorize.srf`)에서 브라우저 페이지가 응답하지 않아(반복 타임아웃) 로그인 화면 진입 실패. `partner.microsoft.com` 홈은 30초 이상 뒤 로드되었으나 대시보드 인증 단계에서 멈춤.
 - 준비된 교체 원고: `ms-store/listing/listing-copy-ko.md`(37개국·신규 6개국·321종 이벤트 반영), 그래픽 `ms-store/listing/*.png`(make_assets.py 37개국판으로 재생성).
 - 다음 단계: 파트너 센터 로그인(MSA 2단계 인증)이 가능한 세션에서 Store 목록 설명·What's new 교체 → `인증에서 업데이트` 제출.
+
+## 2026-12-26 40개국·현대 전쟁 원고 갱신 — 업로드는 로그인 차단
+- 원고 최신화 완료: `ms-store/listing/listing-copy-ko.md`(40개국·국가별 382종·역사 74종·현대 전쟁 이벤트, What's new/제품 기능 갱신), 그래픽 `ms-store/listing/poster-720x1080.png`·`box-art-1080x1080.png`(make_assets.py 40개국판 재생성), OG `og-image.png`.
+- 파트너 센터 `https://partner.microsoft.com/en-us/dashboard/apps-and-games/overview` → `login.microsoftonline.com/common/oauth2/v2.0/authorize` 로그인 페이지가 30초 타임아웃(추가 15초 대기 후에도 무응답) — 2026-12-25와 동일한 차단. MS 스토어 상품 `9NNPFNSMTT0C`는 **이전(37개국) 버전 그대로**, 이번 업데이트 미반영.
+- 다음 단계: 로그인이 통하는 환경/브라우저 세션에서 파트너 센터 → 해당 상품 → Store 목록 → `listing-copy-ko.md` 값으로 교체 + 패키지 MSIX 재제출.
