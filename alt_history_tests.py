@@ -523,6 +523,82 @@ def en_tests(b, url_en):
     ctx.close()
 
 
+# ------------------------------------------------------------------ H. 우크라이나 × 소련 해체 연동
+UKR_JS = r"""() => {
+  const origShow = window.showModal;
+  const out = {};
+  let lastModal = null;
+  const prep = () => {
+    lastModal = null;
+    window.showModal = function(cat, yt, title, desc, choices, opts){ lastModal = { cat, title }; };
+    state.scenarioYear = 1962; state.nationId = 'germany'; startGame(); state.modalOpen = false;
+    state.wars = []; state.aiWars = [];
+    state.year = 1991; state.month = 12;
+    state.triggeredEvents = new Set(EVENTS.filter(e => (e.key || e.year) != 1991).map(e => e.key || e.year));
+  };
+  const only1991 = (y, m, shift) => {
+    state.timingPlan = { '1991': { key: '1991', y, m, baseY: 1991, baseM: 12, shift: shift || 0, tag: '', label: '테스트 고정', at: { y: state.year, m: state.month } } };
+  };
+  const fire = (rnd) => { const R = Math.random; Math.random = () => rnd; try { checkEvents(); } finally { Math.random = R; } };
+
+  // A. 역사대로 소련 해체 → 우크라이나 등장
+  prep(); only1991(1991, 12, 0); fire(0.99);
+  out.hist = { u: !!state.world.ukraine, alt: !!state.altOutcomes[1991], flag: state.ukraineIndependent,
+               ideo: state.world.ukraine && state.world.ukraine.ideology, title: (lastModal || {}).title || '', cat: (lastModal || {}).cat || '' };
+
+  // B. 대체역사 소련 존속 → 미등장 · 이후 연도에도 미등장 · 2014/2022 세계 이벤트는 교체
+  prep(); only1991(1991, 12, 0); fire(0.0001);
+  const b0 = { u: !!state.world.ukraine, alt: !!state.altOutcomes[1991], flag: state.ukraineIndependent, title: (lastModal || {}).title || '', cat: (lastModal || {}).cat || '' };
+  for (const yy of [1992, 1995, 2000, 2010, 2023]) { state.year = yy; processNationAppearances(); }
+  const b1 = { u: !!state.world.ukraine };
+  const ev2014 = EVENTS.find(e => e.year === 2014), ev2022 = EVENTS.find(e => e.year === 2022);
+  let rep2014 = null, rep2022 = null;
+  try { rep2014 = eventReplaced(ev2014); rep2022 = eventReplaced(ev2022); } catch (e) { rep2014 = 'ERR ' + e; }
+  out.alt = { b0, b1, rep2014, rep2022 };
+
+  // C. 조기 해체(1990-12) → 1990년에 등장
+  prep(); state.year = 1990; state.month = 12; only1991(1990, 12, -12); fire(0.99);
+  out.early = { u: !!state.world.ukraine, y: state.year, name: nationName('ukraine') };
+
+  // D. 지연 해체(1993-06) → 1991·1992 미등장 → 1993-06 등장
+  prep(); state.year = 1991; state.month = 12; only1991(1993, 6, 18);
+  processNationAppearances(); const d91 = !!state.world.ukraine;
+  state.year = 1992; state.month = 12; processNationAppearances(); const d92 = !!state.world.ukraine;
+  state.year = 1993; state.month = 6; fire(0.99);
+  out.late = { d91, d92, u: !!state.world.ukraine, y: state.year };
+
+  // E. 1991 시나리오 시작 → 시작부터 존재
+  window.showModal = function(){};
+  state.scenarioYear = 1991; state.nationId = 'germany'; startGame(); state.modalOpen = false;
+  out.sc91 = { u: !!state.world.ukraine, avail: nationAvailableAt('ukraine', 1991) };
+
+  window.showModal = origShow;
+  return out;
+}"""
+
+
+def ukraine_tests(b, url):
+    sec = "ukraine"
+    ctx, pg, errs, _ = new_page(b)
+    pg.goto(url, wait_until="load"); pg.wait_for_timeout(300)
+    h = pg.evaluate(UKR_JS)
+    rec(sec, "소련 해체 역사 분기(1991-12) → 우크라이나 즉시 등장(민주주의) · 세계사 이벤트",
+        h["hist"]["u"] and h["hist"]["alt"] is False and h["hist"]["flag"] is True and h["hist"]["ideo"] == "democratic"
+        and "소련 해체" in h["hist"]["title"] and "세계사" in h["hist"]["cat"], h["hist"])
+    a = h["alt"]
+    rec(sec, "대체역사 소련 존속(1991) → 우크라이나 미등장 · 친깃발 false · 2014/2022 세계 이벤트 교체",
+        a["b0"]["alt"] is True and "소련 존속" in a["b0"]["title"] and (not a["b0"]["u"]) and a["b0"]["flag"] is False and (not a["b1"]["u"])
+        and a["rep2014"] is True and a["rep2022"] is True, a)
+    rec(sec, "조기 해체(1990-12) → 1990년 우크라이나 등장",
+        h["early"]["u"] and h["early"]["y"] == 1990 and "우크라이나" in h["early"]["name"], h["early"])
+    l = h["late"]
+    rec(sec, "지연 해체(1993-06) → 1991·1992 미등장 · 1993년 등장",
+        (not l["d91"]) and (not l["d92"]) and l["u"] and l["y"] == 1993, l)
+    rec(sec, "1991 시나리오 시작 → 우크라이나 시작부터 존재·선택 가능", h["sc91"]["u"] and h["sc91"]["avail"], h["sc91"])
+    rec(sec, "우크라이나 연동 화면 오류 0", not errs, errs[:2])
+    ctx.close()
+
+
 def main():
     t0 = time.time()
     static_tests()
@@ -532,7 +608,7 @@ def main():
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=CHROME, headless=True, args=["--no-sandbox", "--disable-gpu"])
         for fn, args in [(contrast_tests, (b, url)), (coverage_tests, (b, url)), (boundary_tests, (b, url)),
-                         (binding_tests, (b, url)), (compat_tests, (b, url)), (en_tests, (b, url_en))]:
+                         (binding_tests, (b, url)), (compat_tests, (b, url)), (en_tests, (b, url_en)), (ukraine_tests, (b, url))]:
             try:
                 fn(*args)
             except Exception:

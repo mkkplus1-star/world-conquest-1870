@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""2026-12-27 — 아프가니스탄 신규 국가 + 우크라이나 개방/보강 + 동적 전쟁·휴전 시점 엔진 검증.
+"""2026-12-27 — 아프가니스탄 신규 국가 + 우크라이나 minYear 1991 복구(소련 해체 연동) + 동적 전쟁·휴전 시점 엔진 검증.
 
 실행: python3 dynamic_timing_tests.py
 출력: evidence/dynamic-timing-1227/dynamic_timing_tests.json
@@ -46,8 +46,15 @@ def static_tests():
     s = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
     en = open(os.path.join(ROOT, "en", "index.html"), encoding="utf-8").read()
     on = open(os.path.join(ROOT, "onestore", "index.html"), encoding="utf-8").read()
-    rec("static", "아프가니스탄 NATIONS 등록 · 우크라이나 minYear 제거 · 41개국 문구",
-        "id: 'afghanistan'" in s and "minYear: 1991" not in s.split("id: 'ukraine'")[1][:420] and "41개국" in s)
+    rec("static", "아프가니스탄 NATIONS 등록 · 우크라이나 minYear 1991 복구 · 41개국 문구",
+        "id: 'afghanistan'" in s and "minYear: 1991" in s.split("id: 'ukraine'")[1][:420] and "41개국" in s
+        and "1870년부터 플레이 가능" not in s and "1870부터 플레이 가능" not in en and "Playable from 1870" not in en)
+    rec("static", "우크라이나 소련 해체 연동 코드(processNationAppearances 게이트 · 해체 핸들러 등장 · 존속 시 미등장)",
+        all(t in s for t in ["state.ukraineIndependent = true;", "state.nationId === 'ukraine' || !!(state.world && state.world.ukraine);",
+                             "if (o.id === 'ukraine' && !state.ukraineIndependent) return;", "state.ukraineIndependent = scYear >= 1991 ? true : null;"])
+        and s.count("if (o.id === 'ukraine' && !state.ukraineIndependent) return;") == 2
+        and s.count("state.nationId === 'ukraine' || !!(state.world && state.world.ukraine);") == 3,
+        s.count("if (o.id === 'ukraine' && !state.ukraineIndependent) return;"))
     rec("static", "신규 이벤트 27건(아프가니스탄 19 · 우크라이나 8) ID 반영",
         all(f"id:'{i}'" in s or f"id: '{i}'" in s for i in AFG_IDS + UKR_NEW), len(AFG_IDS) + len(UKR_NEW))
     rec("static", "동적 시점 엔진 함수 (ko/en/onestore 동일 탑재)",
@@ -96,6 +103,7 @@ def data_tests(b, port):
         ideo: { afg: [1870,1975,1980,1995,2010,2025].map(y=>historicalIdeologyAt('afghanistan', y)), ukr: [1870,1920,1960,1995].map(y=>historicalIdeologyAt('ukraine', y)) },
         avail: [nationAvailableAt('afghanistan', 1870), nationAvailableAt('ukraine', 1870), nationAvailableAt('ukraine', 1991)],
         grid1870: (()=>{ state.scenarioYear=1870; renderScenarioGrid(); renderNationGrid(); return [...document.querySelectorAll('#nation-grid button')].map(b=>b.innerText).join('|'); })(),
+        grid1991: (()=>{ state.scenarioYear=1991; renderScenarioGrid(); renderNationGrid(); return [...document.querySelectorAll('#nation-grid button')].map(b=>b.innerText).join('|'); })(),
         tmpls: Object.keys(window).filter(k=>false)
     })""")
     rec("data", "NATIONS 42 · 플레이 41개국 · FIGURE_EVENTS 409건 · 세계 이벤트 76건",
@@ -104,28 +112,33 @@ def data_tests(b, port):
     rec("data", "아프가니스탄: 이벤트 19 · 6개 시대 프로필 · 지도 · 도시 4 · GEO · 산악/사막 태그 · 별칭 · 접경국",
         meta["afg"]["figs"] == 19 and meta["afg"]["eras"] == 6 and meta["afg"]["map"] and meta["afg"]["cities"] == 4 and meta["afg"]["geo"]
         and "mountain" in meta["afg"]["tags"] and meta["afg"]["alias"] > 0 and meta["afg"]["land"], meta["afg"])
-    rec("data", "우크라이나: 1870부터 플레이 가능(minYear 없음) · 이벤트 23 · 지도 · 도시 4 · GEO",
-        meta["ukr"]["minYear"] is None and meta["ukr"]["figs"] == 23 and meta["ukr"]["map"] and meta["ukr"]["cities"] == 4 and meta["ukr"]["geo"] and meta["ukr"]["eras"] == 6, meta["ukr"])
-    rec("data", "시점별 선택 가능 국가 수 (1870 32 · 1914 33 · 1936 35 · 1945 39 · 1962 41 · 1991 41)",
-        meta["counts"] == {"1870": 32, "1914": 33, "1936": 35, "1945": 39, "1962": 41, "1991": 41}, meta["counts"])
-    rec("data", "1870 시작 화면에 아프가니스탄·우크라이나 카드 노출",
-        "아프가니스탄" in meta["grid1870"] and "우크라이나" in meta["grid1870"])
+    rec("data", "우크라이나: minYear 1991 복구(1991 시나리오부터 플레이) · 이벤트 23 · 지도 · 도시 4 · GEO",
+        meta["ukr"]["minYear"] == 1991 and meta["ukr"]["figs"] == 23 and meta["ukr"]["map"] and meta["ukr"]["cities"] == 4 and meta["ukr"]["geo"] and meta["ukr"]["eras"] == 6, meta["ukr"])
+    rec("data", "시점별 선택 가능 국가 수 (1870 31 · 1914 32 · 1936 34 · 1945 38 · 1962 40 · 1991 41)",
+        meta["counts"] == {"1870": 31, "1914": 32, "1936": 34, "1945": 38, "1962": 40, "1991": 41}, meta["counts"])
+    rec("data", "1870 시작 화면 아프가니스탄 노출·우크라이나 미노출 / 1991 시작 화면 우크라이나 노출",
+        "아프가니스탄" in meta["grid1870"] and "우크라이나" not in meta["grid1870"] and "우크라이나" in meta["grid1991"])
     rec("data", "시대별 국호: 아프가니스탄 토후국→왕국→공화국→민주공화국→이슬람국→탈레반→이슬람 공화국→탈레반",
         meta["names"]["afg"] == ["아프가니스탄 토후국", "아프가니스탄 왕국", "아프가니스탄 공화국", "아프가니스탄 민주공화국", "아프가니스탄 이슬람국", "아프가니스탄 이슬람 공화국", "아프가니스탄 이슬람 토후국 (탈레반)"], meta["names"]["afg"])
     rec("data", "시대별 국호: 러시아령 우크라이나→인민공화국→소비에트 사회주의 공화국→우크라이나",
         meta["names"]["ukr"] == ["러시아령 우크라이나", "우크라이나 인민공화국", "우크라이나 소비에트 사회주의 공화국", "우크라이나"], meta["names"]["ukr"])
     rec("data", "시대별 이념: 아프가니스탄(비동맹/민주/공산/민주/민주/파시즘), 우크라이나(비동맹/공산/공산/민주)",
         meta["ideo"]["afg"] == ["nonaligned", "democratic", "communist", "democratic", "democratic", "fascist"] and meta["ideo"]["ukr"] == ["nonaligned", "communist", "communist", "democratic"], meta["ideo"])
-    rec("data", "nationAvailableAt: 아프가니스탄·우크라이나 1870 모두 가능", meta["avail"] == [True, True, True], meta["avail"])
+    rec("data", "nationAvailableAt: 아프가니스탄 1870 가능 · 우크라이나 1870 불가/1991 가능", meta["avail"] == [True, False, True], meta["avail"])
 
-    # figure event oracle (afghanistan 19 + ukraine 23 from 1870)
+    # figure event oracle (afghanistan 19 from 1870 + ukraine 15 from 1991; ukraine 1917~1990 8건은 1991 시작 시 완료 처리)
     oracle = pg.evaluate("""() => {
-      const ids = ['afghanistan','ukraine'];
-      const evs = FIGURE_EVENTS.filter(f => ids.includes(f.nation));
-      const fired = {}, missed = []; let cur = null;
+      const SC = {afghanistan: 1870, ukraine: 1991};
+      const evs = FIGURE_EVENTS.filter(f => SC[f.nation]);
+      const fired = {}, missed = []; let cur = null, donePre = null;
       const orig = window.showModal; window.showModal = function(){};
+      for (const nm of Object.keys(SC)) {
+        state.scenarioYear = SC[nm]; state.nationId = nm; startGame(); state.modalOpen = false;
+        if (nm === 'ukraine') donePre = FIGURE_EVENTS.filter(f => f.nation === nm && f.year < 1991).every(f => state.figureEventsDone.includes(f.id));
+      }
       for (const e of evs) {
-        if (cur !== e.nation) { state.scenarioYear = 1870; state.nationId = e.nation; startGame(); state.modalOpen = false; cur = e.nation; }
+        if (cur !== e.nation) { state.scenarioYear = SC[e.nation]; state.nationId = e.nation; startGame(); state.modalOpen = false; cur = e.nation; }
+        if (e.year < state.scenarioYear) continue;
         state.year = e.year; state.month = e.month; state.figureEventsDone = [];
         let got = null;
         window.showModal = function(cat, yt, title, desc, choices){ got = {title, n:(choices||[]).length}; };
@@ -134,30 +147,35 @@ def data_tests(b, port):
         else missed.push([e.id, got]);
       }
       window.showModal = orig;
-      return {total: evs.length, fired, missed};
+      return {total: evs.length, fired, missed, donePre};
     }""")
-    rec("events", "아프가니스탄 19 + 우크라이나 23 = 42건 전부 1870 시작에서 발동(선택지 2개)",
-        oracle["total"] == 42 and oracle["fired"].get("afghanistan") == 19 and oracle["fired"].get("ukraine") == 23 and not oracle["missed"], oracle)
+    rec("events", "아프가니스탄 19 + 우크라이나 15(1991~) = 34건 발동 · 우크라이나 1917~1990 8건은 1991 시작 시 완료 처리",
+        oracle["total"] == 42 and oracle["fired"].get("afghanistan") == 19 and oracle["fired"].get("ukraine") == 15 and not oracle["missed"] and oracle["donePre"], oracle)
 
-    # campaigns 1870 -> 2030
-    camps = pg.evaluate("""(ids) => {
+    # campaigns: afghanistan 1870 -> 2030 (그리고 그 캠페인에서 1991 소련 해체 시점에 우크라이나 등장), ukraine 1991 -> 2030
+    camps = pg.evaluate("""(pairs) => {
       const out = {}; Math.random = (() => { let s = 4242; return () => { s = (s * 1103515245 + 12345) & 0x7fffffff; return s / 0x7fffffff; }; })();
-      for (const nid of ids) {
+      for (const [nid, sy] of pairs) {
         window.showModal = function(){};
-        state.scenarioYear = 1870; state.nationId = nid; startGame(); state.modalOpen = false;
-        let fired = 0, bad = [], timed = 0;
+        state.scenarioYear = sy; state.nationId = nid; startGame(); state.modalOpen = false;
+        let fired = 0, bad = [], timed = 0, ukrAt = null; const flagStart = state.ukraineIndependent;
         window.showModal = function(cat, yt, title, desc, choices, opts){ if (cat === '중요인물' || cat === '대체역사 · 중요인물') fired++; if (_eventTimingCtx) timed++; };
         for (let i = 0; i < 2000 && state.year < 2030; i++) {
           state.paused = false; state.modalOpen = false;
           try { tick(); } catch (e) { bad.push(String(e)); break; }
+          if (!ukrAt && state.world && state.world.ukraine) ukrAt = [state.year, state.month, state.timingPlan && state.timingPlan['1991'] ? [state.timingPlan['1991'].y, state.timingPlan['1991'].m, state.timingPlan['1991'].shift, state.timingPlan['1991'].tag] : null, state.ukraineIndependent];
           if (!isFinite(state.treasury) || !isFinite(state.stability) || !isFinite(state.stats.ind)) { bad.push('NaN'); break; }
         }
-        out[nid] = {y: state.year, fired, timed, bad: bad.slice(0, 2)};
+        out[nid] = {y: state.year, fired, timed, bad: bad.slice(0, 2), ukrAt, flagStart, alt1991: state.altOutcomes ? state.altOutcomes[1991] : null, hasU: !!(state.world && state.world.ukraine), flagEnd: state.ukraineIndependent};
       }
       return out;
-    }""", ["afghanistan", "ukraine"])
-    rec("campaign", "아프가니스탄·우크라이나 1870→2030 완주 · 에러/NaN 0 · 인물 이벤트 19건 이상",
-        all(v["y"] >= 2030 and not v["bad"] and v["fired"] >= 19 for v in camps.values()), camps)
+    }""", [["afghanistan", 1870], ["ukraine", 1991]])
+    rec("campaign", "아프가니스탄 1870→2030 · 우크라이나 1991→2030 완주 · 에러/NaN 0 · 인물 이벤트 19/15건",
+        all(v["y"] >= 2030 and not v["bad"] for v in camps.values()) and camps["afghanistan"]["fired"] >= 19 and camps["ukraine"]["fired"] >= 15, camps)
+    afc = camps["afghanistan"]; ukc = camps["ukraine"]
+    ukr_ok = (afc["alt1991"] is True and (not afc["hasU"]) and afc["ukrAt"] is None) or (afc["alt1991"] is False and bool(afc["ukrAt"]) and bool(afc["ukrAt"][2]) and afc["ukrAt"][0] == afc["ukrAt"][2][0] and afc["ukrAt"][1] == afc["ukrAt"][2][1] and afc["ukrAt"][3] is True and afc["hasU"])
+    rec("campaign", "아프간 1870 캠페인: 1991 소련 해체가 역사 분기이면 계획일 연·월에 우크라이나 등장 / 대체역사 존속이면 미등장",
+        ukr_ok and ukc["flagStart"] is True and ukc["flagEnd"] is True, {"afg": {k: afc[k] for k in ["alt1991", "hasU", "ukrAt", "flagEnd"]}, "ukr": {k: ukc[k] for k in ["flagStart", "flagEnd", "fired"]}})
     rec("campaign", "플레이 중 동적 시점 발동(팝업 ⏱ 태그) ≥ 1회", all(v["timed"] >= 1 for v in camps.values()), {k: v["timed"] for k, v in camps.items()})
     rec("campaign", "화면 오류 0(데이터·캠페인)", not errs and not cons, (errs[:2], cons[:2]))
     ctx.close()
@@ -173,14 +191,19 @@ def map_tests(b, port):
             cc = b.new_context(viewport={"width": wpx, "height": hpx}); p2 = cc.new_page()
             e2 = []; p2.on("pageerror", lambda e: e2.append(str(e)))
             p2.goto(f"http://127.0.0.1:{port}/{rel}", wait_until="load"); p2.wait_for_timeout(280)
-            for sy, need in [(1870, 32), (1936, 35), (1991, 42)]:
+            for sy, need in [(1870, 31), (1936, 34), (1991, 42)]:
                 p2.evaluate("(sy)=>{ window.showModal=function(){}; state.scenarioYear=sy; state.nationId='germany'; startGame(); state.modalOpen=false; mapFocus('world'); }", sy)
                 p2.wait_for_timeout(180)
                 o = p2.evaluate(OVER)
                 rec("map", f"{label} {wpx}px {sy} 지도 라벨 {o['n']}개 · 겹침 0", len(o["hits"]) == 0 and o["n"] >= need - 2 and not e2, o["hits"][:4])
                 if sy in (1870, 1991):
-                    names = ["Afghanistan", "Ukraine"] if label == "en" else ["아프가니스탄", "우크라이나"]
-                    rec("map", f"{label} {wpx}px {sy} 라벨에 아프가니스탄·우크라이나", all(any(x in l for l in o["labels"]) for x in names), [l for l in o["labels"] if any(n[:3] in l for n in names)])
+                    if sy == 1870:
+                        names = ["Afghanistan"] if label == "en" else ["아프가니스탄"]
+                        aus = ["Ukraine"] if label == "en" else ["우크라이나"]
+                        rec("map", f"{label} {wpx}px 1870 라벨에 아프가니스탄 있음 · 우크라이나 없음", all(any(x in l for l in o["labels"]) for x in names) and not any(any(x in l for l in o["labels"]) for x in aus), [l for l in o["labels"] if any(n[:3] in l for n in names + aus)])
+                    else:
+                        names = ["Afghanistan", "Ukraine"] if label == "en" else ["아프가니스탄", "우크라이나"]
+                        rec("map", f"{label} {wpx}px {sy} 라벨에 아프가니스탄·우크라이나", all(any(x in l for l in o["labels"]) for x in names), [l for l in o["labels"] if any(n[:3] in l for n in names)])
                     if wpx == 1280:
                         p2.screenshot(path=os.path.join(OUTDIR, f"map_{label}_{sy}_1280.png"))
                         if sy == 1870:
@@ -564,12 +587,133 @@ def en_tests(b, port):
       const truce = koreanWarTrucePlan({ koreanWar: true, progress: 10, months: 25, unIntervention: true, chinaIntervention: true });
       state.year = 1945; state.nationId = 'korea'; startGame(); state.modalOpen = false;
       return { plan: p, line, extra: extra.join(' '), afgName: displayNationName(NATIONS.find(n=>n.id==='afghanistan'), 2020), ukrName: displayNationName(NATIONS.find(n=>n.id==='ukraine'), 1960),
+               ukrAvail1870: nationAvailableAt('ukraine', 1870), ukrAvail1991: nationAvailableAt('ukraine', 1991), ukrDesc: (NATIONS.find(n=>n.id==='ukraine')||{}).desc,
                afgCard: [...document.querySelectorAll('#nation-grid button')].length };
     }""")
     rec("en", "영문판 동적 시점 계획·태그·근거 라인 한글 0", bool(out["line"]) and not HANG.search(out["line"]) and not HANG.search(out["plan"]["tag"]) and not HANG.search(out["plan"]["label"]), out["line"][:160])
     rec("en", "영문판 규칙 태그 21종 한글 0", not HANG.search(out["extra"]), out["extra"][:120])
-    rec("en", "영문판 아프가니스탄·우크라이나 국호(2020 Afghanistan · 1960 Ukrainian SSR)", "Afghanistan" in out["afgName"] and not HANG.search(out["afgName"]) and not HANG.search(out["ukrName"]), (out["afgName"], out["ukrName"]))
+    rec("en", "영문판 아프가니스탄·우크라이나 국호(2020 Afghanistan · 1960 Ukrainian SSR) · 우크라이나 1870 불가/1991 가능", "Afghanistan" in out["afgName"] and not HANG.search(out["afgName"]) and not HANG.search(out["ukrName"]) and out["ukrAvail1870"] is False and out["ukrAvail1991"] is True, (out["afgName"], out["ukrName"], out["ukrAvail1870"], out["ukrAvail1991"]))
+    rec("en", "영문판 우크라이나 설명에 1870 개방 문구 0", "Playable from 1870" not in (out["ukrDesc"] or "") and not HANG.search(out["ukrDesc"] or ""), out["ukrDesc"])
     rec("en", "영문판 화면 오류 0", not errs, errs[:2])
+    ctx.close()
+
+
+# ------------------------------------------------------------------ browser: ukraine spawn (소련 해체 연동)
+SPAWN_JS = r"""() => {
+  const origShow = window.showModal;
+  const res = {};
+  const prep = (nid, sy) => {
+    window.showModal = function(){};
+    state.scenarioYear = sy; state.nationId = nid; startGame(); state.modalOpen = false;
+    state.wars = []; state.aiWars = [];
+  };
+  const only1991 = (planY, planM, shift) => {
+    state.triggeredEvents = new Set(EVENTS.filter(e => (e.key || e.year) != 1991).map(e => e.key || e.year));
+    state.timingPlan = { '1991': { key: '1991', y: planY, m: planM, baseY: 1991, baseM: 12, shift: shift || 0, tag: (shift ? (shift < 0 ? '조기 냉전 종식' : '냉전 종식 지연') : ''), label: '테스트 고정', at: { y: state.year, m: state.month } } };
+  };
+  const fire = (rnd) => { const R = Math.random; Math.random = () => rnd; try { checkEvents(); } finally { Math.random = R; } };
+
+  // 1) 1991 정시: 연도 도래만으로는 미등장 → 1991-12 역사 분기 발동 시 즉시 등장
+  prep('germany', 1962); state.year = 1991; state.month = 11; only1991(1991, 12, 0);
+  processNationAppearances();
+  res.neutralBefore = { u: !!state.world.ukraine, flag: state.ukraineIndependent };
+  state.month = 12; fire(0.99);
+  res.neutral = { u: !!state.world.ukraine, flag: state.ukraineIndependent, alt: state.altOutcomes[1991], trig: state.triggeredEvents.has(1991),
+                  ideo: state.world.ukraine && state.world.ukraine.ideology, year: state.year, month: state.month,
+                  logTop: document.getElementById('log-box').innerText.split('\n')[0] || '',
+                  chronicle: (state.chronicle || []).map(c => c.text).filter(t => t.includes('우크라이나')).slice(-1)[0] || '',
+                  rel: state.relations.ukraine, name: nationName('ukraine') };
+
+  // 2) 조기 해체(1990-12): 1990년에 등장 · 국호/이념은 독립 우크라이나
+  prep('germany', 1962); state.year = 1990; state.month = 12; only1991(1990, 12, -12);
+  const prem = !!state.world.ukraine; fire(0.99);
+  res.early = { pre: prem, u: !!state.world.ukraine, year: state.year, month: state.month, flag: state.ukraineIndependent,
+                name: nationName('ukraine'), ideo: state.world.ukraine && state.world.ukraine.ideology,
+                disp: displayNationName(NATIONS.find(n => n.id === 'ukraine'), state.year, true) };
+
+  // 3) 지연 해체(1993-06): 1991·1992 도래에도 미등장 → 1993-06 발동 시 등장
+  prep('germany', 1962); state.year = 1991; state.month = 1; only1991(1993, 6, 18);
+  processNationAppearances(); const l91 = !!state.world.ukraine;
+  state.year = 1992; state.month = 6; processNationAppearances(); const l92 = !!state.world.ukraine;
+  state.year = 1993; state.month = 6; fire(0.99);
+  res.late = { pre91: l91, pre92: l92, u: !!state.world.ukraine, year: state.year, month: state.month, flag: state.ukraineIndependent };
+
+  // 4) 대체역사 — 소련 존속(1991 대체역사): 1991 해체 없음 → 2000년까지 미등장
+  prep('germany', 1962); state.year = 1991; state.month = 12; only1991(1991, 12, 0);
+  fire(0.0001);
+  const altNow = { u: !!state.world.ukraine, alt: !!state.altOutcomes[1991], flag: state.ukraineIndependent };
+  for (const yy of [1992, 1993, 1995, 2000]) { state.year = yy; processNationAppearances(); }
+  res.alt = { now: altNow, later: !!state.world.ukraine };
+
+  // 5) 소련 없는 대체역사(ussrOutcome != ussr, 1991 연쇄 교체): 해체 이벤트 없음 → 미등장
+  prep('germany', 1962); state.year = 1991; state.month = 12; only1991(1991, 12, 0); state.ussrOutcome = 'republic';
+  fire(0.99);
+  for (const yy of [1992, 1993, 1995]) { state.year = yy; processNationAppearances(); }
+  res.noUssr = { u: !!state.world.ukraine, alt: !!state.altOutcomes[1991], flag: state.ukraineIndependent, trig: state.triggeredEvents.has(1991) };
+
+  // 6) 1991 시나리오 시작: 시작부터 세계에 존재 · 플레이 선택 가능
+  prep('germany', 1991);
+  res.sc91 = { u: !!state.world.ukraine, world: Object.keys(state.world).length, avail: nationAvailableAt('ukraine', 1991), flag: state.ukraineIndependent };
+  prep('ukraine', 1991);
+  res.sc91player = { id: state.nationId, name: state.nation.name, ideo: state.ideology, y: state.year, flag: state.ukraineIndependent };
+
+  // 7) 구세이브 호환: 플래그·우크라이나 없는 1991 해체 완료 세이브 로드 → 복원·등장
+  prep('germany', 1962); state.year = 1991; state.month = 12; only1991(1991, 12, 0); fire(0.99);
+  saveGame();
+  const raw = JSON.parse(localStorage.getItem('iron_chronicle_save'));
+  delete raw.ukraineIndependent; delete raw.world.ukraine;
+  localStorage.setItem('iron_chronicle_save', JSON.stringify(raw));
+  loadGame();
+  res.compat = { u: !!state.world.ukraine, flag: state.ukraineIndependent };
+
+  // 8) 구세이브: 소련 존속 세이브(altOutcomes[1991] true) 로드 → 미등장 유지
+  const raw2 = JSON.parse(localStorage.getItem('iron_chronicle_save'));
+  delete raw2.ukraineIndependent; delete raw2.world.ukraine; raw2.altOutcomes = Object.assign({}, raw2.altOutcomes, { 1991: true });
+  localStorage.setItem('iron_chronicle_save', JSON.stringify(raw2));
+  loadGame();
+  state.year = 1995; processNationAppearances();
+  res.compatAlt = { u: !!state.world.ukraine, flag: state.ukraineIndependent };
+  try { localStorage.removeItem('iron_chronicle_save'); } catch (e) {}
+
+  window.showModal = origShow;
+  return res;
+}"""
+
+
+def spawn_tests(b, port):
+    ctx = b.new_context(viewport={"width": 1280, "height": 900})
+    pg = ctx.new_page(); errs = []; cons = []
+    pg.on("pageerror", lambda e: errs.append(str(e)))
+    pg.on("console", lambda m: cons.append(m.text) if m.type == "error" else None)
+    pg.goto(f"http://127.0.0.1:{port}/index.html", wait_until="load"); pg.wait_for_timeout(350)
+    r = pg.evaluate(SPAWN_JS)
+    sec = "spawn"
+    n = r["neutral"]; nb = r["neutralBefore"]
+    rec(sec, "1991 도래만으로 미등장 → 1991-12 소련 해체(역사 분기) 발동 시 우크라이나 즉시 등장(민주주의)",
+        (not nb["u"]) and n["u"] and n["trig"] and n["alt"] is False and n["flag"] is True and n["ideo"] == "democratic"
+        and n["year"] == 1991 and n["month"] == 12 and "우크라이나" in n["name"], (nb, n))
+    rec(sec, "등장 로그 [신생 독립국] · 연대기 기록 · 관계 초기화",
+        "[신생 독립국]" in n["logTop"] and "우크라이나" in n["logTop"] and "우크라이나" in n["chronicle"] and isinstance(n["rel"], (int, float)), (n["logTop"], n["chronicle"], n["rel"]))
+    e = r["early"]
+    rec(sec, "조기 해체(1990-12): 1990년에 등장 · 국호 '우크라이나' · 이념 민주주의",
+        (not e["pre"]) and e["u"] and e["year"] == 1990 and e["month"] == 12 and e["flag"] is True
+        and e["ideo"] == "democratic" and e["disp"] == "우크라이나" and "우크라이나" in e["name"], e)
+    l = r["late"]
+    rec(sec, "지연 해체(1993-06): 1991·1992 도래에도 미등장 → 1993-06 발동 시 등장",
+        (not l["pre91"]) and (not l["pre92"]) and l["u"] and l["year"] == 1993 and l["month"] == 6 and l["flag"] is True, l)
+    a = r["alt"]
+    rec(sec, "대체역사 소련 존속(1991): 해체 없음 → 2000년까지 미등장(깃발 false)",
+        a["now"]["alt"] is True and (not a["now"]["u"]) and a["now"]["flag"] is False and (not a["later"]), a)
+    nu = r["noUssr"]
+    rec(sec, "소련 없는 대체역사(ussrOutcome != ussr): 1991 해체 이벤트 교체 → 미등장",
+        (not nu["u"]) and nu["alt"] is True and (not nu["flag"]) and nu["trig"], nu)
+    s91 = r["sc91"]; p91 = r["sc91player"]
+    rec(sec, "1991 시나리오 시작: 우크라이나 세계에 즉시 존재 · 선택 가능 · 플레이 시작 국호 '우크라이나'",
+        s91["u"] and s91["world"] == 41 and s91["avail"] and s91["flag"] is True
+        and p91["id"] == "ukraine" and p91["name"] == "우크라이나" and p91["ideo"] == "democratic" and p91["y"] == 1991, (s91, p91))
+    rec(sec, "구세이브 호환: 플래그 없는 1991 해체 완료 세이브 → 복원·등장 / 소련 존속 세이브 → 미등장",
+        r["compat"]["u"] and r["compat"]["flag"] is True and (not r["compatAlt"]["u"]) and r["compatAlt"]["flag"] is False, r["compat"] if True else None)
+    rec(sec, "화면 오류 0(우크라이나 등장)", not errs and not cons, (errs[:2], cons[:2]))
     ctx.close()
 
 
@@ -579,6 +723,7 @@ def main():
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=CHROME, headless=True, args=["--no-sandbox", "--disable-gpu"])
         data_tests(b, port)
+        spawn_tests(b, port)
         map_tests(b, port)
         timing_tests(b, port)
         en_tests(b, port)

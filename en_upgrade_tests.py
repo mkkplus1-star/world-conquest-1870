@@ -140,7 +140,7 @@ def browser_main(b, port):
         texts: [...document.querySelectorAll('#nation-grid button')].map(b => b.innerText.split('\\n')[0]),
         scenarios: [...document.querySelectorAll('#scenario-grid button')].length
     })""")
-    rec("mobile", "1870 시작 화면 국가 32개(아프가니스탄 포함 · 우크라이나 1870 개방)", info["count"] == 32, info["count"])
+    rec("mobile", "1870 시작 화면 국가 31개(아프가니스탄 포함 · 우크라이나 1991 복구로 1870 미등장)", info["count"] == 31, info["count"])
     for nm in ["Netherlands", "Sweden", "Portugal", "Greece", "Argentine"]:
         rec("mobile", f"1870 시작 화면에 {nm} 카드", any(nm in t for t in info["texts"]), info["texts"][-8:])
     pg.evaluate("""() => { const btns = [...document.querySelectorAll('#nation-grid button')]; const t = btns.find(b => b.innerText.includes('Netherlands')) || btns[btns.length-1]; if (t) t.scrollIntoView({block:'center'}); window.scrollBy(0, -40); }""")
@@ -156,9 +156,9 @@ def browser_main(b, port):
     sel = pg.evaluate("() => ({id: state.nationId, active: document.querySelector('#nation-grid button.nation-active')?.innerText.split('\\n')[0]})")
     rec("mobile", "신규 국가(Sweden) 카드 클릭 선택", sel["id"] == "sweden" and "Sweden" in (sel["active"] or ""), sel)
     rand_ok = pg.evaluate("""() => { let ok = true, seen = new Set(); for (let i = 0; i < 80; i++) { randomNation(); seen.add(state.nationId); if (!nationAvailableAt(state.nationId, state.scenarioYear)) ok = false; } return {ok, seen: [...seen]} }""")
-    rec("mobile", "랜덤 선택: 1870 미등장 국가(폴란드·베트남 등) 제외 · 우크라이나는 1870 등장", rand_ok["ok"] and not any(x in rand_ok["seen"] for x in ["poland", "vietnam", "indonesia", "south_africa"]), rand_ok["seen"][:12])
+    rec("mobile", "랜덤 선택: 1870 미등장 국가(폴란드·베트남·우크라이나 등) 제외", rand_ok["ok"] and not any(x in rand_ok["seen"] for x in ["poland", "vietnam", "indonesia", "south_africa", "ukraine"]), rand_ok["seen"][:12])
 
-    for yr, exp in [(1870, 32), (1945, 39), (1991, 41)]:
+    for yr, exp in [(1870, 31), (1945, 38), (1991, 41)]:
         cnt = pg.evaluate("""(yr) => { state.scenarioYear = yr; renderScenarioGrid(); renderNationGrid(); return [...document.querySelectorAll('#nation-grid button')].length; }""", yr)
         rec("mobile", f"{yr} 시나리오 선택 가능 국가 {exp}개", cnt == exp, cnt)
     pg.evaluate("() => { state.scenarioYear = 1870; renderScenarioGrid(); renderNationGrid(); }")
@@ -230,10 +230,10 @@ def browser_main(b, port):
     pc.evaluate("() => { state.scenarioYear = 1870; state.nationId = 'germany'; startGame(); }")
     pc.wait_for_timeout(200); close_modals(pc)
     m1870 = pc.evaluate("() => ({world: Object.keys(state.world).length, hasPoland: !!state.world.poland, hasUkraine: !!state.world.ukraine, hasAfg: !!state.world.afghanistan, labels: [...document.querySelectorAll('#world-map text.map-label')].map(t => t.textContent)})")
-    rec("pc", "1870 시작: 폴란드 미등장 · 우크라이나·아프가니스탄 등장 (31개국)", (not m1870["hasPoland"]) and m1870["hasUkraine"] and m1870["hasAfg"] and m1870["world"] == 31, m1870["world"])
-    rec("pc", "1870 지도 라벨: Poland·Vietnam·Indonesia 없음 · Ukraine·Afghanistan 있음", (not any(x in m1870["labels"] for x in ["Poland", "Vietnam", "Indonesia"])) and any("Ukraine" in x for x in m1870["labels"]) and any("Afghanistan" in x for x in m1870["labels"]), [x for x in m1870["labels"] if any(k in x for k in ["Poland","Ukraine","Afghanistan","Vietnam"])])
+    rec("pc", "1870 시작: 폴란드·우크라이나 미등장 · 아프가니스탄 등장 (30개국)", (not m1870["hasPoland"]) and (not m1870["hasUkraine"]) and m1870["hasAfg"] and m1870["world"] == 30, m1870["world"])
+    rec("pc", "1870 지도 라벨: Poland·Vietnam·Indonesia·Ukraine 없음 · Afghanistan 있음", (not any(x in m1870["labels"] for x in ["Poland", "Vietnam", "Indonesia", "Ukraine"])) and any("Afghanistan" in x for x in m1870["labels"]), [x for x in m1870["labels"] if any(k in x for k in ["Poland","Ukraine","Afghanistan","Vietnam"])])
     appear = pc.evaluate("""() => { const out = {}; state.year = 1917; state.month = 12; processNationAppearances(); out.p1917 = !!state.world.poland; state.year = 1918; state.month = 1; processNationAppearances(); out.p1918 = !!state.world.poland; state.year = 1944; processNationAppearances(); out.v1944 = !!state.world.vietnam; state.year = 1945; processNationAppearances(); out.v1945 = !!state.world.vietnam && !!state.world.indonesia; state.year = 1990; processNationAppearances(); out.u1990 = !!state.world.ukraine; state.year = 1991; processNationAppearances(); out.u1991 = !!state.world.ukraine; return out; }""")
-    rec("pc", "연도 도래 시 신규 국가 등장(1918 폴란드/1945 베트남·인도네시아)", (not appear["p1917"]) and appear["p1918"] and (not appear["v1944"]) and appear["v1945"], appear)
+    rec("pc", "연도 도래 시 신규 국가 등장(1918 폴란드/1945 베트남·인도네시아) · 우크라이나는 1991 연도만으로 미등장", (not appear["p1917"]) and appear["p1918"] and (not appear["v1944"]) and appear["v1945"] and (not appear["u1990"]) and (not appear["u1991"]), appear)
 
     pc.evaluate("() => { state.scenarioYear = 1991; state.nationId = 'germany'; startGame(); }")
     pc.wait_for_timeout(250); close_modals(pc)

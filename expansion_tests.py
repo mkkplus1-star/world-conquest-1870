@@ -60,7 +60,7 @@ def browser_tests(b, port):
     # 1870 start screen shows 30 cards incl. new nations; 390 no overflow
     cnt = pg.locator("#nation-grid button").count()
     texts = pg.evaluate("() => [...document.querySelectorAll('#nation-grid button')].map(b=>b.innerText.split('\\n')[0])")
-    rec("mobile", "1870 시작 화면 32개국", cnt == 32, cnt)
+    rec("mobile", "1870 시작 화면 31개국(우크라이나 1991 복구)", cnt == 31, cnt)
     rec("mobile", "신규 6개국 카드 노출", all(any(x in t for t in texts) for x in ["에티오피아", "시암", "필리핀", "칠레", "핀란드", "뉴질랜드"]), texts[-8:])
     ov = pg.evaluate("() => ({sw: document.documentElement.scrollWidth, iw: innerWidth})")
     rec("mobile", "390 시작 화면 가로 스크롤 0 · 에러 0", ov["sw"] <= 391 and not errs and not cons, ov)

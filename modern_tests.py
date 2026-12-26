@@ -65,7 +65,7 @@ def browser_tests(b, port):
 
     # ---------- start screen counts ----------
     counts = pg.evaluate("""() => { const out = {}; for (const y of [1870,1914,1936,1945,1962,1991]) { state.scenarioYear = y; renderScenarioGrid(); renderNationGrid(); out[y] = document.querySelectorAll('#nation-grid button').length; } state.scenarioYear = 1870; renderScenarioGrid(); renderNationGrid(); return out; }""")
-    rec("start", "시점별 선택 가능 국가 32/33/35/39/41/41", counts == {str(k): v for k, v in {1870: 32, 1914: 33, 1936: 35, 1945: 39, 1962: 41, 1991: 41}.items()}, counts)
+    rec("start", "시점별 선택 가능 국가 31/32/34/38/40/41(우크라이나 minYear 1991 복구)", counts == {str(k): v for k, v in {1870: 31, 1914: 32, 1936: 34, 1945: 38, 1962: 40, 1991: 41}.items()}, counts)
     cards = pg.evaluate("""() => { state.scenarioYear = 1936; renderScenarioGrid(); renderNationGrid(); const t36 = [...document.querySelectorAll('#nation-grid button')].map(b=>b.innerText);
         state.scenarioYear = 1991; renderScenarioGrid(); renderNationGrid(); const t91 = [...document.querySelectorAll('#nation-grid button')].map(b=>b.innerText);
         state.scenarioYear = 1870; renderScenarioGrid(); renderNationGrid(); return {t36, t91}; }""")

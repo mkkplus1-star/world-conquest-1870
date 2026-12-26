@@ -852,7 +852,7 @@ const NATIONS = [
     { id: 'indonesia', region: 'Asia', flag: '🇮🇩', name: 'Indonesia', ideology: 'nonaligned', desc: 'The world\'s largest island nation. Rise as a hub of the Indian and Pacific Oceans with oil and population.', civ: 2, mil: 2, mp: 3.5, stats: { army: 10, navy: 7, ind: 8, dip: 10 }, trait: 'Oil & resource income +8% · Manpower growth', minYear: 1945 },
     { id: 'argentina', region: 'Americas', flag: '🇦🇷', name: 'Argentina', ideology: 'nonaligned', desc: 'The grain basket of the Pampas and South America\'s Atlantic gateway. Aim for continental power through grain exports and immigration.', civ: 3, mil: 2, mp: 1.2, stats: { army: 10, navy: 7, ind: 9, dip: 11 }, trait: 'Grain export income +8% · Fast stability recovery' },
     { id: 'south_africa', region: 'Africa', flag: '🇿🇦', name: 'South Africa', ideology: 'democratic', desc: 'A mineral-rich nation on the Cape route. Aim for African hegemony through gold, diamonds and a naval base.', civ: 2, mil: 1, mp: 0.5, stats: { army: 7, navy: 6, ind: 8, dip: 10 }, trait: 'Mineral export income +8% · Navy/Air +5%', minYear: 1910 },
-    { id: 'ukraine', region: 'Europe', flag: '🇺🇦', name: 'Ukraine', ideology: 'nonaligned', desc: 'A breadbasket on the northern Black Sea coast, striving to become a Black Sea and Eastern European power beyond empire and Soviet rule. Playable from 1870.', civ: 3, mil: 3, mp: 2.4, stats: { army: 15, navy: 5, ind: 12, dip: 10 }, trait: 'Breadbasket · Domestic treasury income +6% · Manpower growth' },
+    { id: 'ukraine', region: 'Europe', flag: '🇺🇦', name: 'Ukraine', ideology: 'nonaligned', desc: 'A breadbasket on the northern Black Sea coast. Independent after the collapse of the Soviet Union, aim for Black Sea and Eastern European power.', civ: 3, mil: 3, mp: 2.4, stats: { army: 15, navy: 5, ind: 12, dip: 10 }, trait: 'Breadbasket · Domestic treasury income +6% · Manpower growth', minYear: 1991 },
     // ===== 2026-12-25 신규 6개국 (31 → 37개국) =====
     { id: 'ethiopia', region: 'Africa', flag: '🇪🇹', name: 'Ethiopian Empire', ideology: 'nonaligned', desc: 'An ancient highland empire. It repelled colonial invasion at Adwa and builds an African diplomatic hub.', civ: 2, mil: 3, mp: 1.5, stats: { army: 10, navy: 2, ind: 4, dip: 7 }, trait: 'Highland defense · Domestic revenue +6%' },
     { id: 'thailand', region: 'Asia', flag: '🇹🇭', name: 'Siam (Thailand)', ideology: 'nonaligned', desc: 'A buffer state between the great powers. Preserves independence through diplomacy and modernization and aims to be a tourism and manufacturing hub.', civ: 3, mil: 2, mp: 1.2, stats: { army: 10, navy: 5, ind: 6, dip: 12 }, trait: 'Trade income +10% · Diplomacy +2' },
@@ -1293,7 +1293,7 @@ const state = {
     timer: null,
     policy: { tax: 25, military: 25, welfare: 20, research: 25 }, policyLocked: true, draftPolicy: null,
     relations: {}, tradePartners: [], nukes: 0, researchPts: 0,
-    world: {}, wars: [], aiWars: [], territories: [], sanctions: 0, isolation: 0, eventWar: false, colonized: false, provisionalGov: false, independenceDrive: 0, koreaAnnexationAvoided: false, wwiHappened: null, wwiiHappened: null, eventStats: { historical: 0, alt: 0, replaced: 0 }, koreaDivided: false, koreaUnifiedBy: null, koreanWarHappened: null, heldCities: [], resultPopups: true, pendingProjects: [], policyTransition: null, figureEventsDone: [], aiTruces: {}, provisionalSupportBoosts: [], provisionalActionCooldowns: {}, altOutcomes: {}, bankruptcyCooldown: 0, creditPenaltyMonths: 0, koreaLiberated1919: false, debtAutoPolicy: null, debtRestructureCooldown: 0, postWarFactionPromptCooldown: 0, factionWasAtWar: false, koreaSeparatism: 0, chronicle: [], falloutZones: [], nuclearStrikes: 0, supportCooldowns: {}, espionageCooldown: 0, relationCooldowns: {}, transitionsDone: {}, regimes: {}, warSupportPledges: [], chinaDivided: false, china1949Outcome: null, ussrOutcome: null, naziOutcome: null, germanyDivisionOutcome: null, factionWarParticipation: null, recentAnnex: [], interventionCooldown: 0, altBasis: {}, germanyDivisionBasis: null, timingPlan: {}
+    world: {}, wars: [], aiWars: [], territories: [], sanctions: 0, isolation: 0, eventWar: false, colonized: false, provisionalGov: false, independenceDrive: 0, koreaAnnexationAvoided: false, wwiHappened: null, wwiiHappened: null, eventStats: { historical: 0, alt: 0, replaced: 0 }, koreaDivided: false, koreaUnifiedBy: null, koreanWarHappened: null, heldCities: [], resultPopups: true, pendingProjects: [], policyTransition: null, figureEventsDone: [], aiTruces: {}, provisionalSupportBoosts: [], provisionalActionCooldowns: {}, altOutcomes: {}, bankruptcyCooldown: 0, creditPenaltyMonths: 0, koreaLiberated1919: false, debtAutoPolicy: null, debtRestructureCooldown: 0, postWarFactionPromptCooldown: 0, factionWasAtWar: false, koreaSeparatism: 0, chronicle: [], falloutZones: [], nuclearStrikes: 0, supportCooldowns: {}, espionageCooldown: 0, relationCooldowns: {}, transitionsDone: {}, regimes: {}, warSupportPledges: [], chinaDivided: false, china1949Outcome: null, ussrOutcome: null, naziOutcome: null, germanyDivisionOutcome: null, factionWarParticipation: null, recentAnnex: [], interventionCooldown: 0, altBasis: {}, germanyDivisionBasis: null, timingPlan: {}, ukraineIndependent: null
 };
 
 // 한글 받침 판별 조사 헬퍼 — 국명·엔딩·연대기·전쟁 로그에서 어색한 괄호 조사 대신 자연스러운 조사를 붙인다.
@@ -1400,6 +1400,8 @@ function seedScenarioState(scYear) {
     if (scYear > 1942) state.transitionsDone.australia1942 = true;
     if (scYear > 1953) state.transitionsDone.egypt1953 = true;
     if (scYear > 1979) state.transitionsDone.iran1979 = true;
+    // 우크라이나: 1991 시나리오는 시작부터 존재, 그 이전 시나리오에서는 소련 해체 이벤트가 역사대로 일어난 시점(조기 1990 ~ 지연 1994)에 등장한다.
+    state.ukraineIndependent = scYear >= 1991 ? true : null;
     if (typeof FIGURE_EVENTS !== 'undefined') state.figureEventsDone = FIGURE_EVENTS.filter(f => f.year < scYear).map(f => f.id);
 }
 
@@ -1753,7 +1755,7 @@ function displayNationName(n, scenarioYear, inGame) {
         case 'indonesia': return 'Indonesia';
         case 'argentina': return y < 1946 ? 'Argentine Republic' : 'Argentina';
         case 'south_africa': return y < 1961 ? 'Union of South Africa' : 'Republic of South Africa';
-        case 'ukraine': return y < 1917 ? 'Russian-ruled Ukraine' : y < 1922 ? 'Ukrainian People\'s Republic' : y < 1991 ? 'Ukrainian Soviet Socialist Republic' : 'Ukraine';
+        case 'ukraine': return y < 1917 ? 'Russian-ruled Ukraine' : y < 1922 ? 'Ukrainian People\'s Republic' : (y < 1991 && !(inGame && state.ukraineIndependent)) ? 'Ukrainian Soviet Socialist Republic' : 'Ukraine';
         case 'afghanistan': return y < 1926 ? 'Emirate of Afghanistan' : y < 1973 ? 'Kingdom of Afghanistan' : y < 1978 ? 'Republic of Afghanistan' : y < 1992 ? 'Democratic Republic of Afghanistan' : y < 1996 ? 'Islamic State of Afghanistan' : y < 2001 ? 'Islamic Emirate of Afghanistan (Taliban)' : y < 2021 ? 'Islamic Republic of Afghanistan' : 'Islamic Emirate of Afghanistan (Taliban)';
         case 'ethiopia': return y < 1974 ? 'Ethiopian Empire' : 'Ethiopia';
         case 'thailand': return (y >= 1939 && y < 1945) || y >= 1949 ? 'Thailand' : 'Siam';
@@ -3062,6 +3064,8 @@ function eventReplaced(ev) {
         const opponents = ev.year === 1914 ? ['uk', 'france', 'russia'] : ['uk', 'france', 'russia', 'usa', 'china'];
         return opponents.filter(id => nationIndependent(id)).length < 2;
     }
+    // 우크라이나가 없는 세계(소련 존속 등 대체역사)에서는 크림 병합·전면 침공 이벤트가 일어나지 않는다.
+    if (ev.year === 2014 || ev.year === 2022) return !nationIndependent('ukraine');
     const ids = EVENT_NATIONS[ev.year] || [];
     return ids.some(id => {
         if (id === state.nationId || !state.world || !state.world[id]) return false;
@@ -7099,6 +7103,7 @@ function checkEvents() {
         let _altRoll = null;
         if (chainReplaced) {
             recordAltOutcome(evKeyOf(ev), true);
+            if (ev.year === 1991) state.ukraineIndependent = state.nationId === 'ukraine' || !!(state.world && state.world.ukraine); // 소련이 없는 세계 — 우크라이나 독립 없음(1991 시나리오 선존재·플레이어 우크라이나는 유지)
             state.eventStats.replaced++;
             let chainEv = {
                 1917: ['Russian Reform Crisis', 'In a world without the world war, Russia is shaken by demands for reform and court politics instead of war weariness. Talks of gradual reform replace revolution.'],
@@ -7131,6 +7136,7 @@ function checkEvents() {
         } else if (eventReplaced(ev)) {
             // 본토 중국이 합병·괴뢰 상태면 국공내전 결말이 나지 않은 것이지 국민정부 승리가 아니다.
             recordAltOutcome(evKeyOf(ev), ev.year !== 1949);
+            if (ev.year === 1991) state.ukraineIndependent = state.nationId === 'ukraine' || !!(state.world && state.world.ukraine); // 바뀐 세계 정세로 소련 해체가 일어나지 않음
             if (ev.year === 1922) state.ussrOutcome = 'unresolved';
             if (ev.year === 1933) state.naziOutcome = 'unresolved';
             if (ev.year === 1949) { applyChina1949Unresolved(); rollGermanyDivision(); addLog(`[Germany Division Outcome] ${germanyDivisionLine()}`, 'sky'); }
@@ -7154,6 +7160,7 @@ function checkEvents() {
             if (ev.year === 1936) setRegime('spain', { form: 'republic_survives', civilWar: 'avoided' });
             if (ev.year === 1922) state.ussrOutcome = 'republic';
             if (ev.year === 1933) state.naziOutcome = 'republic';
+            if (!ev.key && ev.year === 1991) state.ukraineIndependent = state.nationId === 'ukraine' || !!(state.world && state.world.ukraine); // 소련 존속 — 우크라이나 독립은 없다(1991 시나리오 선존재·플레이어 우크라이나는 유지)
             if (ev.year === 1949) { applyChinaUnification(); rollGermanyDivision(); addLog(`[Germany Division Outcome] ${germanyDivisionLine()}`, 'sky'); }
             const alt = ALT_EVENTS[ev.year];
             announceAltBasis(evKeyOf(ev), alt ? alt.title : (ev.title + ' — A Different Course'), _altRoll);
@@ -7183,6 +7190,18 @@ function checkEvents() {
                 if (state.nationId === 'russia') { state.ideology = 'democratic'; shiftPopularity('democratic', 30); removeNationFromFactions('russia', true); }
                 else if (state.world.russia && state.world.russia.status === 'independent') { state.world.russia.ideology = 'democratic'; removeNationFromFactions('russia', true); }
                 syncPlayerNationName();
+                // 소련 해체와 함께 우크라이나 독립 — 달력 연도가 아니라 이 이벤트가 실제로 발동한 시점(동적: 조기 1990 ~ 지연 1994)에 등장한다.
+                state.ukraineIndependent = true;
+                if (state.nationId !== 'ukraine' && state.world && !state.world.ukraine) {
+                    const ukr = NATIONS.find(x => x.id === 'ukraine');
+                    if (ukr) {
+                        spawnNationWorld(ukr, 1 + Math.max(0, state.year - 1870) / 90);
+                        applyInitialDependency('ukraine');
+                        if (state.world.ukraine) state.world.ukraine.ideology = 'democratic';
+                        if (state.relations && state.relations.ukraine === undefined) state.relations.ukraine = state.ideology === 'democratic' ? 20 : -5;
+                        addLog(`[New Independent Nation] ${josa(nationName('ukraine'), 'iga')} has emerged on the world stage.`, 'sky');
+                    }
+                }
             }
             let histTitle = ev.title, histDesc = ev.desc;
             if (ev.year === 1922 && (state.wwiHappened === false || altOutcome(1917))) {
@@ -9313,12 +9332,15 @@ function initWorld(mult) {
         spawnNationWorld(o, mult);
     });
 }
-// 연도(minYear)가 되면 새 국가가 세계 무대에 등장한다 (예: 1918 폴란드, 1945 베트남·인도네시아, 1991 우크라이나).
+// 연도(minYear)가 되면 새 국가가 세계 무대에 등장한다 (예: 1918 폴란드, 1945 베트남·인도네시아).
+// 우크라이나(minYear 1991)는 달력 연도만으로 등장하지 않고, 소련 해체 이벤트가 역사대로 일어난 시점(동적: 조기 1990 ~ 지연 1994)에 등장한다.
+// 소련 존속·소련 없는 대체역사에서는 state.ukraineIndependent가 false로 남아 등장하지 않는다.
 function processNationAppearances() {
     const y = state.year || state.scenarioYear || 1870;
     NATIONS.forEach(o => {
         if (!o.minYear || y < o.minYear) return;
         if (o.id === state.nationId || (state.world && state.world[o.id])) return;
+        if (o.id === 'ukraine' && !state.ukraineIndependent) return; // 소련 해체(역사 분기) 때만 등장
         if (o.id === 'north_korea' && !state.koreaDivided) return;
         if (o.id === 'taiwan' && !chinaDivided()) return;
         const mult = 1 + Math.max(0, y - 1870) / 90;
@@ -9335,6 +9357,7 @@ function ensureWorld() {
     NATIONS.forEach(o => {
         if (o.id === state.nationId || (state.world && state.world[o.id])) return;
         if (o.minYear && (state.year || 1870) < o.minYear) return;
+        if (o.id === 'ukraine' && !state.ukraineIndependent) return; // 소련 해체(역사 분기) 때만 등장
         if (o.id === 'north_korea' && !state.koreaDivided) return;
         if (o.id === 'taiwan' && !chinaDivided()) return;
         spawnNationWorld(o, _mult);
@@ -12074,6 +12097,11 @@ function loadGame(fromStart) {
     if (d.provisionalGov === undefined) state.provisionalGov = !!state.colonized;
     if (d.independenceDrive === undefined) state.independenceDrive = state.colonized ? 35 : 0;
     if (d.koreaAnnexationAvoided === undefined) state.koreaAnnexationAvoided = false;
+    // 우크라이나 등장 플래그(2026-12-27 복구) 구세이브 호환: 1991 시나리오이거나 1991 소련 해체가 역사대로 끝난 세이브만 독립으로 본다.
+    if (d.ukraineIndependent === undefined) {
+        const _trigUkr = new Set(d.triggeredEvents || []);
+        state.ukraineIndependent = (state.scenarioYear || 0) >= 1991 ? true : (_trigUkr.has(1991) && state.altOutcomes && state.altOutcomes[1991] === false);
+    }
     ensureWorld();
     sanitizePartitionState();
     // 구세이브 마이그레이션: 1914·1936년 시작은 한일합방 이후이므로 임시정부/일본령 조선으로 맞춘다.

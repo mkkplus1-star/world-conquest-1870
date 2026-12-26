@@ -534,12 +534,14 @@ def run_alt_world(pg, start_year, start_nation, force_fn_js, until_year):
             const orig = window.addLog;
             window.addLog = function(t, c) { window.__logAll.push(String(t)); return orig.apply(this, arguments); };
         }
-        // 2026-12-27 동적 시점 엔진: 이 검증은 대체역사 연쇄 교체 로직만 보므로 대전 관련 발동 시점을 정시로 고정한다.
+        // 2026-12-27 동적 시점 엔진: 이 검증은 대체역사 연쇄 교체 로직만 보므로 대전·현대 이벤트 발동 시점을 정시로 고정한다.
         //   (동적 조기/지연 발동 자체는 dynamic_timing_tests.py에서 대조 시뮬레이션으로 검증)
+        //   우크라이나 minYear 1991 복구로 1991 소련 해체 시점이 동적(1990.12~1994.12)이 되어, 1993년까지 진행하는 이 검증이
+        //   지연 플랜에 밀리지 않도록 1991을 포함해 1993년 이전 규칙을 모두 정시로 고정한다.
         if (!window.__timingPinned) {
             window.__timingPinned = true;
             state.timingPlan = state.timingPlan || {};
-            ['1914','1915','1917','1918','1939','1940','1941','1943','1945'].forEach(k => {
+            ['1914','1915','1917','1918','1939','1940','1941','1943','1945','1950','vietnam1965','vietnam_peace_1973','gulf1990','desert_storm_1991','1991'].forEach(k => {
                 const ev = EVENTS.find(e => timingEventKey(e) === String(k));
                 if (!ev) return;
                 const bm = (ev.key && EVENT_MONTHS[ev.key]) || EVENT_MONTHS[ev.year] || 1;
