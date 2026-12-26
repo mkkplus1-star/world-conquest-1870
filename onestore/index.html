@@ -3140,7 +3140,7 @@ function cleanupProvisionalWars() {
         endWar(w);
         if (tw) tw.truceUntil = prevTruce; // 정리로 생긴 불가침이 훗날 독립 전쟁 선포를 막지 않게 한다
     });
-    if (remove.length) state.inWar = state.wars.length > 0;
+    if (remove.length) syncWarFlags();
     return remove.length;
 }
 function startPlayerWar(target, defensive, opts) {
@@ -9535,7 +9535,7 @@ function processWars() {
         if(enemyDisadvantaged && !(w.aiPeaceCooldown>0) && Math.random()<0.10){ aiProposePeace(w); return; }
     }
     processGreatPowerIntervention();
-    state.inWar = state.wars.length > 0 || !!state.eventWar;
+    syncWarFlags();
 }
 function updateCapturedCities(w, prevProgress) {
     if (!w.capturedCities) w.capturedCities = [];
@@ -9750,7 +9750,7 @@ function applyPartitionSettlement(loserId, mode, contribs) {
     const endedAi = (state.aiWars || []).filter(involvesLoserAi).length;
     state.wars = (state.wars || []).filter(w => !involvesLoserPlayer(w));
     state.aiWars = (state.aiWars || []).filter(w => !involvesLoserAi(w));
-    state.inWar = state.wars.length > 0 || !!state.eventWar;
+    syncWarFlags();
     e.truceUntil = Math.max(e.truceUntil || 0, state.year + 10);
     contribs.forEach(c => { if (c.id !== state.nationId && c.id !== loserId) setAiTruce(loserId, c.id, 10); });
     if (endedPlayer + endedAi > 1) lines.push(`관련 전쟁 ${endedPlayer + endedAi}건 종전 · 10년 불가침`);
@@ -9854,13 +9854,38 @@ function applyPartitionSettlement(loserId, mode, contribs) {
     return [...lines, ...lossLines];
 }
 
+// 전쟁 파생 상태 단일 동기화: 실제 전쟁 배열(state.wars·state.aiWars)에서 state.inWar를 다시 계산하고,
+// 합병·점령으로 사라진 나라와의 유령 전쟁을 정리한다. 종전 직후·외교 탭 렌더 직전·월 틱 UI 갱신 때 호출해 표시 불일치를 0으로 만든다.
+function syncWarFlags() {
+    if (!Array.isArray(state.wars)) state.wars = [];
+    if (!Array.isArray(state.aiWars)) state.aiWars = [];
+    const gone = id => { const w = state.world && state.world[id]; return !!w && (w.status === 'annexed' || w.status === 'occupied'); };
+    let removed = 0;
+    if (state.wars.some(w => w && gone(w.target))) { const n = state.wars.length; state.wars = state.wars.filter(w => !(w && gone(w.target))); removed += n - state.wars.length; }
+    if (state.aiWars.some(x => x && (gone(x.a) || gone(x.b)))) { const n = state.aiWars.length; state.aiWars = state.aiWars.filter(x => !(x && (gone(x.a) || gone(x.b)))); removed += n - state.aiWars.length; }
+    state.inWar = state.wars.length > 0 || !!state.eventWar;
+    return removed;
+}
+// 외교 탭 전쟁 표시 서명: 전쟁 편성(상대·역할·방어 여부·AI 전쟁·전시 여부)이 바뀌면 달라진다.
+function warDisplaySignature() {
+    return [
+        (state.wars || []).map(w => `${w.target}:${w.role || 'principal'}:${w.defensive ? 'd' : 'a'}:${w.pending ? 'p' : ''}`).join(','),
+        (state.aiWars || []).map(x => `${x.a}>${x.b}:${x.role || 'principal'}`).join(','),
+        state.inWar ? 'W' : 'P', state.eventWar ? 'E' : ''
+    ].join('|');
+}
+let _dipWarSig = null;
 function endWar(w) {
+    if (!w) return;
     if (w.defensive) state.invasionCooldown = 180;
     // 종전·불가침은 이 전쟁의 상대국에게만 적용한다. 상대 진영의 다른 전쟁은 그대로 이어진다.
     const targetWorld = state.world && state.world[w.target];
     if (targetWorld && targetWorld.status === 'independent') targetWorld.truceUntil = Math.max(targetWorld.truceUntil || 0, state.year + 5);
-    state.wars = state.wars.filter(x => x !== w);
-    state.inWar = state.wars.length > 0 || !!state.eventWar;
+    if (!Array.isArray(state.wars)) state.wars = [];
+    if (state.wars.includes(w)) state.wars = state.wars.filter(x => x !== w);
+    // 복사본이 전달돼도 같은 전쟁(상대·역할·분쟁 쌍이 모두 같은 항목)을 빠뜨리지 않고 제거한다.
+    else state.wars = state.wars.filter(x => !(x && x.target === w.target && (x.role || 'principal') === (w.role || 'principal') && ((x.principalPair || []).join('|') === (w.principalPair || []).join('|'))));
+    syncWarFlags();
     state.warSupport = Math.min(100, state.warSupport + 6);
 }
 function showWarResolution(w) {
@@ -10933,7 +10958,8 @@ function nationChips(id) {
     const w = (state.world || {})[id] || {};
     const chips = [];
     const foes = warOpponents(id);
-    chips.push(foes.length ? `<span class="chip chip-war">⚔ 전쟁 중: ${foes.join(', ')}</span>` : '<span class="chip chip-peace">평시</span>');
+    const vsPlayer = (state.wars || []).some(x => x.target === id);
+    chips.push(!foes.length ? '<span class="chip chip-peace">평시</span>' : `<span class="chip chip-war">${vsPlayer ? '⚔ 전쟁 중' : '⚔ 타국과 전쟁 중'}: ${foes.join(', ')}</span>`);
     const label = statusLabel(id).trim().replace(/^\[|\]$/g, '');
     if (label) chips.push(`<span class="chip chip-owner">${w.status === 'puppet' ? '👑' : w.status === 'occupied' ? '🏴' : w.status === 'annexed' ? '🗺' : '🧭'} ${label}</span>`);
     if (isBilateralAlly(id)) chips.push('<span class="chip chip-ally">🤝 양자 동맹</span>');
@@ -10945,11 +10971,13 @@ function nationChips(id) {
     return `<div class="chips">${chips.join('')}</div>`;
 }
 function warSummaryHtml() {
-    const pairs = [];
-    (state.wars || []).forEach(w => pairs.push(`<b>${nationName(state.nationId)}</b> ⚔ <b>${nationName(w.target)}</b> <span class="text-rose-300">(${w.defensive ? '방어전' : '침공전'} · 전선 ${w.progress >= 0 ? '+' : ''}${Math.round(w.progress)} · ${w.months}개월)</span>`));
-    (state.aiWars || []).forEach(x => pairs.push(`<b>${nationName(x.a)}</b> ⚔ <b>${nationName(x.b)}</b> <span class="text-amber-300">(${x.months}개월)</span>`));
-    if (!pairs.length) return '<div class="peace-banner">🕊 현재 전쟁 중인 국가가 없습니다.</div>';
-    return `<div class="war-banner">⚔ <b>전쟁 중</b><br>${pairs.join('<br>')}</div>`;
+    // 본국 전쟁(state.wars)과 다른 나라끼리의 전쟁(state.aiWars)을 섞지 않는다: 본국이 평시인데 타국 전쟁 때문에 '전쟁 중'으로 보이지 않게.
+    const mine = (state.wars || []).map(w => `<b>${nationName(state.nationId)}</b> ⚔ <b>${nationName(w.target)}</b> <span class="text-rose-300">(${w.defensive ? '방어전' : '침공전'} · 전선 ${w.progress >= 0 ? '+' : ''}${Math.round(w.progress)} · ${w.months}개월)</span>`);
+    const others = (state.aiWars || []).map(x => `<b>${nationName(x.a)}</b> ⚔ <b>${nationName(x.b)}</b> <span class="text-amber-300">(${x.months}개월)</span>`);
+    const otherDetails = others.length ? `<details class="mini"><summary>다른 나라 전쟁 ${others.length}건</summary><div>${others.join('<br>')}</div></details>` : '';
+    if (mine.length) return `<div class="war-banner">⚔ <b>전쟁 중</b><br>${mine.join('<br>')}</div>${otherDetails}`;
+    if (others.length) return `<div class="peace-banner">🕊 본국은 전쟁 중인 국가가 없습니다.</div>${otherDetails}`;
+    return '<div class="peace-banner">🕊 현재 전쟁 중인 국가가 없습니다.</div>';
 }
 // ===== 연대기 기록 (엔딩 서술용) =====
 function recordChronicle(text) {
@@ -11066,6 +11094,7 @@ function diplomacyNationCards() {
 }
 
 function renderDiplomacy() {
+    syncWarFlags(); // 실제 전쟁 배열 기준으로 inWar·유령 전쟁을 맞춘 뒤 그린다
     const p = document.getElementById('panel-diplomacy');
     const nonSov = nonSovereignPlayer();
     const nonSovLabel = isProvisionalGov() ? '임시정부 제한' : '식민 상태 제한';
@@ -11142,6 +11171,7 @@ function renderDiplomacy() {
     <div class="text-xs font-bold text-sky-300 mt-3 mb-1">양자 동맹</div>
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${fRows}</div>
 </div></details>`;
+    _dipWarSig = warDisplaySignature();
 }
 function campaignIdeology(k) {
     if (isColonialPlayer()) { showResultPopup('식민 상태 제한', ['식민 상태에서는 국내 이념 캠페인으로 체제를 바꿀 수 없습니다.', '독립운동 조직과 민생 안정에 집중하십시오.'], '식민지'); return; }
@@ -11414,6 +11444,12 @@ function switchTab(t) {
         document.getElementById(`panel-${k}`).classList.toggle('hidden', k !== t);
         document.getElementById(`tab-${k}`).className = k === t ? 'py-2.5 rounded-lg tab-active' : 'py-2.5 rounded-lg bg-slate-800 text-slate-300';
     });
+    // 탭을 열 때마다 최신 상태로 다시 그린다: 월 틱·자동 종전·동맹 변화가 패널에 묻혀 늦게 보이지 않게.
+    if (!state.nation) return;
+    if (t === 'diplomacy') renderDiplomacy();
+    else if (t === 'industry') renderIndustry();
+    else if (t === 'focus') renderFocus();
+    else if (t === 'intel') renderIntel();
 }
 
 function saveGame() {
@@ -11583,6 +11619,7 @@ function addLog(t, c='slate') {
 }
 
 function updateUI() {
+    if (state.nation) syncWarFlags(); // 전쟁 배열 기준으로 inWar 재계산 (종전 직후 상단 전시 배지가 늦게 바뀌지 않게)
     if (state.nation && !state.koreaUnifiedBy) { const _bn = NATIONS.find(x => x.id === state.nationId); if (_bn) state.nation = { ...state.nation, name: displayNationName(_bn, state.year, true) }; }
     document.getElementById('ui-flag').innerText = state.nation.flag;
     document.getElementById('ui-nation-name').innerText = state.nation.name;
@@ -11633,6 +11670,9 @@ function updateUI() {
         _setLabel('ui-power-label', '4대 국력'); _setLabel('st-army-label', '육군'); _setLabel('st-navy-label', '해공군'); _setLabel('st-ind-label', '산업');
     }
     renderMap();
+    // 월 틱·자동 종전(집단 휴전·동맹 소집 정리·합병 정리)처럼 renderDiplomacy를 직접 부르지 않는 경로에서도
+    // 전쟁 편성이 바뀌면 외교 탭을 같은 틱 안에 다시 그린다.
+    if (state.nation && _dipWarSig !== null && _dipWarSig !== warDisplaySignature()) renderDiplomacy();
 }
 
 renderScenarioGrid();
