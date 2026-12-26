@@ -59,3 +59,7 @@ itch 빌드에서 바꾼 것(게임 로직·밸런스·localStorage 저장키 �
 - 새 zip `world-war-superpower-1870-itch.zip` (340,759B, 333kb) 업로드 → `This file will be played in the browser` 체크 → Save (`Saved` 확인). 업로드 시각 Today at 10:46 AM.
 - 라이브 확인(2026-12-26 10:50 KST): 공개 페이지 `Run game` → iframe `https://html-classic.itch.zone/html/21942124/index.html?v=1798249685` 응답(1,254,368B)에서 `computeAltHistoryScore` 2회 · `Basis: ` · `Alt-history triggered` 검출 (`work/wc-alt-20261226/itch_live_index.html`).
 - 바뀐 것: 대체역사 37종 발동 확률이 긴장도·국력비·경제·안정도·외교·전쟁·동맹 조건 계산(5~95%)이고 팝업·연대기에 `Basis: … → NN%` 표시. 설명·태그라인·커버는 변경 없음(40개국 그대로).
+
+## 2026-12-26 대체역사 확률 하향·조건 문턱 상향 빌드 갱신 (완료)
+- 새 zip `world-war-superpower-1870-itch.zip` (341,797 B) 업로드 → `This file will be played in the browser` 체크 → Save (`Saved` 확인).
+- 바뀐 것: 대체역사 엔진 2차 조정 — 기본 30%→**12%**, 범위 5~95%→**3~85%**, 조건 문턱 상향(긴장 20 이하/75 이상, 외교 65 이상, 우호 +55 이상, 전력 1.55배, 안정 80 이상, 산업·경제 90 이상). 설명·태그라인·커버·게임 규칙 나머지는 변경 없음(40개국 그대로).

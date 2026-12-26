@@ -565,7 +565,7 @@ def run_alt_world(pg, start_year, start_nation, force_fn_js, until_year):
 
 def check_alt(b, url):
     sec = '5_alt_history'
-    # (A) all-alt world from 1914 germany: every event roll goes to the 30% alternative branch
+    # (A) all-alt world from 1914 germany: every event roll goes to the alternative branch (force random 0.001 < 3% min chance)
     ctx, pg, errs = new_page(b, 1440, 900)
     pg.goto(url, wait_until='load'); pg.wait_for_timeout(150)
     modals, logs, probes, info = run_alt_world(pg, 1914, 'germany', "() => 0.001", 1993)

@@ -6024,10 +6024,12 @@ function handleCubaCrisis(ev) {
 }
 
 
-// ===== 대체역사 동적 조건·가중치 엔진 =====
-// 대체역사 발동 확률을 고정 30%가 아니라 '그 시점의 실제 세계 상태'(긴장도·국력 비율·경제·안정도·외교·전쟁·동맹)로 계산한다.
-// 기본 30%에 사건별 역사·전략 인과 조건의 가감점을 더해 5%~95%로 제한하고, 크게 작용한 조건을 '발동 근거' 태그로 남긴다.
-const ALT_SCORE = { base: 30, min: 5, max: 95 };
+// ===== 대체역사 동적 조건·가중치 엔진 (2026-12-26 2차: 조건 문턱 상향) =====
+// 대체역사 발동 확률을 '그 시점의 실제 세계 상태'(긴장도·국력 비율·경제·안정도·외교·전쟁·동맹)로 계산한다.
+// 기본 12%(역사대로 흐르는 관성이 강함)에 사건별 인과 조건을 가감해 3%~85%로 제한하고, 크게 작용한 조건을 '발동 근거' 태그로 남긴다.
+// 조건 문턱은 빡빡하게 잡았다 — 긴장도 20 이하/75 이상, 외교력 65 이상, 양국 우호도 +55 이상, 1.55배 이상 압도적 우위,
+// 안정도 80 이상, 산업·경제 90 이상을 모두 갖춘 핵심 조건 4~5개가 함께 맞아야 65~85%에 이른다.
+const ALT_SCORE = { base: 12, min: 3, max: 85 };
 function altClampPct(v) { return Math.max(ALT_SCORE.min, Math.min(ALT_SCORE.max, Math.round(v))); }
 function altIndep(id) {
     if (id === state.nationId) return !state.colonized && !isProvisionalGov();
@@ -6076,114 +6078,134 @@ function computeAltHistoryScore(ev) {
         if (label) items.push({ pts, label });
     };
     const P = id => altPower(id);
-    const lowT = pts => { if (T <= 40) add(pts * (40 - T) / 40 + pts * 0.25, '긴장도 낮음(' + T + ')'); };
-    const highT = pts => { if (T >= 60) add(-(pts * (T - 60) / 40 + pts * 0.25), '긴장도 높음(' + T + ')'); };
-    const dipHigh = pts => { const d = Math.round(state.stats.dip || 0); if (d >= 35) add(Math.min(1.3, d / 60) * pts, '외교력 높음(' + d + ')'); else if (d <= 15) add(-pts * 0.6, '외교력 낮음(' + d + ')'); };
-    const dipLow = pts => { const d = Math.round(state.stats.dip || 0); if (d >= 40) add(-Math.min(1.3, d / 60) * pts, '외교력 높음(' + d + ')'); else if (d <= 15) add(pts * 0.6, '외교력 낮음(' + d + ')'); };
+    // 강화된 문턱: 긴장 20 이하·75 이상, 외교 65 이상, 우호 +55 이상, 전력 1.55배 이상, 안정 80 이상, 산업·경제 90 이상.
+    const lowT = pts => {
+        if (T <= 20) add(pts * (0.55 + 0.45 * (20 - T) / 20), '긴장도 낮음(' + T + ')');
+        else if (T <= 40) add(pts * 0.2, '긴장도 낮음(' + T + ')');
+        else add(-(pts * 0.45 * Math.min(1.35, (T - 40) / 40 + 0.4)), '긴장도 높음(' + T + ')');
+    };
+    const highT = pts => {
+        if (T >= 75) add(-(pts * (0.55 + 0.45 * (T - 75) / 25)), '긴장도 높음(' + T + ')');
+        else if (T >= 45) add(-pts * 0.3, '긴장도 높음(' + T + ')');
+    };
+    const dipHigh = pts => { const d = Math.round(state.stats.dip || 0); if (d >= 65) add(Math.min(1.2, (d - 35) / 45) * pts, '외교력 높음(' + d + ')'); else if (d >= 45) add(pts * 0.25, '외교력 높음(' + d + ')'); else if (d <= 15) add(-pts * 0.6, '외교력 낮음(' + d + ')'); };
+    const dipLow = pts => { const d = Math.round(state.stats.dip || 0); if (d >= 65) add(-Math.min(1.2, (d - 35) / 45) * pts, '외교력 높음(' + d + ')'); else if (d >= 45) add(-pts * 0.25, '외교력 높음(' + d + ')'); else if (d <= 15) add(pts * 0.6, '외교력 낮음(' + d + ')'); };
     const stab = (id, pts) => {
         if (id !== state.nationId) return;
-        if (S >= 60) add(pts * (S - 55) / 45 + 2, '본국 안정도 높음(' + S + ')');
+        if (S >= 80) add(Math.min(1.2, (S - 60) / 30) * pts + 2, '본국 안정도 높음(' + S + ')');
+        else if (S >= 60) add(pts * 0.25 + 1, '본국 안정도 높음(' + S + ')');
         else if (S <= 40) add(-(pts * (45 - S) / 45 + 2), '본국 안정도 낮음(' + S + ')');
     };
     const atWar = (pts, label) => { if (myWars > 0) add(-pts, (label || '본국 전쟁 중') + '(' + myWars + '건)'); };
     const econ = pts => {
         const e = Math.round((state.stats.ind || 0) + (state.civ || 0) * 3 + Math.max(-40, Math.min(40, (state.treasury || 0) / 12)));
-        if (e >= 80) add(pts, '경제 호황(' + e + ')'); else if (e <= 35) add(-pts, '경제 침체(' + e + ')');
+        if (e >= 90) add(Math.min(1.2, (e - 60) / 40) * pts, '경제 호황(' + e + ')');
+        else if (e >= 60) add(pts * 0.25, '경제 호황(' + e + ')');
+        else if (e <= 35) add(-pts, '경제 침체(' + e + ')');
     };
     const ratioPush = (a, b, hi, lo, pts, hiTxt, loTxt) => {
         if (!a || !b) return;
         const r = a / b;
-        if (r >= hi) add(pts, hiTxt + '(' + Math.round(r * 100) + '%)');
-        else if (r <= lo) add(-pts, loTxt + '(' + Math.round(r * 100) + '%)');
+        const hiT = hi >= 1 ? Math.max(hi, 1.55) : hi + 0.05;
+        if (r >= hiT) add(Math.min(1.15, r / hiT) * pts, hiTxt + '(' + Math.round(r * 100) + '%)');
+        else if (hi >= 1 && r >= Math.max(1.25, hi * 0.8)) add(pts * 0.3, hiTxt + '(' + Math.round(r * 100) + '%)');
+        else if (r <= lo) add(-pts * Math.min(1.25, 0.7 + (lo - r) / Math.max(0.1, lo) * 0.5), loTxt + '(' + Math.round(r * 100) + '%)');
     };
     const relPush = (a, b, hi, lo, pts, hiTxt, loTxt) => {
         const r = altRel(a, b);
-        if (r >= hi) add(pts, hiTxt + '(' + (r > 0 ? '+' : '') + Math.round(r) + ')');
-        else if (r <= lo) add(-pts, loTxt + '(' + (r > 0 ? '+' : '') + Math.round(r) + ')');
+        const hiT = Math.max(hi, 55);
+        if (r >= hiT) add(Math.min(1.15, r / hiT) * pts, hiTxt + '(' + (r > 0 ? '+' : '') + Math.round(r) + ')');
+        else if (r >= Math.max(hi, 25)) add(pts * 0.3, hiTxt + '(' + (r > 0 ? '+' : '') + Math.round(r) + ')');
+        else if (r <= lo) add(-pts * Math.min(1.25, 0.7 + (lo - r) / Math.max(10, Math.abs(lo)) * 0.5), loTxt + '(' + (r > 0 ? '+' : '') + Math.round(r) + ')');
     };
     if (!isKeyed && year === 1889) {
         // 메이지 개혁의 좌절: 일본의 안정·산업이 약하고 외교가 막히면 보수 반발이 커진다.
         const ji = altStat('japan', 'ind');
         if (state.nationId === 'japan') {
             if (S <= 40) add((45 - S) / 45 * 16 + 3, '본국 안정도 낮음(' + S + ')');
-            else if (S >= 60) add(-((S - 55) / 45 * 14 + 2), '본국 안정도 높음(' + S + ')');
+            else if (S >= 80) add(-((S - 60) / 30 * 12 + 2), '본국 안정도 높음(' + S + ')');
+            else if (S >= 60) add(-3, '본국 안정도 높음(' + S + ')');
             ratioPush(ji, 50, 1.05, 0.7, 12, '일본 산업 성장', '일본 산업 약세');
-            dipLow(10);
+            dipLow(12);
         } else if (ji) {
-            if (ji <= 35) add(12, '일본 산업 약세(' + Math.round(ji) + ')');
-            else if (ji >= 60) add(-10, '일본 산업 성장(' + Math.round(ji) + ')');
+            if (ji <= 30) add(14, '일본 산업 약세(' + Math.round(ji) + ')');
+            else if (ji <= 45) add(4, '일본 산업 약세(' + Math.round(ji) + ')');
+            else if (ji >= 70) add(-12, '일본 산업 성장(' + Math.round(ji) + ')');
         }
-        if (T >= 60) add(8, '긴장도 높음(' + T + ')');
+        if (T >= 70) add(10, '긴장도 높음(' + T + ')');
     } else if (!isKeyed && year === 1894) {
         // 청일 전쟁 조기 종결: 외교 중재와 청·일 전력 균형.
-        lowT(10); highT(10); dipHigh(12);
-        ratioPush(P('china'), P('japan'), 0.8, 0.6, 12, '청·일 군사력 대등', '일본 군사력 우세');
+        lowT(14); highT(14); dipHigh(16);
+        ratioPush(P('china'), P('japan'), 0.8, 0.6, 16, '청·일 군사력 대등', '일본 군사력 우세');
     } else if (!isKeyed && year === 1898) {
         // 미국 고립주의 유지: 미국 해군·전쟁 지지도가 약할 때.
         const un = altStat('usa', 'navy'), bn = altStat('uk', 'navy');
         if (state.nationId === 'usa') {
-            if (un <= 15) add(14, '미국 해군 약세(' + Math.round(un) + ')'); else if (un >= 35) add(-12, '미국 해군 강화(' + Math.round(un) + ')');
+            if (un <= 12) add(16, '미국 해군 약세(' + Math.round(un) + ')'); else if (un >= 45) add(-14, '미국 해군 강화(' + Math.round(un) + ')');
             const ws = Math.round(state.warSupport === undefined ? 50 : state.warSupport);
-            if (ws <= 40) add(10, '전쟁 지지도 낮음(' + ws + '%)'); else if (ws >= 70) add(-10, '전쟁 지지도 높음(' + ws + '%)');
-            stab('usa', 8);
+            if (ws <= 30) add(12, '전쟁 지지도 낮음(' + ws + '%)'); else if (ws >= 70) add(-12, '전쟁 지지도 높음(' + ws + '%)');
+            stab('usa', 10);
         } else if (un && bn) {
             const r = un / bn;
-            if (r <= 0.45) add(14, '미국 해군 약세(' + Math.round(r * 100) + '%)'); else if (r >= 0.9) add(-12, '미국 해군 강화(' + Math.round(r * 100) + '%)');
+            if (r <= 0.35) add(16, '미국 해군 약세(' + Math.round(r * 100) + '%)'); else if (r >= 0.9) add(-14, '미국 해군 강화(' + Math.round(r * 100) + '%)');
         }
         const ui = altStat('usa', 'ind');
-        if (ui >= 70) add(-10, '미국 산업 팽창(' + Math.round(ui) + ')'); else if (ui <= 35) add(8, '미국 산업 미약(' + Math.round(ui) + ')');
-        lowT(8);
+        if (ui >= 80) add(-12, '미국 산업 팽창(' + Math.round(ui) + ')'); else if (ui <= 25) add(10, '미국 산업 미약(' + Math.round(ui) + ')');
+        lowT(10);
         if (state.ideology === 'democratic') add(4, '본국 민주 체제(중립 여론)');
     } else if (!isKeyed && year === 1905) {
         // 러일 전쟁 러시아 승리: 러시아 육·해군 우위와 우호 외교.
-        lowT(8);
+        lowT(10);
         ratioPush(P('russia'), P('japan'), 1.1, 0.6, 22, '러시아 군사력 우세', '러시아 전력 열세');
-        ratioPush(altStat('russia', 'navy'), altStat('japan', 'navy'), 1.1, 0.7, 8, '러시아 해군 우세', '러시아 해군 열세');
-        if (state.nationId !== 'russia' && altRel(state.nationId, 'russia') >= 30) add(8, '러시아 우호(+' + Math.round(altRel(state.nationId, 'russia')) + ')');
+        ratioPush(altStat('russia', 'navy'), altStat('japan', 'navy'), 1.1, 0.7, 10, '러시아 해군 우세', '러시아 해군 열세');
+        if (state.nationId !== 'russia' && altRel(state.nationId, 'russia') >= 55) add(12, '러시아 우호(+' + Math.round(altRel(state.nationId, 'russia')) + ')');
     } else if (!isKeyed && year === 1910) {
-        // 한일합방 회피: 조선 국력·외교와 열강의 일본 견제.
+        // 한일합방 회피: 조선 국력·외교와 열강의 일본 견제. (조선 국력 ≥ 일본 85% 직접 억지 strongEnough는 별도 확정)
         const kr = P('korea'), jp = P('japan');
         if (kr && jp) {
             const r = kr / jp;
-            if (r >= 0.85) add(40, '조선 국력 대등(' + Math.round(r * 100) + '%)');
-            else if (r >= 0.6) add(12, '조선 국력 선전(' + Math.round(r * 100) + '%)');
+            if (r >= 0.9) add(26, '조선 국력 대등(' + Math.round(r * 100) + '%)');
+            else if (r >= 0.6) add(10, '조선 국력 선전(' + Math.round(r * 100) + '%)');
             else if (r <= 0.35) add(-20, '일본 군사력 우세(' + Math.round(jp / kr * 100) + '%)');
         }
-        dipHigh(10); lowT(8);
+        dipHigh(12); lowT(10);
         const jr = (altRel('japan', 'russia') + altRel('japan', 'china') + altRel('japan', 'usa') + altRel('japan', 'uk')) / 4;
-        if (jr <= -15) add(10, '열강의 일본 견제(' + Math.round(jr) + ')');
+        if (jr <= -25) add(12, '열강의 일본 견제(' + Math.round(jr) + ')');
         else if (jr >= 25) add(-8, '일본 우호 외교(+' + Math.round(jr) + ')');
     } else if (!isKeyed && year === 1914) {
         // 사라예보 위기·대전 회피: 낮은 긴장, 열강 우호, 중재 외교, 전력 균형.
-        lowT(24); highT(24); dipHigh(14); atWar(10);
+        lowT(24); highT(24); dipHigh(18); atWar(10);
         const br = (altRel('germany', 'france') + altRel('germany', 'uk') + altRel('russia', 'austria') + altRel('uk', 'russia')) / 4;
-        if (br >= 15) add(Math.min(1.25, br / 40) * 20, '열강 우호(+' + Math.round(br) + ')');
-        else if (br <= -25) add(-Math.min(1.4, -br / 45) * 20, '열강 적대(' + Math.round(br) + ')');
+        if (br >= 55) add(Math.min(1.15, br / 55) * 18, '열강 우호(+' + Math.round(br) + ')');
+        else if (br >= 25) add(5, '열강 우호(+' + Math.round(br) + ')');
+        else if (br <= -45) add(-Math.min(1.3, -br / 55) * 18, '열강 적대(' + Math.round(br) + ')');
+        else if (br <= -20) add(-5, '열강 적대(' + Math.round(br) + ')');
         const gr = P('germany') / Math.max(1, P('france') + P('uk') + P('russia'));
         if (gr >= 0.85) add(-10, '독일 군사력 우세(' + Math.round(gr * 100) + '%)');
-        else if (gr <= 0.3) add(10, '독일 군사력 약세(' + Math.round(gr * 100) + '%)');
+        else if (gr <= 0.3) add(12, '독일 군사력 약세(' + Math.round(gr * 100) + '%)');
     } else if (!isKeyed && year === 1915) {
         // 이탈리아 중립 유지: 양 진영 전력 균형과 이탈리아의 양 진영 우호.
-        highT(10); dipHigh(10);
+        highT(12); dipHigh(14);
         const ent = P('france') + P('uk'), cen = P('austria') + P('germany');
         if (ent && cen) {
             const bal = ent / cen;
-            if (bal >= 0.75 && bal <= 1.35) add(10, '양 진영 전력 균형(' + Math.round(bal * 100) + '%)');
-            else if (bal >= 2) add(-10, '협상국 우세(참전 압력)(' + Math.round(bal * 100) + '%)');
-            else if (bal <= 0.5) add(-10, '동맹국 우세(참전 압력)(' + Math.round(bal * 100) + '%)');
+            if (bal >= 0.85 && bal <= 1.2) add(12, '양 진영 전력 균형(' + Math.round(bal * 100) + '%)');
+            else if (bal >= 1.8) add(-12, '협상국 우세(참전 압력)(' + Math.round(bal * 100) + '%)');
+            else if (bal <= 0.55) add(-12, '동맹국 우세(참전 압력)(' + Math.round(bal * 100) + '%)');
         }
         const itr = (altRel('italy', 'austria') + altRel('italy', 'france') + altRel('italy', 'uk')) / 3;
-        if (itr >= 5) add(12, '이탈리아 양 진영 우호(+' + Math.round(itr) + ')');
+        if (itr >= 55) add(14, '이탈리아 양 진영 우호(+' + Math.round(itr) + ')');
+        else if (itr >= 30) add(4, '이탈리아 양 진영 우호(+' + Math.round(itr) + ')');
         else if (itr <= -25) add(-12, '이탈리아 참전 압력(' + Math.round(itr) + ')');
         if (state.nationId === 'italy') {
             const ws = Math.round(state.warSupport === undefined ? 50 : state.warSupport);
-            if (ws <= 40) add(10, '전쟁 지지도 낮음(' + ws + '%)'); else if (ws >= 70) add(-10, '전쟁 지지도 높음(' + ws + '%)');
-            stab('italy', 10);
+            if (ws <= 35) add(12, '전쟁 지지도 낮음(' + ws + '%)'); else if (ws >= 70) add(-10, '전쟁 지지도 높음(' + ws + '%)');
+            stab('italy', 12);
         }
     } else if (!isKeyed && year === 1917) {
         // 러시아 혁명 좌절: 1차대전 참전 피로·전력 열세면 혁명이, 체제 유지·우세면 좌절이 온다.
-        if (state.wwiHappened === false) add(30, '1차대전 회피(체제 유지)');
-        else if (worldWarActive('wwi')) add(-16, '세계대전 진행 중(전쟁 피로)');
+        if (state.wwiHappened === false) add(22, '1차대전 회피(체제 유지)');
+        else if (worldWarActive('wwi')) add(-18, '세계대전 진행 중(전쟁 피로)');
         if (pairAtWar('russia', 'germany')) add(-12, '러시아-독일 교전 중');
         ratioPush(P('russia'), P('germany'), 0.9, 0.55, 16, '러시아 군사력 우세', '러시아 전력 열세');
         if (state.nationId === 'russia') stab('russia', 16);
@@ -6191,260 +6213,284 @@ function computeAltHistoryScore(ev) {
         ratioPush(altStat('russia', 'ind'), 50, 1.2, 0.6, 8, '러시아 산업력 우수', '러시아 산업력 낮음');
     } else if (!isKeyed && year === 1918) {
         // 베르사유의 가혹한 평화: 전후에도 긴장이 높고 중재 외교가 약할 때.
-        highT(16); lowT(12); dipHigh(14); atWar(8);
+        highT(18); lowT(16); dipHigh(18); atWar(10);
         const avg = (altRel('germany', 'france') + altRel('germany', 'uk')) / 2;
-        if (avg >= 10) add(14, '전승국-독일 화해 분위기(+' + Math.round(avg) + ')');
-        else if (avg <= -40) add(-12, '독일 반감 고조(' + Math.round(avg) + ')');
+        if (avg >= 55) add(Math.min(1.15, avg / 55) * 20, '전승국-독일 화해 분위기(+' + Math.round(avg) + ')');
+        else if (avg >= 25) add(5, '전승국-독일 화해 분위기(+' + Math.round(avg) + ')');
+        else if (avg <= -45) add(-Math.min(1.3, -avg / 55) * 16, '독일 반감 고조(' + Math.round(avg) + ')');
+        else if (avg <= -20) add(-5, '독일 반감 고조(' + Math.round(avg) + ')');
         if (state.nationId !== 'germany' && state.ideology === 'democratic') add(10, '승전 민주 진영(관대한 평화)');
     } else if (!isKeyed && year === 1919) {
-        lowT(8); dipHigh(12);
-        if (state.wwiHappened === false) add(10, '1차대전 회피(민족자결 확산)');
+        lowT(10); dipHigh(14);
+        if (state.wwiHappened === false) add(12, '1차대전 회피(민족자결 확산)');
         if (state.colonized) {
             // 식민 조선: 3·1 운동으로 독립 쟁취. 독립 역량과 열강 분산이 열쇠.
             const drive = Math.round(state.independenceDrive || 0);
-            if (drive >= 60) add(22, '독립 역량 높음(' + drive + '%)'); else if (drive <= 35) add(-16, '독립 역량 낮음(' + drive + '%)');
+            if (drive >= 75) add(22, '독립 역량 높음(' + drive + '%)');
+            else if (drive >= 55) add(8, '독립 역량 높음(' + drive + '%)');
+            else if (drive <= 35) add(-16, '독립 역량 낮음(' + drive + '%)');
             if (state.wwiHappened === false) add(10, '1차대전 회피(민족자결 확산)');
-            if (T >= 50) add(8, '열강 분산(' + T + ')');
+            if (T >= 55) add(10, '열강 분산(' + T + ')');
         } else {
             ratioPush(P('korea'), P('japan'), 0.8, 0.4, 14, '조선 국력 대등', '일본 군사력 우세');
         }
     } else if (!isKeyed && year === 1922) {
         // 러시아 공화국 존속: 혁명 좌절·1차대전 회피·체제 안정.
-        if (altOutcome(1917)) add(28, '1917 러시아 혁명 좌절');
-        if (state.wwiHappened === false) add(14, '1차대전 회피');
-        if (state.nationId === 'russia') stab('russia', 14);
+        if (altOutcome(1917)) add(20, '1917 러시아 혁명 좌절');
+        if (state.wwiHappened === false) add(12, '1차대전 회피');
+        if (state.nationId === 'russia') stab('russia', 16);
         if (altWarCount('russia') > 0) add(-12, '러시아 전쟁 중(' + altWarCount('russia') + '건)');
         if (state.ideology === 'communist') add(-14, '본국 공산 체제(소비에트 지지)');
         else if (state.ideology === 'democratic') add(8, '본국 민주 체제(공화국 지지)');
         ratioPush(P('russia'), P('germany'), 0.8, 0.5, 10, '러시아 군사력 우세', '러시아 전력 열세');
-        lowT(8);
+        lowT(10);
     } else if (!isKeyed && year === 1923) {
         // 바이마르의 안정: 관대한 평화·독일 경제력·안정.
-        if (state.wwiHappened === false) add(22, '1차대전 회피(배상금 없음)');
+        if (state.wwiHappened === false) add(18, '1차대전 회피(배상금 없음)');
         else if (altOutcome(1918)) add(-14, '가혹한 베르사유(1918)');
-        else add(8, '관대한 베르사유(1918)');
+        else add(6, '관대한 베르사유(1918)');
         if (state.nationId === 'germany') stab('germany', 16);
         ratioPush(altStat('germany', 'ind'), altStat('france', 'ind'), 0.9, 0.5, 12, '독일 경제력 우세', '독일 경제 침체');
-        lowT(8);
+        lowT(10);
     } else if (!isKeyed && year === 1929) {
         // 대공황 조기 수습: 산업력·국고·외교 공조.
         const e = Math.round((state.stats.ind || 0) + (state.civ || 0) * 3);
-        if (e >= 70) add(16, '산업력 높음(' + e + ')'); else if (e <= 35) add(-14, '산업력 낮음(' + e + ')');
+        if (e >= 110) add(Math.min(1.15, e / 110) * 16, '산업력 높음(' + e + ')');
+        else if (e >= 80) add(5, '산업력 높음(' + e + ')');
+        else if (e <= 35) add(-14, '산업력 낮음(' + e + ')');
         const tr = Math.round(state.treasury || 0);
-        if (tr >= 200) add(10, '국고 여유(' + tr + ')'); else if (tr < 0) add(-10, '국고 적자(' + tr + ')');
-        dipHigh(12); lowT(10); atWar(8);
+        if (tr >= 500) add(Math.min(1.15, tr / 500) * 12, '국고 여유(' + tr + ')');
+        else if (tr >= 250) add(4, '국고 여유(' + tr + ')');
+        else if (tr < 0) add(-10, '국고 적자(' + tr + ')');
+        dipHigh(14); lowT(12); atWar(10);
     } else if (!isKeyed && year === 1931) {
         // 만주 위기 외교 봉합: 대공황 수습·중일 우호·중재 외교.
-        if (altOutcome(1929)) add(16, '대공황 조기 수습(1929)');
-        dipHigh(12); lowT(10);
-        relPush('japan', 'china', 10, -30, 12, '중일 우호', '중일 적대');
+        if (altOutcome(1929)) add(12, '대공황 조기 수습(1929)');
+        dipHigh(14); lowT(12);
+        relPush('japan', 'china', 10, -30, 14, '중일 우호', '중일 적대');
         const ji = altStat('japan', 'ind');
-        if (ji && ji <= 30) add(8, '일본 경제 침체(' + Math.round(ji) + ')');
+        if (ji && ji <= 25) add(10, '일본 경제 침체(' + Math.round(ji) + ')');
     } else if (!isKeyed && year === 1933) {
         // 독일 공화정 존속: 대공황 수습·바이마르 안정·낮은 긴장.
-        if (altOutcome(1929)) add(22, '대공황 조기 수습(1929)');
-        if (altOutcome(1923)) add(12, '바이마르 안정(1923)');
-        if (state.wwiHappened === false) add(14, '1차대전 회피');
-        lowT(12); highT(14);
+        if (altOutcome(1929)) add(16, '대공황 조기 수습(1929)');
+        if (altOutcome(1923)) add(10, '바이마르 안정(1923)');
+        if (state.wwiHappened === false) add(10, '1차대전 회피');
+        lowT(14); highT(16);
         if (state.nationId === 'germany') stab('germany', 16);
         ratioPush(altStat('germany', 'ind'), altStat('france', 'ind'), 0.85, 0.45, 10, '독일 경제력 우세', '독일 경제 붕괴');
         if (state.ideology === 'fascist') add(-12, '본국 파시즘 체제(극단주의 확산)');
     } else if (!isKeyed && year === 1936) {
         // 스페인 내전 회피: 낮은 긴장·온건한 이념 구도·외교.
-        lowT(12); highT(12); dipHigh(10);
+        lowT(14); highT(14); dipHigh(12);
         if (state.nationId === 'spain') stab('spain', 16);
         const pol = Math.round(((state.popularity && state.popularity.fascist) || 0) + ((state.popularity && state.popularity.communist) || 0));
-        if (pol >= 55) add(-12, '이념 양극화(' + pol + '%)'); else if (pol <= 30) add(8, '이념 온건(' + pol + '%)');
-        if (altOutcome(1933)) add(10, '독일 공화정 존속(1933)');
+        if (pol >= 55) add(-12, '이념 양극화(' + pol + '%)'); else if (pol <= 20) add(8, '이념 온건(' + pol + '%)');
+        if (altOutcome(1933)) add(8, '독일 공화정 존속(1933)');
     } else if (!isKeyed && year === 1937) {
         // 중일 충돌 국지전 종료: 만주 봉합·중국 전력 대등·중재 외교.
-        if (altOutcome(1931)) add(18, '만주 위기 봉합(1931)');
-        relPush('japan', 'china', 5, -30, 12, '중일 우호', '중일 적대');
+        if (altOutcome(1931)) add(14, '만주 위기 봉합(1931)');
+        relPush('japan', 'china', 5, -30, 14, '중일 우호', '중일 적대');
         ratioPush(P('china'), P('japan'), 0.8, 0.45, 14, '중국 군사력 대등', '일본 군사력 우세');
-        dipHigh(10); lowT(8);
+        dipHigh(12); lowT(10);
     } else if (!isKeyed && year === 1939) {
         // 유럽 위기·대전 연기: 낮은 긴장·독일 공화정·독일-폴란드 우호·중재 외교.
-        lowT(24); highT(24); dipHigh(14); atWar(10);
-        if (altOutcome(1933)) add(20, '독일 공화정 존속(1933)');
-        if (altOutcome(1914)) add(12, '1차대전 회피(1914)');
-        relPush('germany', 'poland', 5, -40, 14, '독일-폴란드 우호', '독일-폴란드 적대');
+        lowT(24); highT(24); dipHigh(18); atWar(10);
+        if (altOutcome(1933)) add(16, '독일 공화정 존속(1933)');
+        if (altOutcome(1914)) add(10, '1차대전 회피(1914)');
+        relPush('germany', 'poland', 5, -40, 16, '독일-폴란드 우호', '독일-폴란드 적대');
         const g39 = P('germany') / Math.max(1, P('france') + P('uk'));
         if (g39 >= 0.95) add(-12, '독일 군사력 우세(' + Math.round(g39 * 100) + '%)');
-        else if (g39 <= 0.5) add(12, '독일 군사력 열세(' + Math.round(g39 * 100) + '%)');
+        else if (g39 <= 0.35) add(12, '독일 군사력 열세(' + Math.round(g39 * 100) + '%)');
+        else if (g39 <= 0.5) add(5, '독일 군사력 열세(' + Math.round(g39 * 100) + '%)');
     } else if (!isKeyed && year === 1940) {
         // 프랑스 전선 사수: 프랑스-독일 전력 대등·영불 협조.
-        ratioPush(P('france'), P('germany'), 0.8, 0.5, 20, '프랑스-독일 전력 대등', '독일 전격전 우세');
+        ratioPush(P('france'), P('germany'), 0.8, 0.5, 26, '프랑스-독일 전력 대등', '독일 전격전 우세');
         const er = altRel('france', 'uk');
-        if (er >= 25) add(10, '영불 협조(+' + Math.round(er) + ')');
-        lowT(8);
-        if (state.nationId === 'france') stab('france', 12);
+        if (er >= 55) add(Math.min(1.1, er / 55) * 14, '영불 협조(+' + Math.round(er) + ')');
+        else if (er >= 30) add(4, '영불 협조(+' + Math.round(er) + ')');
+        lowT(12);
+        if (state.nationId === 'france') stab('france', 16);
     } else if (!isKeyed && year === 1941) {
         // 태평양 위기 회피: 미일 우호·중일전쟁 종결·낮은 긴장.
         relPush('usa', 'japan', 15, -40, 20, '미일 우호', '미일 적대');
-        lowT(16); highT(16); dipHigh(10);
-        if (altOutcome(1937)) add(14, '중일 국지전 종결(1937)');
+        lowT(18); highT(18); dipHigh(14);
+        if (altOutcome(1937)) add(12, '중일 국지전 종결(1937)');
         if (pairAtWar('japan', 'china')) add(-12, '중일전쟁 진행 중');
-        else add(8, '중일전쟁 없음');
-        if (state.nationId === 'japan') stab('japan', 10);
+        else add(4, '중일전쟁 없음');
+        if (state.nationId === 'japan') stab('japan', 12);
     } else if (!isKeyed && year === 1945) {
         // 전후 질서 다극 체제(또는 광복·통일 조선): 다극 축 국력·미소 우호·외교.
         const me = state.colonized ? 0 : playerPower();
         const top = Math.max(P('usa'), P('russia'), 1);
-        if (me >= top * 0.55) add(16, '본국 국력 다극 축(' + Math.round(me / top * 100) + '%)');
+        if (me >= top * 0.7) add(Math.min(1.15, me / top / 0.7) * 16, '본국 국력 다극 축(' + Math.round(me / top * 100) + '%)');
+        else if (me >= top * 0.5) add(5, '본국 국력 다극 축(' + Math.round(me / top * 100) + '%)');
         else if (me <= top * 0.25) add(-10, '미소 양극 압도(' + Math.round(me / top * 100) + '%)');
-        lowT(12); highT(12); dipHigh(12);
-        relPush('usa', 'russia', 10, -30, 10, '미소 우호', '미소 대립');
+        lowT(14); highT(14); dipHigh(14);
+        relPush('usa', 'russia', 10, -30, 12, '미소 우호', '미소 대립');
         if (state.colonized) {
             const drive = Math.round(state.independenceDrive || 0);
-            if (drive >= 60) add(18, '독립 역량 높음(' + drive + '%)'); else if (drive <= 35) add(-12, '독립 역량 낮음(' + drive + '%)');
+            if (drive >= 75) add(18, '독립 역량 높음(' + drive + '%)');
+            else if (drive >= 55) add(6, '독립 역량 높음(' + drive + '%)');
+            else if (drive <= 35) add(-12, '독립 역량 낮음(' + drive + '%)');
         }
     } else if (!isKeyed && year === 1947) {
         // 영국 제국의 존속: 영국 군사력 우위·인도 독립 열기·영국 안정.
         ratioPush(P('uk'), P('india'), 2.2, 1.0, 18, '영국 군사력 우세', '인도 국력 대등');
-        if (altOutcome(1945)) add(10, '다극 체제(1945)');
-        ratioPush(altStat('uk', 'ind'), 50, 1.1, 0.6, 10, '영국 경제력 우세', '영국 경제력 약세');
-        lowT(8);
+        if (altOutcome(1945)) add(8, '다극 체제(1945)');
+        ratioPush(altStat('uk', 'ind'), 50, 1.1, 0.6, 12, '영국 경제력 우세', '영국 경제력 약세');
+        lowT(10);
         if (state.nationId === 'india') {
             const d = Math.round(state.independenceDrive || 0);
-            if (d >= 60) add(-20, '독립 열기 높음(' + d + '%)'); else if (d <= 35) add(10, '독립 열기 낮음(' + d + '%)');
+            if (d >= 75) add(-20, '독립 열기 높음(' + d + '%)'); else if (d <= 35) add(10, '독립 열기 낮음(' + d + '%)');
             const r = altRel('india', 'uk');
-            if (r >= 20) add(10, '대영 우호(+' + Math.round(r) + ')'); else if (r <= -30) add(-10, '대영 적대(' + Math.round(r) + ')');
+            if (r >= 55) add(10, '대영 우호(+' + Math.round(r) + ')'); else if (r <= -30) add(-10, '대영 적대(' + Math.round(r) + ')');
         }
         if (state.nationId === 'uk') stab('uk', 12);
     } else if (!isKeyed && year === 1948) {
         // 통일 정부 수립: 남북 우호·미소 우호·낮은 긴장·외교.
-        lowT(14); highT(14); dipHigh(12);
-        relPush('korea', 'north_korea', 10, -40, 14, '남북 우호', '남북 적대');
-        relPush('usa', 'russia', 10, -30, 10, '미소 우호', '미소 대립');
-        if (state.nationId === 'korea' || state.nationId === 'north_korea') stab(state.nationId, 12);
+        lowT(16); highT(16); dipHigh(14);
+        relPush('korea', 'north_korea', 10, -40, 16, '남북 우호', '남북 적대');
+        relPush('usa', 'russia', 10, -30, 12, '미소 우호', '미소 대립');
+        if (state.nationId === 'korea' || state.nationId === 'north_korea') stab(state.nationId, 14);
         if (altOutcome(1945)) add(10, '광복 연쇄(1945)');
     } else if (!isKeyed && year === 1949) {
         // 중국 내전의 다른 결말(국민정부 승리): 중일전쟁 종결·낮은 긴장·외교·중국 안정.
-        if (altOutcome(1937)) add(16, '중일 국지전 종결(1937)');
-        if (altOutcome(1945)) add(10, '다극 체제(1945)');
-        if (state.wwiiHappened === false) add(12, '세계대전 회피');
-        lowT(10); highT(10); dipHigh(10);
-        relPush('usa', 'russia', 10, -40, 8, '미소 우호', '미소 대립');
+        if (altOutcome(1937)) add(12, '중일 국지전 종결(1937)');
+        if (altOutcome(1945)) add(8, '다극 체제(1945)');
+        if (state.wwiiHappened === false) add(10, '세계대전 회피');
+        lowT(12); highT(12); dipHigh(12);
+        relPush('usa', 'russia', 10, -40, 10, '미소 우호', '미소 대립');
         if (state.nationId === 'china') {
             stab('china', 14);
-            if ((state.stats.army || 0) >= 40) add(10, '국민혁명군 대규모(' + Math.round(state.stats.army) + ')');
+            if ((state.stats.army || 0) >= 60) add(10, '국민혁명군 대규모(' + Math.round(state.stats.army) + ')');
+            else if ((state.stats.army || 0) >= 40) add(4, '국민혁명군 대규모(' + Math.round(state.stats.army) + ')');
         }
     } else if (!isKeyed && year === 1950) {
         // 한반도 위기·전쟁 회피: 낮은 긴장·남북 우호·미소 우호·남한 군사력 우세.
-        lowT(18); highT(18); dipHigh(10);
-        relPush('korea', 'north_korea', 0, -50, 14, '남북 우호', '남북 적대');
-        relPush('usa', 'russia', 5, -35, 10, '미소 우호', '미소 대립');
-        ratioPush(P('korea'), P('north_korea'), 1.4, 0.75, 12, '남한 군사력 우세', '북한 군사력 우세');
+        lowT(18); highT(18); dipHigh(14);
+        relPush('korea', 'north_korea', 0, -50, 16, '남북 우호', '남북 적대');
+        relPush('usa', 'russia', 5, -35, 12, '미소 우호', '미소 대립');
+        ratioPush(P('korea'), P('north_korea'), 1.4, 0.75, 14, '남한 군사력 우세', '북한 군사력 우세');
         if (altOutcome(1949)) add(8, '중국 국민정부 승리(1949)');
     } else if (!isKeyed && year === 1956) {
         // 수에즈, 제국의 승리: 영프 군사력 우위·미국 우호·영국 제국 존속.
         ratioPush(P('uk') + P('france'), P('egypt'), 2.0, 1.0, 18, '영프 군사력 우세', '이집트 국력 대등');
-        if (altOutcome(1947)) add(14, '영국 제국 존속(1947)');
+        if (altOutcome(1947)) add(12, '영국 제국 존속(1947)');
         const ra = (altRel('uk', 'usa') + altRel('france', 'usa')) / 2;
-        if (ra >= 20) add(10, '미국 우호(+' + Math.round(ra) + ')'); else if (ra <= -20) add(-10, '미국 압박(' + Math.round(ra) + ')');
-        highT(8);
+        if (ra >= 55) add(Math.min(1.1, ra / 55) * 12, '미국 우호(+' + Math.round(ra) + ')');
+        else if (ra >= 30) add(4, '미국 우호(+' + Math.round(ra) + ')');
+        else if (ra <= -20) add(-10, '미국 압박(' + Math.round(ra) + ')');
+        highT(10);
     } else if (!isKeyed && year === 1958) {
         // 프랑스 의회 공화정 존속: 프랑스 안정·낮은 긴장·외교.
-        if (altOutcome(1940)) add(14, '1940 프랑스 전선 사수');
+        if (altOutcome(1940)) add(12, '1940 프랑스 전선 사수');
         if (state.nationId === 'france') stab('france', 14);
-        lowT(10); highT(12); dipHigh(10);
+        lowT(12); highT(12); dipHigh(12);
         if (altWarCount('france') > 0) add(-10, '프랑스 전쟁 중(' + altWarCount('france') + '건)');
         ratioPush(P('france'), P('germany'), 0.7, 0.4, 10, '프랑스 국력 대등', '프랑스 국력 약세');
     } else if (!isKeyed && year === 1961) {
         // 베를린 위기·장벽 없는 대치: 미소 관계 완화·낮은 긴장·외교.
-        lowT(16); highT(16); dipHigh(12);
+        lowT(18); highT(18); dipHigh(14);
         relPush('usa', 'russia', 0, -35, 14, '미소 관계 완화', '미소 대립');
         if (state.nationId === 'germany') stab('germany', 10);
         if (altOutcome(1958)) add(6, '프랑스 의회 공화정(1958)');
     } else if (!isKeyed && year === 1962) {
         // 쿠바 미사일 위기(핵전쟁의 문턱): 높은 긴장·미소 적대·핵 과잉이면 위기가 극단으로 치닫는다.
-        if (T >= 60) add(22 * (T - 60) / 40 + 5, '긴장도 높음(' + T + ')');
-        else if (T <= 40) add(-(18 * (40 - T) / 40 + 4), '긴장도 낮음(' + T + ')');
+        if (T >= 75) add(18 * (T - 75) / 25 + 5, '긴장도 높음(' + T + ')');
+        else if (T >= 60) add(5, '긴장도 높음(' + T + ')');
+        else if (T <= 20) add(-(18 * (20 - T) / 20 + 5), '긴장도 낮음(' + T + ')');
+        else if (T <= 40) add(-4, '긴장도 낮음(' + T + ')');
         const usr62 = altRel('usa', 'russia');
-        if (usr62 <= -35) add(16, '미소 적대' + '(' + Math.round(usr62) + ')');
-        else if (usr62 >= 10) add(-16, '미소 우호' + '(+' + Math.round(usr62) + ')');
+        if (usr62 <= -55) add(Math.min(1.15, -usr62 / 55) * 16, '미소 적대' + '(' + Math.round(usr62) + ')');
+        else if (usr62 <= -35) add(5, '미소 적대' + '(' + Math.round(usr62) + ')');
+        else if (usr62 >= 30) add(-16, '미소 우호' + '(+' + Math.round(usr62) + ')');
+        else if (usr62 >= 10) add(-5, '미소 우호' + '(+' + Math.round(usr62) + ')');
         const un = nationNukes('usa') + nationNukes('russia');
-        if (un >= 6) add(10, '미소 핵전력 과잉(' + un + '기)');
+        if (un >= 6) add(Math.min(1.15, un / 6) * 8, '미소 핵전력 과잉(' + un + '기)');
         const ws = Math.round(state.warSupport === undefined ? 50 : state.warSupport);
-        if (ws >= 70) add(10, '전쟁 지지도 높음(' + ws + '%)');
+        if (ws >= 75) add(Math.min(1.1, ws / 75) * 10, '전쟁 지지도 높음(' + ws + '%)');
+        else if (ws >= 60) add(3, '전쟁 지지도 높음(' + ws + '%)');
     } else if (!isKeyed && year === 1964) {
         // 일본 성장의 정체: 일본 산업 약세·긴장.
         const ji = Math.round(altStat('japan', 'ind'));
-        if (ji <= 35) add(14, '일본 산업 약세(' + ji + ')'); else if (ji >= 70) add(-12, '일본 산업 호황(' + ji + ')');
-        highT(8);
+        if (ji <= 25) add(14, '일본 산업 약세(' + ji + ')');
+        else if (ji <= 40) add(5, '일본 산업 약세(' + ji + ')');
+        else if (ji >= 80) add(-12, '일본 산업 호황(' + ji + ')');
+        highT(10);
         if (state.nationId !== 'japan' && (state.tradePartners || []).includes('japan')) add(6, '대일 교역국');
     } else if (!isKeyed && year === 1969) {
         // 우주 경쟁의 다른 승자: 본국 기술·산업력.
-        if ((state.stats.ind || 0) >= 45) add(16, '본국 산업·기술력 우수(' + Math.round(state.stats.ind) + ')');
+        if ((state.stats.ind || 0) >= 75) add(Math.min(1.15, (state.stats.ind || 0) / 75) * 16, '본국 산업·기술력 우수(' + Math.round(state.stats.ind) + ')');
+        else if ((state.stats.ind || 0) >= 55) add(5, '본국 산업·기술력 우수(' + Math.round(state.stats.ind) + ')');
         else if ((state.stats.ind || 0) <= 32) add(-10, '본국 산업·기술력 부족(' + Math.round(state.stats.ind) + ')');
-        if (altOutcome(1964)) add(10, '일본 성장 정체(1964)');
+        if (altOutcome(1964)) add(8, '일본 성장 정체(1964)');
         if (state.nationId === 'usa' || state.nationId === 'russia') add(-8, '미소 우주 경쟁 당사국');
-        lowT(8);
+        lowT(10);
     } else if (!isKeyed && year === 1978) {
         // 중국 폐쇄 노선 유지: 대외 개방 미흡·교역망 부족·안정.
         if (state.nationId === 'china') {
             const d = Math.round(state.stats.dip || 0);
-            if (d <= 25) add(14, '대외 개방 미흡(외교 ' + d + ')'); else if (d >= 45) add(-12, '대외 개방 기조(외교 ' + d + ')');
+            if (d <= 15) add(14, '대외 개방 미흡(외교 ' + d + ')'); else if (d <= 30) add(5, '대외 개방 미흡(외교 ' + d + ')'); else if (d >= 65) add(-12, '대외 개방 기조(외교 ' + d + ')');
             if (state.ideology === 'communist') add(10, '본국 공산 체제(폐쇄 노선)');
             const tp = (state.tradePartners || []).length;
-            if (tp <= 1) add(10, '교역국 부족(' + tp + ')'); else if (tp >= 5) add(-10, '교역망 확대(' + tp + ')');
+            if (tp <= 1) add(6, '교역국 부족(' + tp + ')'); else if (tp >= 8) add(-10, '교역망 확대(' + tp + ')');
             stab('china', 10);
         } else {
             const ci = altStat('china', 'ind');
-            if (ci && ci <= 30) add(12, '중국 산업 약세(' + Math.round(ci) + ')'); else if (ci >= 55) add(-10, '중국 산업 성장(' + Math.round(ci) + ')');
+            if (ci && ci <= 25) add(12, '중국 산업 약세(' + Math.round(ci) + ')'); else if (ci >= 60) add(-10, '중국 산업 성장(' + Math.round(ci) + ')');
         }
-        highT(8);
+        highT(10);
     } else if (!isKeyed && year === 1985) {
         // 소련 강경 노선 유지: 소련-미국 전력 대등·높은 긴장·소련 안정.
         ratioPush(P('russia'), P('usa'), 0.8, 0.5, 16, '소련-미국 전력 대등', '소련 전력 열세');
-        if (altOutcome(1978)) add(10, '중국 폐쇄 노선(1978)');
-        if (T >= 55) add(10, '긴장도 높음(' + T + ')'); else if (T <= 30) add(-8, '긴장도 낮음(' + T + ')');
-        if (state.nationId === 'russia') stab('russia', 12);
+        if (altOutcome(1978)) add(8, '중국 폐쇄 노선(1978)');
+        if (T >= 75) add(12, '긴장도 높음(' + T + ')'); else if (T >= 55) add(4, '긴장도 높음(' + T + ')'); else if (T <= 20) add(-8, '긴장도 낮음(' + T + ')');
+        if (state.nationId === 'russia') stab('russia', 14);
         const ri85 = altStat('russia', 'ind'), ui85 = altStat('usa', 'ind');
-        if (ri85 && ui85 && ri85 <= ui85 * 0.55) add(-10, '소련 경제 침체(' + Math.round(ri85) + ')');
+        if (ri85 && ui85 && ri85 <= ui85 * 0.45) add(-10, '소련 경제 침체(' + Math.round(ri85) + ')');
     } else if (!isKeyed && year === 1987) {
         // 한국 민주화의 지연: 권위 체제 안정·낮은 민주화 여론·긴장.
         if (state.nationId === 'korea') {
             stab('korea', 14);
             const dem = Math.round((state.popularity && state.popularity.democratic) || 0);
-            if (dem >= 45) add(-14, '민주화 여론 높음(' + dem + '%)'); else if (dem <= 25) add(10, '민주화 여론 낮음(' + dem + '%)');
+            if (dem >= 45) add(-14, '민주화 여론 높음(' + dem + '%)'); else if (dem <= 15) add(10, '민주화 여론 낮음(' + dem + '%)');
         }
-        if (T >= 55) add(10 * (T - 55) / 45 + 3, '긴장도 높음(' + T + ')'); else if (T <= 35) add(-(10 * (35 - T) / 35 + 2), '긴장도 낮음(' + T + ')');
-        dipLow(8);
+        if (T >= 75) add(10 * (T - 75) / 25 + 4, '긴장도 높음(' + T + ')'); else if (T >= 55) add(4, '긴장도 높음(' + T + ')'); else if (T <= 20) add(-(10 * (20 - T) / 20 + 2), '긴장도 낮음(' + T + ')');
+        dipLow(10);
         const ki = altStat('korea', 'ind');
-        if (state.nationId !== 'korea' && ki >= 60) add(-8, '한국 경제 성장(' + Math.round(ki) + ')');
+        if (state.nationId !== 'korea' && ki >= 70) add(-8, '한국 경제 성장(' + Math.round(ki) + ')');
     } else if (!isKeyed && year === 1990) {
         // 독일 분단 존속: 소련 강경·소련 세력 유지·높은 긴장.
-        if (altOutcome(1985)) add(20, '소련 강경 노선(1985)');
+        if (altOutcome(1985)) add(16, '소련 강경 노선(1985)');
         ratioPush(P('russia'), P('usa'), 0.7, 0.4, 16, '소련 세력 유지', '소련 세력 약화');
-        highT(10); lowT(10); dipLow(10);
+        highT(14); lowT(10); dipLow(10);
         if (state.nationId === 'germany') add(-10, '본국 통일 열망');
     } else if (!isKeyed && year === 1991) {
         // 소련 존속·냉전 연장: 소련 전력 유지·공산 체제·낮은 전쟁 피로.
-        if (altOutcome(1985)) add(20, '소련 강경 노선(1985)');
+        if (altOutcome(1985)) add(16, '소련 강경 노선(1985)');
         ratioPush(P('russia'), P('usa'), 0.7, 0.4, 18, '소련 전력 유지', '소련 전력 붕괴');
         if (state.nationId === 'russia') stab('russia', 14);
-        if (T >= 60) add(-10, '긴장도 높음(' + T + ')'); else if (T <= 30) add(8, '긴장도 낮음(' + T + ')');
+        if (T >= 60) add(-10, '긴장도 높음(' + T + ')'); else if (T <= 20) add(8, '긴장도 낮음(' + T + ')');
         if (state.ideology === 'communist') add(10, '본국 공산 체제(소련 유지)');
         if (altWarCount('russia') > 0) add(-12, '소련 전쟁 중(전쟁 피로)');
     } else if (!isKeyed && year === 1997) {
         // 아시아 위기 회피: 국고·외교 공조·경제 호황·낮은 긴장.
         const tr = Math.round(state.treasury || 0);
-        if (tr >= 250) add(14, '국고 여유(' + tr + ')'); else if (tr <= 0) add(-12, '국고 적자(' + tr + ')');
-        dipHigh(14); econ(12); lowT(10);
+        if (tr >= 500) add(Math.min(1.15, tr / 500) * 12, '국고 여유(' + tr + ')'); else if (tr >= 250) add(4, '국고 여유(' + tr + ')'); else if (tr <= 0) add(-12, '국고 적자(' + tr + ')');
+        dipHigh(14); econ(14); lowT(12);
         if (altOutcome(1991)) add(8, '소련 존속(1991)');
     } else if (!isKeyed && (year === 2000 || year === 2018)) {
         // 남북 정상회담의 통일 돌파구: 남북 우호·낮은 긴장·외교.
-        lowT(14); highT(14); dipHigh(12);
+        lowT(16); highT(16); dipHigh(14);
         relPush('korea', 'north_korea', 0, -40, 16, '남북 우호', '남북 적대');
-        relPush('usa', 'russia', 10, -40, 8, '미소 우호', '미소 대립');
-        if (state.nationId === 'korea' || state.nationId === 'north_korea') stab(state.nationId, 10);
+        relPush('usa', 'russia', 10, -40, 10, '미소 우호', '미소 대립');
+        if (state.nationId === 'korea' || state.nationId === 'north_korea') stab(state.nationId, 12);
     } else if (!isKeyed && year === 2016) {
         // 영국, 유럽연합 잔류: 영국 국력·낮은 긴장·외교.
         ratioPush(P('uk'), P('germany'), 0.9, 0.5, 12, '영국 국력 우세', '영국 국력 약세');
-        lowT(12); highT(10); dipHigh(12);
+        lowT(12); highT(12); dipHigh(12);
         if (state.nationId === 'uk' || (state.tradePartners || []).includes('uk')) add(6, '대영 교역·동맹');
-        relPush('uk', 'germany', 20, -20, 10, '영독 우호', '영독 갈등');
+        relPush('uk', 'germany', 20, -20, 12, '영독 우호', '영독 갈등');
         if (state.nationId === 'uk') stab('uk', 12);
     }
     const sorted = [...items].sort((a, b) => Math.abs(b.pts) - Math.abs(a.pts));
@@ -6457,21 +6503,26 @@ function altRollHistory(ev) {
     const sc = computeAltHistoryScore(ev);
     return { ok: Math.random() < sc.chance, sc, pct: sc.pct, label: sc.label, basis: altBasisLine(sc) };
 }
-// 1949년 독일 분단/통일 판정도 같은 조건 엔진을 쓴다(통일 = 대체역사 쪽).
+// 1949년 독일 분단/통일 판정도 같은 조건 엔진을 쓴다(통일 = 대체역사 쪽). 문턱은 같은 철학으로 강화.
 function computeGermanyDivisionScore() {
     const T = Math.max(0, Math.min(100, Math.round(state.tension || 0)));
     const items = [];
     let delta = 0;
     const add = (pts, label) => { pts = Math.round(pts); if (!pts) return; delta += pts; if (label) items.push({ pts, label }); };
-    if (state.wwiiHappened === false || altOutcome(1939)) add(26, '세계대전 회피·연기');
-    if (altOutcome(1933)) add(18, '독일 공화정 존속(1933)');
+    if (state.wwiiHappened === false || altOutcome(1939)) add(24, '세계대전 회피·연기');
+    if (altOutcome(1933)) add(16, '독일 공화정 존속(1933)');
     if (altOutcome(1945)) add(8, '다극 체제(1945)');
     const usr = altRel('usa', 'russia');
-    if (usr >= 10) add(Math.min(1.2, usr / 40) * 14, '미소 우호(+' + Math.round(usr) + ')');
-    else if (usr <= -30) add(-Math.min(1.4, -usr / 50) * 14, '미소 대립(' + Math.round(usr) + ')');
-    if (T <= 40) add(12 * (40 - T) / 40 + 3, '긴장도 낮음(' + T + ')');
-    else if (T >= 60) add(-(12 * (T - 60) / 40 + 3), '긴장도 높음(' + T + ')');
-    if ((state.stats.dip || 0) >= 40) add(-10, '외교력 높음(' + Math.round(state.stats.dip) + ')');
+    if (usr >= 55) add(Math.min(1.15, usr / 55) * 14, '미소 우호(+' + Math.round(usr) + ')');
+    else if (usr >= 25) add(4, '미소 우호(+' + Math.round(usr) + ')');
+    else if (usr <= -45) add(-Math.min(1.3, -usr / 55) * 14, '미소 대립(' + Math.round(usr) + ')');
+    else if (usr <= -20) add(-4, '미소 대립(' + Math.round(usr) + ')');
+    if (T <= 20) add(12 * (0.55 + 0.45 * (20 - T) / 20), '긴장도 낮음(' + T + ')');
+    else if (T <= 40) add(3, '긴장도 낮음(' + T + ')');
+    else add(-(12 * Math.min(1.2, (T - 40) / 40 + 0.25)), '긴장도 높음(' + T + ')');
+    const dip = Math.round(state.stats.dip || 0);
+    if (dip >= 65) add(-Math.min(1.2, (dip - 35) / 45) * 10, '외교력 높음(' + dip + ')');
+    else if (dip >= 45) add(-3, '외교력 높음(' + dip + ')');
     if (state.nationId === 'germany' && altWarCount('germany') > 0) add(-12, '독일 전쟁 중');
     const sorted = [...items].sort((a, b) => Math.abs(b.pts) - Math.abs(a.pts));
     const strong = sorted.filter(x => Math.abs(x.pts) >= 3).slice(0, 2).map(x => x.label);
