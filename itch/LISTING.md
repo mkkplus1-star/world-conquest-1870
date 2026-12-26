@@ -65,3 +65,8 @@ itch 빌드에서 바꾼 것(게임 로직·밸런스·localStorage 저장키 �
 - 바뀐 것: 대체역사 엔진 2차 조정 — 기본 30%→**12%**, 범위 5~95%→**3~85%**, 조건 문턱 상향(긴장 20 이하/75 이상, 외교 65 이상, 우호 +55 이상, 전력 1.55배, 안정 80 이상, 산업·경제 90 이상). 설명·태그라인·커버·게임 규칙 나머지는 변경 없음(40개국 그대로).
 - 업로드: 12:26 PM Success, **334kb** (`world-war-superpower-1870-itch.zip` 341,831B), `This file will be played in the browser` 체크, Save `Saved` 확인.
 - 라이브 확인(2026-12-26 12:30 KST): 공개 페이지 `Run game` → iframe `https://html-classic.itch.zone/html/21945589/index.html?v=1798255609`(1,259,254B)에서 `base: 12, min: 3, max: 85` · `Math.max(hi, 55)` · `strong.includes(x.label)` 검출(`work/wc-alt-1226-rebalance/itch_live_index.html`).
+
+## 2026-12-26 종전 후 외교 탭 '전쟁 중' 잔존·지연 수정 빌드 갱신 (완료)
+- 새 zip `world-war-superpower-1870-itch.zip` (343,199 B) 업로드 → `This file will be played in the browser` 체크 → Save (`Saved` 확인). 업로드 12:53 PM, Success **335kb**.
+- 바뀐 것: 종전(평화협정·항복 합병·종전 이벤트·월 틱 자동 종전) 직후 `syncWarFlags()`로 실제 `wars`·`aiWars` 기준 `state.inWar` 재계산·유령 전쟁 정리, 외교 탭 전쟁 배너·국가 칩·상단 배지·지도 화살표를 같은 프레임에 갱신. `updateUI()`가 전쟁 편성 서명 변경 시 외교 탭을 다시 그리고, 탭을 열 때마다 최신 상태로 재렌더. 다른 나라끼리의 전쟁은 `Wars between other nations` 접기 · `At war with others` 칩으로 분리. 설명·태그라인·커버는 변경 없음(40개국 그대로).
+- 라이브 확인(2026-12-26 12:54 KST): 공개 페이지 `Run game` → iframe `https://html-classic.itch.zone/html/21946432/index.html?v=1798257264`(1,262,720B)에서 `function syncWarFlags` 1회 · `At war with others` · `Wars between other nations` · `Your nation is not at war with anyone` 검출(`work/wc-dip-war-1226/itch_live_index.html`).
