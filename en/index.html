@@ -6480,7 +6480,8 @@ function computeAltHistoryScore(ev) {
         if (state.nationId === 'uk') stab('uk', 12);
     }
     const sorted = [...items].sort((a, b) => Math.abs(b.pts) - Math.abs(a.pts));
-    const strong = sorted.filter(x => Math.abs(x.pts) >= 3).slice(0, 2).map(x => x.label);
+    const strong = [];
+    for (const x of sorted) { if (Math.abs(x.pts) >= 3 && !strong.includes(x.label)) { strong.push(x.label); if (strong.length >= 2) break; } }
     const label = strong.length ? strong.join(' · ') : (sorted.length ? sorted[0].label : 'default conditions');
     const pct = altClampPct(ALT_SCORE.base + delta);
     return { year, pct, chance: pct / 100, delta: Math.round(delta), reasons: sorted.map(x => x.label), label };
@@ -6511,7 +6512,8 @@ function computeGermanyDivisionScore() {
     else if (dip >= 45) add(-3, 'Diplomacy strong (' + dip + ')');
     if (state.nationId === 'germany' && altWarCount('germany') > 0) add(-12, 'Germany at war');
     const sorted = [...items].sort((a, b) => Math.abs(b.pts) - Math.abs(a.pts));
-    const strong = sorted.filter(x => Math.abs(x.pts) >= 3).slice(0, 2).map(x => x.label);
+    const strong = [];
+    for (const x of sorted) { if (Math.abs(x.pts) >= 3 && !strong.includes(x.label)) { strong.push(x.label); if (strong.length >= 2) break; } }
     const pct = altClampPct(ALT_SCORE.base + delta);
     return { pct, chance: pct / 100, delta: Math.round(delta), reasons: sorted.map(x => x.label), label: strong.length ? strong.join(' · ') : (sorted.length ? sorted[0].label : 'default conditions') };
 }
