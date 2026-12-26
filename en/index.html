@@ -756,6 +756,7 @@ details.mini>summary{min-height:40px;display:flex;align-items:center;cursor:poin
             </div>
             <h3 id="event-title" class="font-serif-kr text-xl font-bold text-white">Event Title</h3>
             <p id="event-desc" class="text-sm text-slate-300 leading-relaxed whitespace-pre-line">Event description</p>
+            <p id="event-basis" class="hidden text-[11px] text-sky-300 font-bold leading-snug"></p>
             <div id="event-choices" class="space-y-2 pt-2"></div>
             <p id="event-hint" class="text-[11px] text-amber-300/90 font-bold"></p>
         </div>
@@ -1282,7 +1283,7 @@ const state = {
     timer: null,
     policy: { tax: 25, military: 25, welfare: 20, research: 25 }, policyLocked: true, draftPolicy: null,
     relations: {}, tradePartners: [], nukes: 0, researchPts: 0,
-    world: {}, wars: [], aiWars: [], territories: [], sanctions: 0, isolation: 0, eventWar: false, colonized: false, provisionalGov: false, independenceDrive: 0, koreaAnnexationAvoided: false, wwiHappened: null, wwiiHappened: null, eventStats: { historical: 0, alt: 0, replaced: 0 }, koreaDivided: false, koreaUnifiedBy: null, koreanWarHappened: null, heldCities: [], resultPopups: true, pendingProjects: [], policyTransition: null, figureEventsDone: [], aiTruces: {}, provisionalSupportBoosts: [], provisionalActionCooldowns: {}, altOutcomes: {}, bankruptcyCooldown: 0, creditPenaltyMonths: 0, koreaLiberated1919: false, debtAutoPolicy: null, debtRestructureCooldown: 0, postWarFactionPromptCooldown: 0, factionWasAtWar: false, koreaSeparatism: 0, chronicle: [], falloutZones: [], nuclearStrikes: 0, supportCooldowns: {}, espionageCooldown: 0, relationCooldowns: {}, transitionsDone: {}, regimes: {}, warSupportPledges: [], chinaDivided: false, china1949Outcome: null, ussrOutcome: null, naziOutcome: null, germanyDivisionOutcome: null, factionWarParticipation: null, recentAnnex: [], interventionCooldown: 0
+    world: {}, wars: [], aiWars: [], territories: [], sanctions: 0, isolation: 0, eventWar: false, colonized: false, provisionalGov: false, independenceDrive: 0, koreaAnnexationAvoided: false, wwiHappened: null, wwiiHappened: null, eventStats: { historical: 0, alt: 0, replaced: 0 }, koreaDivided: false, koreaUnifiedBy: null, koreanWarHappened: null, heldCities: [], resultPopups: true, pendingProjects: [], policyTransition: null, figureEventsDone: [], aiTruces: {}, provisionalSupportBoosts: [], provisionalActionCooldowns: {}, altOutcomes: {}, bankruptcyCooldown: 0, creditPenaltyMonths: 0, koreaLiberated1919: false, debtAutoPolicy: null, debtRestructureCooldown: 0, postWarFactionPromptCooldown: 0, factionWasAtWar: false, koreaSeparatism: 0, chronicle: [], falloutZones: [], nuclearStrikes: 0, supportCooldowns: {}, espionageCooldown: 0, relationCooldowns: {}, transitionsDone: {}, regimes: {}, warSupportPledges: [], chinaDivided: false, china1949Outcome: null, ussrOutcome: null, naziOutcome: null, germanyDivisionOutcome: null, factionWarParticipation: null, recentAnnex: [], interventionCooldown: 0, altBasis: {}, germanyDivisionBasis: null
 };
 
 // 한글 받침 판별 조사 헬퍼 — 국명·엔딩·연대기·전쟁 로그에서 어색한 괄호 조사 대신 자연스러운 조사를 붙인다.
@@ -2099,7 +2100,7 @@ function startGame() {
     UPGRADES.forEach(u => u.count = 0);
     state.policy = { tax: 25, military: 25, welfare: 20, research: 25 }; state.policyLocked = true; state.draftPolicy = null;
     state.relations = {}; state.tradePartners = []; state.nukes = historicalNukesAt(n.id, sc.year); state.researchPts = 0;
-    state.wars = []; state.aiWars = []; state.territories = []; state.sanctions = 0; state.isolation = 0; state.eventWar = false; state.colonized = false; state.provisionalGov = false; state.independenceDrive = 0; state.koreaAnnexationAvoided = false; state.wwiHappened = sc.year >= 1914 ? true : null; state.wwiiHappened = sc.year >= 1945 ? true : null; state.eventStats = { historical: 0, alt: 0, replaced: 0 }; state.koreaDivided = sc.year >= 1945; state.koreaUnifiedBy = null; state.koreanWarHappened = sc.year > 1953 ? true : null; state.heldCities = []; state.pendingProjects = []; state.focusCounts = {}; state.partitionShares = {}; state.dividedStates = {}; state.postwarPairBroken = {}; state.postwarPairAttempts = {}; state.bilateralPairs = []; state.bilateralAllies = []; state.bilateralNetworkSeeded = false; state.postwarBilateralSeeded = false; state.policyTransition = null; state.figureEventsDone = []; state.aiTruces = {}; state.provisionalSupportBoosts = []; state.provisionalActionCooldowns = {}; state.altOutcomes = {}; state.bankruptcyCooldown = 0; state.creditPenaltyMonths = 0; state.koreaLiberated1919 = false; state.debtAutoPolicy = null; state.debtRestructureCooldown = 0; state.postWarFactionPromptCooldown = 0; state.factionWasAtWar = false; state.koreaSeparatism = 0; state.chronicle = []; state.falloutZones = []; state.nuclearStrikes = 0; state.supportCooldowns = {}; state.espionageCooldown = 0; state.relationCooldowns = {}; state.transitionsDone = {}; state.regimes = {}; state.warSupportPledges = []; state.china1949Outcome = null; state.ussrOutcome = null; state.naziOutcome = null; state.germanyDivisionOutcome = null; state.factionWarParticipation = null; state.recentAnnex = []; state.interventionCooldown = 0; seedScenarioState(sc.year);
+    state.wars = []; state.aiWars = []; state.territories = []; state.sanctions = 0; state.isolation = 0; state.eventWar = false; state.colonized = false; state.provisionalGov = false; state.independenceDrive = 0; state.koreaAnnexationAvoided = false; state.wwiHappened = sc.year >= 1914 ? true : null; state.wwiiHappened = sc.year >= 1945 ? true : null; state.eventStats = { historical: 0, alt: 0, replaced: 0 }; state.koreaDivided = sc.year >= 1945; state.koreaUnifiedBy = null; state.koreanWarHappened = sc.year > 1953 ? true : null; state.heldCities = []; state.pendingProjects = []; state.focusCounts = {}; state.partitionShares = {}; state.dividedStates = {}; state.postwarPairBroken = {}; state.postwarPairAttempts = {}; state.bilateralPairs = []; state.bilateralAllies = []; state.bilateralNetworkSeeded = false; state.postwarBilateralSeeded = false; state.policyTransition = null; state.figureEventsDone = []; state.aiTruces = {}; state.provisionalSupportBoosts = []; state.provisionalActionCooldowns = {}; state.altOutcomes = {}; state.bankruptcyCooldown = 0; state.creditPenaltyMonths = 0; state.koreaLiberated1919 = false; state.debtAutoPolicy = null; state.debtRestructureCooldown = 0; state.postWarFactionPromptCooldown = 0; state.factionWasAtWar = false; state.koreaSeparatism = 0; state.chronicle = []; state.falloutZones = []; state.nuclearStrikes = 0; state.supportCooldowns = {}; state.espionageCooldown = 0; state.relationCooldowns = {}; state.transitionsDone = {}; state.regimes = {}; state.warSupportPledges = []; state.china1949Outcome = null; state.ussrOutcome = null; state.naziOutcome = null; state.germanyDivisionOutcome = null; state.factionWarParticipation = null; state.recentAnnex = []; state.interventionCooldown = 0; state.altBasis = {}; state.germanyDivisionBasis = null; seedScenarioState(sc.year);
     initWorld(m);
     applyInitialDependencies();
     NATIONS.forEach(o => { if (o.id !== n.id && state.world[o.id]) state.relations[o.id] = historicalIdeologyAt(o.id, sc.year) === state.ideology ? 25 : -5; });
@@ -3231,10 +3232,12 @@ function handleKoreaEvents(ev) {
     if (ev.year === 1945) {
         if (state.nationId === 'korea' && state.colonized) {
             state.eventStats.historical++;
-            if (Math.random() < 0.3) {
+            const _r1945k = altRollHistory(1945);
+            if (_r1945k.ok) {
                 state.koreaDivided = false; state.koreaUnifiedBy = 'korea';
+                announceAltBasis(1945, 'Liberation · The Provisional Government Returns and a Unified Joseon Begins', _r1945k);
                 showModal('Alternate History Event','August 1945','Liberation · The Provisional Government Returns and a Unified Joseon Begins','Japan\'s defeat brings liberation. The Provisional Government of the Republic of Korea returns home, and unlike history a unified Joseon begins with no 38th-parallel division.',[
-                    { text:'Bring the Provisional Government home and rebuild a unified state', action:()=>{ const drive=state.independenceDrive||0; clearProvisionalGov(); state.koreaDivided=false; state.koreaUnifiedBy='korea'; state.nation={...state.nation,name:'Unified Korea'}; state.stability=Math.min(100,state.stability+18+drive*0.08); state.civ+=2; state.stats.ind+=5+Math.floor(drive/25); state.stats.army+=Math.floor(drive/20); addLog('[Liberation · Unification] The Provisional Government returns and a unified Joseon without division begins.','emerald'); renderMap(); return ['Liberation','Unification']; } }]);
+                    { text:'Bring the Provisional Government home and rebuild a unified state', action:()=>{ const drive=state.independenceDrive||0; clearProvisionalGov(); state.koreaDivided=false; state.koreaUnifiedBy='korea'; state.nation={...state.nation,name:'Unified Korea'}; state.stability=Math.min(100,state.stability+18+drive*0.08); state.civ+=2; state.stats.ind+=5+Math.floor(drive/25); state.stats.army+=Math.floor(drive/20); addLog('[Liberation · Unification] The Provisional Government returns and a unified Joseon without division begins.','emerald'); renderMap(); return ['Liberation','Unification']; } }], { basis: _r1945k.basis });
             } else {
                 spawnNorthKorea(); state.relations.north_korea = -60;
                 showModal('World History Event','August 1945','Liberation · The Provisional Government Returns and the 38th-Parallel Division','Japan\'s defeat brings liberation and the Provisional Government returns home. But US and Soviet forces advance to the 38th parallel, and Korea begins to split. The founding of the Republic of Korea in 1948 follows.',[
@@ -3257,11 +3260,13 @@ function handleKoreaEvents(ev) {
         if (isKoreaJapaneseColony() && state.nationId !== 'japan') {
             state.eventStats.historical++;
             const drive = (koreaW && koreaW.independenceDrive) || 45;
-            if (Math.random() < 0.3) {
+            const _r1945c = altRollHistory(1945);
+            if (_r1945c.ok) {
                 state.eventStats.alt++; state.eventStats.historical--;
+                announceAltBasis(1945, 'Liberation · The Provisional Government Returns and a Unified Joseon', _r1945c);
                 showModal('Alternate History Event','August 1945','Liberation · The Provisional Government Returns and a Unified Joseon','With Japan\'s defeat the Provisional Government returns home, and unlike history a unified Joseon begins with no 38th-parallel division.',[
                     { text:'Recognize unified Joseon and establish diplomatic relations', action:()=>{ clearPartitionState('korea'); koreaW.status='independent'; koreaW.owner=null; koreaW.ind+=Math.floor(drive/20); state.koreaDivided=false; state.koreaUnifiedBy='korea'; state.relations.korea=Math.min(100,(state.relations.korea||0)+25); addLog('[Liberation · Unification] The Provisional Government returns and a unified Joseon begins.','emerald'); renderDiplomacy(); renderMap(); return ['Joseon Liberated','Unification']; } },
-                    { text:'Recognize unified Joseon and reshape the East Asian security order', action:()=>{ clearPartitionState('korea'); koreaW.status='independent'; koreaW.owner=null; koreaW.ind+=Math.floor(drive/20); state.koreaDivided=false; state.koreaUnifiedBy='korea'; state.relations.korea=Math.min(100,(state.relations.korea||0)+18); state.stats.army+=4; state.stats.navy+=3; state.tension=Math.min(100,state.tension+4); addLog('[Liberation · Unification] The Provisional Government returns and a unified Joseon begins, reshaping the East Asian security order.','emerald'); renderDiplomacy(); renderMap(); return ['Joseon Liberated','Unification','Army +4']; } }]);
+                    { text:'Recognize unified Joseon and reshape the East Asian security order', action:()=>{ clearPartitionState('korea'); koreaW.status='independent'; koreaW.owner=null; koreaW.ind+=Math.floor(drive/20); state.koreaDivided=false; state.koreaUnifiedBy='korea'; state.relations.korea=Math.min(100,(state.relations.korea||0)+18); state.stats.army+=4; state.stats.navy+=3; state.tension=Math.min(100,state.tension+4); addLog('[Liberation · Unification] The Provisional Government returns and a unified Joseon begins, reshaping the East Asian security order.','emerald'); renderDiplomacy(); renderMap(); return ['Joseon Liberated','Unification','Army +4']; } }], { basis: _r1945c.basis });
             } else {
                 showModal('World History Event','August 1945','Liberation · The Provisional Government Returns and the 38th-Parallel Division','With Japan\'s defeat the Provisional Government returns home, but the advance of US and Soviet forces splits Korea along the 38th parallel. Governments form in North and South in 1948.',[
                     { text:'Support the founding of the Republic of Korea', action:()=>{ clearPartitionState('korea'); koreaW.status='independent'; koreaW.owner=null; koreaW.ind+=Math.floor(drive/25); spawnNorthKorea(); state.relations.korea=Math.min(100,(state.relations.korea||0)+25); state.relations.north_korea=Math.max(-100,(state.relations.north_korea||0)-25); addLog('[Liberation · Division] The Provisional Government returns, but the 38th-parallel division begins.','amber'); renderDiplomacy(); renderMap(); return ['Joseon Liberated','38th-Parallel Division']; } },
@@ -3275,12 +3280,16 @@ function handleKoreaEvents(ev) {
         if (state.nationId === 'korea') {
             const jp = japan && japan.status === 'independent' ? powerOf(japan, japan.nukes) : 0;
             const strongEnough = !jp || playerPower() >= jp * 0.85;
-            if (strongEnough || Math.random() < 0.3) {
+            const _r1910 = strongEnough ? null : altRollHistory(1910);
+            if (strongEnough || _r1910.ok) {
                 state.eventStats.alt++;
                 markKoreaAnnexationAvoided();
+                const _roll1910 = strongEnough ? { pct: 100, label: 'National power at least 85% of Japan (' + Math.round(jp ? playerPower() / jp * 100 : 100) + '%)' } : _r1910;
+                if (!_roll1910.basis) _roll1910.basis = altBasisLine(_roll1910);
+                announceAltBasis(1910, 'Annexation Avoided · Korean Empire Survives', _roll1910);
                 showModal('Alternate History Event','1910','Annexation Avoided · Korean Empire Survives',
                     strongEnough ? 'National strength strong enough to deter Japanese aggression foils the annexation attempt. The Korean Empire keeps its independence.' : 'Unlike history, diplomatic offensives and resistance defeat annexation. The Korean Empire keeps its independence.',
-                    ALT_EVENTS[1910].choices);
+                    ALT_EVENTS[1910].choices, { basis: _roll1910.basis });
             } else {
                 state.eventStats.historical++;
                 showModal('World History Event','1910','Japan-Korea Annexation · Crisis of Losing Sovereignty',
@@ -3295,9 +3304,10 @@ function handleKoreaEvents(ev) {
         }
         if (state.nationId === 'japan') {
             if (!koreaW || koreaW.status !== 'independent') { state.eventStats.replaced++; addLog('[Alternate History] Joseon is already under a changed order, so the annexation never happens.','sky'); return true; }
-            if (Math.random() < 0.3) { state.eventStats.alt++; showModal('Alternate History Event','1910','Annexation of Joseon Defeated','Unlike history, Joseon\'s resistance and great-power checks defeat the annexation.',[
+            const _rJ1910 = altRollHistory(1910);
+            if (_rJ1910.ok) { state.eventStats.alt++; announceAltBasis(1910, 'Annexation of Joseon Defeated', _rJ1910); showModal('Alternate History Event','1910','Annexation of Joseon Defeated','Unlike history, Joseon\'s resistance and great-power checks defeat the annexation.',[
                 { text: 'Maintain influence through diplomacy', eff:{dip:5,tension:-4} },
-                { text: 'Build more arms and aim for what comes next', eff:{army:5,navy:3,warSupport:8,tension:6} }]); return true; }
+                { text: 'Build more arms and aim for what comes next', eff:{army:5,navy:3,warSupport:8,tension:6} }], { basis: _rJ1910.basis }); return true; }
             state.eventStats.historical++;
             showModal('World History Event','1910','Japan-Korea Annexation','An opportunity to annex the Korean Empire. What will you do?',[
                 { text:'Annex it fully (sanctions and resistance follow)', action:()=>{ clearPartitionState('korea'); koreaW.status='annexed'; koreaW.owner='player'; const g=absorb('korea',0.7,'annexed'); state.sanctions=Math.max(state.sanctions,36); state.tension=Math.min(100,state.tension+18); koreaW.independenceDrive=30; addLog('[Japan-Korea Annexation] You annex the Korean Empire and make it Japanese-ruled Korea. The Provisional Government\'s independence movement and sanctions follow.','rose'); renderDiplomacy(); return [`Industry +${g.ind}`]; } },
@@ -3313,11 +3323,13 @@ function handleKoreaEvents(ev) {
                 { text:'Exploit the power vacuum to expand influence', eff:{army:3,navy:3,tension:4} }]);
             return true;
         }
-        if (Math.random() < 0.3) {
+        const _rO1910 = altRollHistory(1910);
+        if (_rO1910.ok) {
             state.eventStats.alt++; state.koreaAnnexationAvoided = true;
+            announceAltBasis(1910, 'Annexation Avoided · Korean Empire Survives', _rO1910);
             showModal('Alternate History Event','1910','Annexation Avoided · Korean Empire Survives','Unlike history, the Korean Empire avoids annexation through diplomacy and resistance and keeps its independence.',[
                 { text:'Expand diplomatic and trade ties with the Korean Empire', action:()=>{ state.relations.korea=Math.max(state.relations.korea||0,35); if(!state.tradePartners.includes('korea')) state.tradePartners.push('korea'); state.treasury+=100; return ['Trade Agreement Signed','Treasury +100']; } },
-                { text:'Watch for Japan\'s next move', eff:{army:3,navy:3,tension:4} }]);
+                { text:'Watch for Japan\'s next move', eff:{army:3,navy:3,tension:4} }], { basis: _rO1910.basis });
         } else {
             state.eventStats.historical++;
             showModal('World History Event','1910','Japan-Korea Annexation · Japanese-Ruled Korea and the Provisional Government','Japan annexes the Korean Empire. Korea becomes Japanese-ruled Korea, and independence activists go into exile to prepare the Provisional Government of the Republic of Korea.',[
@@ -3328,10 +3340,12 @@ function handleKoreaEvents(ev) {
         return true;
     }
     if (ev.year === 1919 && state.nationId === 'korea' && state.colonized) {
-        if (Math.random() < 0.3) {
+        const _r1919c = altRollHistory(1919);
+        if (_r1919c.ok) {
             state.eventStats.alt++;
+            announceAltBasis(1919, 'March 1st Movement: Independence Won', _r1919c);
             showModal('Alternate History Event','1919','March 1st Movement: Independence Won','Unlike history, the independence movement sways world opinion and Japan withdraws. The Provisional Government returns home to liberation!',[
-                { text:'Bring the Provisional Government home and rebuild the nation', action:()=>{ clearProvisionalGov(); state.koreaAnnexationAvoided=true; state.koreaLiberated1919=true; state.stability=Math.min(100,state.stability+20); state.pp=Math.min(999,state.pp+60); addLog('[Liberation!] Independence is regained.','emerald'); return ['Independence','Stability +20']; } }]);
+                { text:'Bring the Provisional Government home and rebuild the nation', action:()=>{ clearProvisionalGov(); state.koreaAnnexationAvoided=true; state.koreaLiberated1919=true; state.stability=Math.min(100,state.stability+20); state.pp=Math.min(999,state.pp+60); addLog('[Liberation!] Independence is regained.','emerald'); return ['Independence','Stability +20']; } }], { basis: _r1919c.basis });
         } else {
             state.eventStats.historical++;
             showModal('World History Event','1919','March 1st Independence Movement and the Founding of the Provisional Government','The mansei movement spreads nationwide, but Japanese repression is fierce. The Provisional Government of the Republic of Korea is founded in Shanghai and becomes the center of the independence movement and diplomatic recognition.',[
@@ -3344,10 +3358,12 @@ function handleKoreaEvents(ev) {
         const koreaColonized = !!(koreaW && koreaW.status !== 'independent');
         if (state.nationId === 'korea') {
             // 합방을 피한 독립 조선: 식민·독립운동 문구 없이 독립국 기준 이벤트
-            if (Math.random() < 0.3) { state.eventStats.alt++;
+            const _r1919k = altRollHistory(1919);
+            if (_r1919k.ok) { state.eventStats.alt++;
+                announceAltBasis(1919, 'National Self-Determination and Joseon\'s Standing', _r1919k);
                 showModal('Alternate History Event','1919','National Self-Determination and Joseon\'s Standing','Unlike history, independent Joseon draws attention as a symbol of national self-determination. Talks begin on joining the League of Nations.',[
                     { text:'Cement standing through international diplomacy', eff:{dip:8,stability:8,pp:40} },
-                    { text:'Focus on building national strength', eff:{ind:6,civ:2,stability:6} }]);
+                    { text:'Focus on building national strength', eff:{ind:6,civ:2,stability:6} }], { basis: _r1919k.basis });
             } else { state.eventStats.historical++;
                 showModal('World History Event','1919','National Self-Determination and the League of Nations','After the World War, national self-determination spreads and the League of Nations is founded. The diplomatic stage widens for independent Joseon.',[
                     { text:'Join the League of Nations to build diplomatic strength', eff:{dip:7,stability:6,pp:35} },
@@ -3394,12 +3410,14 @@ function handleKoreaEvents(ev) {
             return true;
         }
         if (state.nationId === 'north_korea') {
-            if (state.scenarioYear !== 1945 && Math.random() < 0.3) {
+            const _r1948n = state.scenarioYear !== 1945 ? altRollHistory(1948) : { ok: false };
+            if (_r1948n.ok) {
                 state.eventStats.alt++;
                 const chance = Math.round(peacefulUnificationChance(0.15) * 100);
+                announceAltBasis(1948, 'Unified Government Talks', _r1948n);
                 showModal('Alternate History Event','1948','Unified Government Talks','Unlike history, North and South enter talks on a unified government instead of founding separate governments.',[
                     { text:`Push for unified government talks (success chance ${chance}%)`, action:()=>attemptPeacefulUnification(0.15) },
-                    { text:'Cement the North Korean system and accept the division', action:()=>{ state.koreaDivided=true; state.nation={...state.nation,name:'Democratic People\'s Republic of Korea (North Korea)'}; state.stability=Math.min(100,state.stability+10); state.stats.army+=5; addLog('[Division] The Democratic People\'s Republic of Korea is founded.','amber'); renderMap(); return ['Founding of North Korea']; } }]);
+                    { text:'Cement the North Korean system and accept the division', action:()=>{ state.koreaDivided=true; state.nation={...state.nation,name:'Democratic People\'s Republic of Korea (North Korea)'}; state.stability=Math.min(100,state.stability+10); state.stats.army+=5; addLog('[Division] The Democratic People\'s Republic of Korea is founded.','amber'); renderMap(); return ['Founding of North Korea']; } }], { basis: _r1948n.basis });
             } else {
                 state.eventStats.historical++; state.koreaDivided = true;
                 showModal('World History Event','1948','Founding of the DPRK','The Democratic People\'s Republic of Korea is founded north of the 38th parallel, and the Republic of Korea rises in the south. The division of Korea is formalized.',[
@@ -3410,12 +3428,14 @@ function handleKoreaEvents(ev) {
         }
         if (state.nationId === 'korea') {
             const wasColonized = state.colonized;
-            if (state.scenarioYear !== 1945 && Math.random() < 0.3) {
+            const _r1948k = state.scenarioYear !== 1945 ? altRollHistory(1948) : { ok: false };
+            if (_r1948k.ok) {
                 state.eventStats.alt++;
                 state.koreaDivided = false; state.koreaUnifiedBy = 'korea';
+                announceAltBasis(1948, wasColonized ? 'The Provisional Government Returns · A Unified Government Is Founded' : 'A Unified Government Is Founded', _r1948k);
                 showModal('Alternate History Event','1948', wasColonized ? 'The Provisional Government Returns · A Unified Government Is Founded' : 'A Unified Government Is Founded',
                     'Unlike history, a unified government is founded on the Korean Peninsula instead of a division.',[
-                    { text:'Rebuild the unified state', action:()=>{ clearProvisionalGov(); if(state.world.north_korea && state.world.north_korea.status==='independent'){ state.koreaUnifiedBy=null; return unifyKorea('peaceful'); } state.stability=Math.min(100,state.stability+18); state.civ+=2; state.stats.ind+=5; state.nation={...state.nation,name:'Unified Korea'}; addLog('[Liberation · Unification] A unified government is founded.','emerald'); renderMap(); return ['Independence','Stability +18']; } }]);
+                    { text:'Rebuild the unified state', action:()=>{ clearProvisionalGov(); if(state.world.north_korea && state.world.north_korea.status==='independent'){ state.koreaUnifiedBy=null; return unifyKorea('peaceful'); } state.stability=Math.min(100,state.stability+18); state.civ+=2; state.stats.ind+=5; state.nation={...state.nation,name:'Unified Korea'}; addLog('[Liberation · Unification] A unified government is founded.','emerald'); renderMap(); return ['Independence','Stability +18']; } }], { basis: _r1948k.basis });
             } else {
                 state.eventStats.historical++;
                 spawnNorthKorea();
@@ -3435,11 +3455,13 @@ function handleKoreaEvents(ev) {
                 { text:'Exploit the power vacuum to expand influence', eff:{army:3,navy:3,tension:4} }]);
             return true;
         }
-        if (state.scenarioYear !== 1945 && Math.random() < 0.3) {
+        const _r1948o = state.scenarioYear !== 1945 ? altRollHistory(1948) : { ok: false };
+        if (_r1948o.ok) {
             state.eventStats.alt++; state.koreaDivided = false; state.koreaUnifiedBy = 'korea'; if(state.world.north_korea){ state.world.north_korea.status='annexed'; state.world.north_korea.owner='korea'; }
+            announceAltBasis(1948, 'Unified Korean Government Founded', _r1948o);
             showModal('Alternate History Event','1948','Unified Korean Government Founded','Unlike history, a unified government is founded on the Korean Peninsula instead of a division.',[
                 { text:'Establish diplomatic and trade ties with Unified Korea', action:()=>{ state.relations.korea=Math.max(state.relations.korea||0,35); if(!state.tradePartners.includes('korea')) state.tradePartners.push('korea'); state.treasury+=150; return ['Trade Agreement Signed','Treasury +150']; } },
-                { text:'Reshape the East Asian security order', eff:{army:4,navy:3,tension:4} }]);
+                { text:'Reshape the East Asian security order', eff:{army:4,navy:3,tension:4} }], { basis: _r1948o.basis });
         } else {
             state.eventStats.historical++; spawnNorthKorea();
             showModal('World History Event','1948','Korea Divided North and South','The Republic of Korea and the DPRK are founded along the 38th parallel. The Cold War frontline is drawn across Korea.',
@@ -3474,18 +3496,20 @@ function handleKoreaEvents(ev) {
                     { text:'Maintain security posture', eff:{army:4,navy:3,tension:2} }]);
             return true;
         }
-        if (Math.random() < 0.3) {
+        const _r1950 = altRollHistory(1950);
+        if (_r1950.ok) {
             state.eventStats.alt++; state.koreanWarHappened = false;
+            announceAltBasis(1950, counter1950 ? 'Unification War Averted · Unification Talks' : 'Korean Crisis: War Averted', _r1950);
             if (counter1950) {
                 const chance = Math.round(peacefulUnificationChance(0.18) * 100);
                 showModal('Alternate History Event','June 1950','Unification War Averted · Unification Talks',
                     'Unlike history, no full-scale war breaks out, and North and South enter unification talks. A chance to unify through negotiation instead of war.',[
                     { text:`Pursue peaceful unification talks (success chance ${chance}%)`, action:()=>attemptPeacefulUnification(0.18) },
-                    { text:'Use the averted war to build the economy and armaments', eff:{civ:2,ind:6,army:4,tension:-8} }]);
+                    { text:'Use the averted war to build the economy and armaments', eff:{civ:2,ind:6,army:4,tension:-8} }], { basis: _r1950.basis });
             } else {
                 showModal('Alternate History Event','June 1950','Korean Crisis: War Averted','Unlike history, no full-scale war breaks out on the Korean Peninsula. Tension remains, but peace holds.',[
                     { text:'Focus on economic growth', eff:{civ:3,ind:8,treasury:250,tension:-8} },
-                    { text:'Solidify bilateral alliances', eff:{army:5,dip:5,tension:4,faction:'contextual'} }]);
+                    { text:'Solidify bilateral alliances', eff:{army:5,dip:5,tension:4,faction:'contextual'} }], { basis: _r1950.basis });
             }
             return true;
         }
@@ -3541,8 +3565,9 @@ function handleKoreaEvents(ev) {
                 { text:'Review the East Asian security order', eff:{army:4,navy:3,tension:4} }]);
             return true;
         }
-        const alt = Math.random() < 0.3;
-        if (alt) state.eventStats.alt++; else state.eventStats.historical++;
+        const _rSummit = altRollHistory(ev.year);
+        const alt = _rSummit.ok;
+        if (alt) { state.eventStats.alt++; announceAltBasis(ev.year, 'Inter-Korean Summit · Breakthrough for Unification', _rSummit); } else state.eventStats.historical++;
         if (counter) {
             const bonus = alt ? 0.22 : 0;
             const chance = Math.round(peacefulUnificationChance(bonus) * 100);
@@ -3551,12 +3576,12 @@ function handleKoreaEvents(ev) {
                 alt ? 'Unlike history, the summit agrees on a concrete unification plan. A decisive chance for peaceful unification.' : 'The leaders of North and South meet to discuss unification and peace. You may unify through negotiation or choose to prepare a forcible unification.',[
                 { text:`Pursue peaceful unification talks (success chance ${chance}%)`, action:()=>attemptPeacefulUnification(bonus) },
                 { text:'Strengthen preparations for forcible unification (war support up · relations worsen)', action:()=>{ state.stats.army+=6; state.warSupport=Math.min(100,state.warSupport+12); state.relations[counter]=Math.max(-100,(state.relations[counter]||0)-25); state.tension=Math.min(100,state.tension+10); addLog('[Unification Prep] Armaments are strengthened with forcible unification in mind. You can declare war from the Diplomacy tab.','rose'); renderDiplomacy(); return ['Army +6']; } },
-                { text:'Choose the status quo and focus on the economy', eff:{civ:2,ind:7,treasury:250,tension:-8} }]);
+                { text:'Choose the status quo and focus on the economy', eff:{civ:2,ind:7,treasury:250,tension:-8} }], alt ? { basis: _rSummit.basis } : null);
         } else {
             showModal(alt ? 'Alternate History Event' : 'World History Event', `${ev.year}`, 'Inter-Korean Summit',
                 alt ? 'Unlike history, North and South move substantially closer on a unification plan.' : 'The leaders of North and South meet to discuss unification and peace.',[
                 { text:'Support Korean unification', action:()=>{ state.relations.korea=Math.min(100,(state.relations.korea||0)+18); if(state.relations.north_korea!==undefined) state.relations.north_korea=Math.min(100,state.relations.north_korea+18); state.tension=Math.max(0,state.tension-10); return ['Tension -10']; } },
-                { text:'Prefer maintaining the divided order', eff:{dip:4,tension:4} }]);
+                { text:'Prefer maintaining the divided order', eff:{dip:4,tension:4} }], alt ? { basis: _rSummit.basis } : null);
         }
         return true;
     }
@@ -5949,14 +5974,16 @@ function handleCubaCrisis(ev) {
             { text:'Build up nuclear and missile forces', eff:{army:5,navy:5,tension:6} }]));
         return true;
     }
-    const alt = Math.random() < 0.3;
+    const _r1962 = altRollHistory(1962);
+    const alt = _r1962.ok;
     if (alt) {
         state.eventStats.alt++;
+        announceAltBasis(1962, 'Cuban Missile Crisis: On the Brink of Nuclear War', _r1962);
         showModal('Alternate History Event','October 1962','Cuban Missile Crisis: On the Brink of Nuclear War',
             'Unlike history, the crisis has gone to the extreme. Thirteen days in which nuclear war could become real. How will you respond?',[
             { text:'Stop nuclear war through dramatic diplomatic compromise', action:()=>{ if(Math.random()<0.7){ state.tension=Math.max(0,state.tension-25); state.stability=Math.min(100,state.stability+10); state.stats.dip+=6; addLog('[Cuban Crisis] Diplomatic compromise prevents nuclear war.','emerald'); return ['Tension -25']; } state.stability=Math.max(0,state.stability-18); state.stats.army=Math.max(1,Math.floor(state.stats.army*0.85)); state.stats.navy=Math.max(1,Math.floor(state.stats.navy*0.85)); const cc=cubaNuclearCollision(); addLog('[Nuclear Crisis Escalates!] Talks collapse and the fear of a limited nuclear exchange grips the world.','rose'); return ['Stability -18', ...cc]; } },
             { text:'Raise nuclear forces to alert and display deterrence', eff:{army:6,navy:6,tension:14,warSupport:8} },
-            { text:'Mediate an early settlement to raise standing', eff:{dip:8,tension:-16,stability:8,pp:40,relations:{usa:20,russia:20}} }]);
+            { text:'Mediate an early settlement to raise standing', eff:{dip:8,tension:-16,stability:8,pp:40,relations:{usa:20,russia:20}} }], { basis: _r1962.basis });
         return true;
     }
     state.eventStats.historical++;
@@ -5982,6 +6009,468 @@ function handleCubaCrisis(ev) {
     return true;
 }
 
+
+// ===== 대체역사 동적 조건·가중치 엔진 =====
+// 대체역사 발동 확률을 고정 30%가 아니라 '그 시점의 실제 세계 상태'(긴장도·국력 비율·경제·안정도·외교·전쟁·동맹)로 계산한다.
+// 기본 30%에 사건별 역사·전략 인과 조건의 가감점을 더해 5%~95%로 제한하고, 크게 작용한 조건을 '발동 근거' 태그로 남긴다.
+const ALT_SCORE = { base: 30, min: 5, max: 95 };
+function altClampPct(v) { return Math.max(ALT_SCORE.min, Math.min(ALT_SCORE.max, Math.round(v))); }
+function altIndep(id) {
+    if (id === state.nationId) return !state.colonized && !isProvisionalGov();
+    const w = state.world && state.world[id];
+    return !!(w && w.status === 'independent');
+}
+function altPower(id) {
+    if (!altIndep(id)) return 0;
+    if (id === state.nationId) return playerPower();
+    const w = state.world[id];
+    return powerOf(w, w.nukes);
+}
+function altStat(id, key) {
+    if (id === state.nationId) {
+        if (key === 'ind' || key === 'army' || key === 'navy' || key === 'dip') return state.stats[key] || 0;
+        return state[key] || 0;
+    }
+    const w = state.world && state.world[id];
+    return w ? (w[key] || 0) : 0;
+}
+function altRel(a, b) { try { return relationBetween(a, b); } catch (e) { return 0; } }
+function altWarCount(id) {
+    if (id === state.nationId) return (state.wars || []).length;
+    let n = 0;
+    (state.aiWars || []).forEach(w => { if (w.a === id || w.b === id) n++; });
+    (state.wars || []).forEach(w => { if (w.target === id) n++; });
+    return n;
+}
+function altBasisLine(sc) {
+    if (!sc) return '';
+    return 'Basis: ' + (sc.label || 'default conditions') + ' → ' + sc.pct + '%';
+}
+// 사건별 조건 점수표. 반환된 pct/chance가 발동 확률이고, label이 팝업·연대기에 붙는 근거 요약이다.
+function computeAltHistoryScore(ev) {
+    const year = (ev && typeof ev === 'object') ? (ev.year || 0) : (typeof ev === 'number' ? ev : 0);
+    const isKeyed = !!(ev && typeof ev === 'object' && ev.key);
+    const T = Math.max(0, Math.min(100, Math.round(state.tension || 0)));
+    const S = Math.max(0, Math.min(100, Math.round(state.stability || 0)));
+    const myWars = (state.wars || []).length;
+    const items = [];
+    let delta = 0;
+    const add = (pts, label) => {
+        pts = Math.round(pts);
+        if (!pts) return;
+        delta += pts;
+        if (label) items.push({ pts, label });
+    };
+    const P = id => altPower(id);
+    const lowT = pts => { if (T <= 40) add(pts * (40 - T) / 40 + pts * 0.25, 'Low tension (' + T + ')'); };
+    const highT = pts => { if (T >= 60) add(-(pts * (T - 60) / 40 + pts * 0.25), 'High tension (' + T + ')'); };
+    const dipHigh = pts => { const d = Math.round(state.stats.dip || 0); if (d >= 35) add(Math.min(1.3, d / 60) * pts, 'Diplomacy strong (' + d + ')'); else if (d <= 15) add(-pts * 0.6, 'Diplomacy weak (' + d + ')'); };
+    const dipLow = pts => { const d = Math.round(state.stats.dip || 0); if (d >= 40) add(-Math.min(1.3, d / 60) * pts, 'Diplomacy strong (' + d + ')'); else if (d <= 15) add(pts * 0.6, 'Diplomacy weak (' + d + ')'); };
+    const stab = (id, pts) => {
+        if (id !== state.nationId) return;
+        if (S >= 60) add(pts * (S - 55) / 45 + 2, 'Homeland stability high (' + S + ')');
+        else if (S <= 40) add(-(pts * (45 - S) / 45 + 2), 'Homeland stability low (' + S + ')');
+    };
+    const atWar = (pts, label) => { if (myWars > 0) add(-pts, (label || 'Homeland at war') + '(' + myWars + ' ongoing)'); };
+    const econ = pts => {
+        const e = Math.round((state.stats.ind || 0) + (state.civ || 0) * 3 + Math.max(-40, Math.min(40, (state.treasury || 0) / 12)));
+        if (e >= 80) add(pts, 'Economic boom (' + e + ')'); else if (e <= 35) add(-pts, 'Economic slump (' + e + ')');
+    };
+    const ratioPush = (a, b, hi, lo, pts, hiTxt, loTxt) => {
+        if (!a || !b) return;
+        const r = a / b;
+        if (r >= hi) add(pts, hiTxt + '(' + Math.round(r * 100) + '%)');
+        else if (r <= lo) add(-pts, loTxt + '(' + Math.round(r * 100) + '%)');
+    };
+    const relPush = (a, b, hi, lo, pts, hiTxt, loTxt) => {
+        const r = altRel(a, b);
+        if (r >= hi) add(pts, hiTxt + '(' + (r > 0 ? '+' : '') + Math.round(r) + ')');
+        else if (r <= lo) add(-pts, loTxt + '(' + (r > 0 ? '+' : '') + Math.round(r) + ')');
+    };
+    if (!isKeyed && year === 1889) {
+        // 메이지 개혁의 좌절: 일본의 안정·산업이 약하고 외교가 막히면 보수 반발이 커진다.
+        const ji = altStat('japan', 'ind');
+        if (state.nationId === 'japan') {
+            if (S <= 40) add((45 - S) / 45 * 16 + 3, 'Homeland stability low (' + S + ')');
+            else if (S >= 60) add(-((S - 55) / 45 * 14 + 2), 'Homeland stability high (' + S + ')');
+            ratioPush(ji, 50, 1.05, 0.7, 12, 'Japan\'s industry growing', 'Japan\'s industry weak');
+            dipLow(10);
+        } else if (ji) {
+            if (ji <= 35) add(12, 'Japan\'s industry weak (' + Math.round(ji) + ')');
+            else if (ji >= 60) add(-10, 'Japan\'s industry growing (' + Math.round(ji) + ')');
+        }
+        if (T >= 60) add(8, 'High tension (' + T + ')');
+    } else if (!isKeyed && year === 1894) {
+        // 청일 전쟁 조기 종결: 외교 중재와 청·일 전력 균형.
+        lowT(10); highT(10); dipHigh(12);
+        ratioPush(P('china'), P('japan'), 0.8, 0.6, 12, 'Qing-Japan military parity', 'Japan\'s military superior');
+    } else if (!isKeyed && year === 1898) {
+        // 미국 고립주의 유지: 미국 해군·전쟁 지지도가 약할 때.
+        const un = altStat('usa', 'navy'), bn = altStat('uk', 'navy');
+        if (state.nationId === 'usa') {
+            if (un <= 15) add(14, 'US Navy weak (' + Math.round(un) + ')'); else if (un >= 35) add(-12, 'US Navy strengthened (' + Math.round(un) + ')');
+            const ws = Math.round(state.warSupport === undefined ? 50 : state.warSupport);
+            if (ws <= 40) add(10, 'War support low (' + ws + '%)'); else if (ws >= 70) add(-10, 'War support high (' + ws + '%)');
+            stab('usa', 8);
+        } else if (un && bn) {
+            const r = un / bn;
+            if (r <= 0.45) add(14, 'US Navy weak (' + Math.round(r * 100) + '%)'); else if (r >= 0.9) add(-12, 'US Navy strengthened (' + Math.round(r * 100) + '%)');
+        }
+        const ui = altStat('usa', 'ind');
+        if (ui >= 70) add(-10, 'US industry expanding (' + Math.round(ui) + ')'); else if (ui <= 35) add(8, 'US industry weak (' + Math.round(ui) + ')');
+        lowT(8);
+        if (state.ideology === 'democratic') add(4, 'Homeland democracy (neutralist mood)');
+    } else if (!isKeyed && year === 1905) {
+        // 러일 전쟁 러시아 승리: 러시아 육·해군 우위와 우호 외교.
+        lowT(8);
+        ratioPush(P('russia'), P('japan'), 1.1, 0.6, 22, 'Russia military superior', 'Russia militarily inferior');
+        ratioPush(altStat('russia', 'navy'), altStat('japan', 'navy'), 1.1, 0.7, 8, 'Russia naval superior', 'Russia naval inferior');
+        if (state.nationId !== 'russia' && altRel(state.nationId, 'russia') >= 30) add(8, 'Russia friendly (+' + Math.round(altRel(state.nationId, 'russia')) + ')');
+    } else if (!isKeyed && year === 1910) {
+        // 한일합방 회피: 조선 국력·외교와 열강의 일본 견제.
+        const kr = P('korea'), jp = P('japan');
+        if (kr && jp) {
+            const r = kr / jp;
+            if (r >= 0.85) add(40, 'Korea power parity (' + Math.round(r * 100) + '%)');
+            else if (r >= 0.6) add(12, 'Korea putting up a fight (' + Math.round(r * 100) + '%)');
+            else if (r <= 0.35) add(-20, 'Japan military superior (' + Math.round(jp / kr * 100) + '%)');
+        }
+        dipHigh(10); lowT(8);
+        const jr = (altRel('japan', 'russia') + altRel('japan', 'china') + altRel('japan', 'usa') + altRel('japan', 'uk')) / 4;
+        if (jr <= -15) add(10, 'Powers checking Japan (' + Math.round(jr) + ')');
+        else if (jr >= 25) add(-8, 'Japan friendly diplomacy (+' + Math.round(jr) + ')');
+    } else if (!isKeyed && year === 1914) {
+        // 사라예보 위기·대전 회피: 낮은 긴장, 열강 우호, 중재 외교, 전력 균형.
+        lowT(24); highT(24); dipHigh(14); atWar(10);
+        const br = (altRel('germany', 'france') + altRel('germany', 'uk') + altRel('russia', 'austria') + altRel('uk', 'russia')) / 4;
+        if (br >= 15) add(Math.min(1.25, br / 40) * 20, 'Powers friendly (+' + Math.round(br) + ')');
+        else if (br <= -25) add(-Math.min(1.4, -br / 45) * 20, 'Powers hostile (' + Math.round(br) + ')');
+        const gr = P('germany') / Math.max(1, P('france') + P('uk') + P('russia'));
+        if (gr >= 0.85) add(-10, 'Germany military superior (' + Math.round(gr * 100) + '%)');
+        else if (gr <= 0.3) add(10, 'Germany military weak (' + Math.round(gr * 100) + '%)');
+    } else if (!isKeyed && year === 1915) {
+        // 이탈리아 중립 유지: 양 진영 전력 균형과 이탈리아의 양 진영 우호.
+        highT(10); dipHigh(10);
+        const ent = P('france') + P('uk'), cen = P('austria') + P('germany');
+        if (ent && cen) {
+            const bal = ent / cen;
+            if (bal >= 0.75 && bal <= 1.35) add(10, 'Blocs balanced (' + Math.round(bal * 100) + '%)');
+            else if (bal >= 2) add(-10, 'Entente superior (entry pressure) (' + Math.round(bal * 100) + '%)');
+            else if (bal <= 0.5) add(-10, 'Central Powers superior (entry pressure) (' + Math.round(bal * 100) + '%)');
+        }
+        const itr = (altRel('italy', 'austria') + altRel('italy', 'france') + altRel('italy', 'uk')) / 3;
+        if (itr >= 5) add(12, 'Italy friendly to both blocs (+' + Math.round(itr) + ')');
+        else if (itr <= -25) add(-12, 'Italy under entry pressure (' + Math.round(itr) + ')');
+        if (state.nationId === 'italy') {
+            const ws = Math.round(state.warSupport === undefined ? 50 : state.warSupport);
+            if (ws <= 40) add(10, 'War support low (' + ws + '%)'); else if (ws >= 70) add(-10, 'War support high (' + ws + '%)');
+            stab('italy', 10);
+        }
+    } else if (!isKeyed && year === 1917) {
+        // 러시아 혁명 좌절: 1차대전 참전 피로·전력 열세면 혁명이, 체제 유지·우세면 좌절이 온다.
+        if (state.wwiHappened === false) add(30, 'WWI avoided (old order holds)');
+        else if (worldWarActive('wwi')) add(-16, 'World War ongoing (war fatigue)');
+        if (pairAtWar('russia', 'germany')) add(-12, 'Russia-Germany fighting');
+        ratioPush(P('russia'), P('germany'), 0.9, 0.55, 16, 'Russia military superior', 'Russia militarily inferior');
+        if (state.nationId === 'russia') stab('russia', 16);
+        if (state.ideology === 'communist') add(-10, 'Homeland communist (revolution spreads)');
+        ratioPush(altStat('russia', 'ind'), 50, 1.2, 0.6, 8, 'Russia industry strong', 'Russia industry low');
+    } else if (!isKeyed && year === 1918) {
+        // 베르사유의 가혹한 평화: 전후에도 긴장이 높고 중재 외교가 약할 때.
+        highT(16); lowT(12); dipHigh(14); atWar(8);
+        const avg = (altRel('germany', 'france') + altRel('germany', 'uk')) / 2;
+        if (avg >= 10) add(14, 'Victor-Germany reconciliation (+' + Math.round(avg) + ')');
+        else if (avg <= -40) add(-12, 'German resentment rising (' + Math.round(avg) + ')');
+        if (state.nationId !== 'germany' && state.ideology === 'democratic') add(10, 'Victorious democracies (lenient peace)');
+    } else if (!isKeyed && year === 1919) {
+        lowT(8); dipHigh(12);
+        if (state.wwiHappened === false) add(10, 'WWI avoided (self-determination spreads)');
+        if (state.colonized) {
+            // 식민 조선: 3·1 운동으로 독립 쟁취. 독립 역량과 열강 분산이 열쇠.
+            const drive = Math.round(state.independenceDrive || 0);
+            if (drive >= 60) add(22, 'Independence drive high (' + drive + '%)'); else if (drive <= 35) add(-16, 'Independence drive low (' + drive + '%)');
+            if (state.wwiHappened === false) add(10, 'WWI avoided (self-determination spreads)');
+            if (T >= 50) add(8, 'Powers distracted (' + T + ')');
+        } else {
+            ratioPush(P('korea'), P('japan'), 0.8, 0.4, 14, 'Korea power parity', 'Japan\'s military superior');
+        }
+    } else if (!isKeyed && year === 1922) {
+        // 러시아 공화국 존속: 혁명 좌절·1차대전 회피·체제 안정.
+        if (altOutcome(1917)) add(28, '1917 Russian Revolution thwarted');
+        if (state.wwiHappened === false) add(14, 'WWI avoided');
+        if (state.nationId === 'russia') stab('russia', 14);
+        if (altWarCount('russia') > 0) add(-12, 'Russia at war (' + altWarCount('russia') + ' ongoing)');
+        if (state.ideology === 'communist') add(-14, 'Homeland communist (pro-Soviet)');
+        else if (state.ideology === 'democratic') add(8, 'Homeland democratic (pro-republic)');
+        ratioPush(P('russia'), P('germany'), 0.8, 0.5, 10, 'Russia military superior', 'Russia militarily inferior');
+        lowT(8);
+    } else if (!isKeyed && year === 1923) {
+        // 바이마르의 안정: 관대한 평화·독일 경제력·안정.
+        if (state.wwiHappened === false) add(22, 'WWI avoided (no reparations)');
+        else if (altOutcome(1918)) add(-14, 'Harsh Versailles (1918)');
+        else add(8, 'Lenient Versailles (1918)');
+        if (state.nationId === 'germany') stab('germany', 16);
+        ratioPush(altStat('germany', 'ind'), altStat('france', 'ind'), 0.9, 0.5, 12, 'Germany economy superior', 'Germany economy slump');
+        lowT(8);
+    } else if (!isKeyed && year === 1929) {
+        // 대공황 조기 수습: 산업력·국고·외교 공조.
+        const e = Math.round((state.stats.ind || 0) + (state.civ || 0) * 3);
+        if (e >= 70) add(16, 'Industry high (' + e + ')'); else if (e <= 35) add(-14, 'Industry low (' + e + ')');
+        const tr = Math.round(state.treasury || 0);
+        if (tr >= 200) add(10, 'Treasury flush (' + tr + ')'); else if (tr < 0) add(-10, 'Treasury deficit (' + tr + ')');
+        dipHigh(12); lowT(10); atWar(8);
+    } else if (!isKeyed && year === 1931) {
+        // 만주 위기 외교 봉합: 대공황 수습·중일 우호·중재 외교.
+        if (altOutcome(1929)) add(16, 'Great Depression resolved early (1929)');
+        dipHigh(12); lowT(10);
+        relPush('japan', 'china', 10, -30, 12, 'Japan-China friendly', 'Japan-China hostile');
+        const ji = altStat('japan', 'ind');
+        if (ji && ji <= 30) add(8, 'Japan economy slump (' + Math.round(ji) + ')');
+    } else if (!isKeyed && year === 1933) {
+        // 독일 공화정 존속: 대공황 수습·바이마르 안정·낮은 긴장.
+        if (altOutcome(1929)) add(22, 'Great Depression resolved early (1929)');
+        if (altOutcome(1923)) add(12, 'Weimar stabilized (1923)');
+        if (state.wwiHappened === false) add(14, 'WWI avoided');
+        lowT(12); highT(14);
+        if (state.nationId === 'germany') stab('germany', 16);
+        ratioPush(altStat('germany', 'ind'), altStat('france', 'ind'), 0.85, 0.45, 10, 'Germany economy superior', 'Germany economy collapsed');
+        if (state.ideology === 'fascist') add(-12, 'Homeland fascist (extremism spreads)');
+    } else if (!isKeyed && year === 1936) {
+        // 스페인 내전 회피: 낮은 긴장·온건한 이념 구도·외교.
+        lowT(12); highT(12); dipHigh(10);
+        if (state.nationId === 'spain') stab('spain', 16);
+        const pol = Math.round(((state.popularity && state.popularity.fascist) || 0) + ((state.popularity && state.popularity.communist) || 0));
+        if (pol >= 55) add(-12, 'Ideological polarization (' + pol + '%)'); else if (pol <= 30) add(8, 'Ideology moderate (' + pol + '%)');
+        if (altOutcome(1933)) add(10, 'German republic survives (1933)');
+    } else if (!isKeyed && year === 1937) {
+        // 중일 충돌 국지전 종료: 만주 봉합·중국 전력 대등·중재 외교.
+        if (altOutcome(1931)) add(18, 'Manchurian crisis settled (1931)');
+        relPush('japan', 'china', 5, -30, 12, 'Japan-China friendly', 'Japan-China hostile');
+        ratioPush(P('china'), P('japan'), 0.8, 0.45, 14, 'China military parity', 'Japan\'s military superior');
+        dipHigh(10); lowT(8);
+    } else if (!isKeyed && year === 1939) {
+        // 유럽 위기·대전 연기: 낮은 긴장·독일 공화정·독일-폴란드 우호·중재 외교.
+        lowT(24); highT(24); dipHigh(14); atWar(10);
+        if (altOutcome(1933)) add(20, 'German republic survives (1933)');
+        if (altOutcome(1914)) add(12, 'WWI avoided (1914)');
+        relPush('germany', 'poland', 5, -40, 14, 'Germany-Poland friendly', 'Germany-Poland hostile');
+        const g39 = P('germany') / Math.max(1, P('france') + P('uk'));
+        if (g39 >= 0.95) add(-12, 'Germany military superior (' + Math.round(g39 * 100) + '%)');
+        else if (g39 <= 0.5) add(12, 'Germany military inferior (' + Math.round(g39 * 100) + '%)');
+    } else if (!isKeyed && year === 1940) {
+        // 프랑스 전선 사수: 프랑스-독일 전력 대등·영불 협조.
+        ratioPush(P('france'), P('germany'), 0.8, 0.5, 20, 'France-Germany power parity', 'German blitzkrieg superior');
+        const er = altRel('france', 'uk');
+        if (er >= 25) add(10, 'Anglo-French cooperation (+' + Math.round(er) + ')');
+        lowT(8);
+        if (state.nationId === 'france') stab('france', 12);
+    } else if (!isKeyed && year === 1941) {
+        // 태평양 위기 회피: 미일 우호·중일전쟁 종결·낮은 긴장.
+        relPush('usa', 'japan', 15, -40, 20, 'US-Japan friendly', 'US-Japan hostile');
+        lowT(16); highT(16); dipHigh(10);
+        if (altOutcome(1937)) add(14, 'Sino-Japanese local war ended (1937)');
+        if (pairAtWar('japan', 'china')) add(-12, 'Sino-Japanese War ongoing');
+        else add(8, 'No Sino-Japanese War');
+        if (state.nationId === 'japan') stab('japan', 10);
+    } else if (!isKeyed && year === 1945) {
+        // 전후 질서 다극 체제(또는 광복·통일 조선): 다극 축 국력·미소 우호·외교.
+        const me = state.colonized ? 0 : playerPower();
+        const top = Math.max(P('usa'), P('russia'), 1);
+        if (me >= top * 0.55) add(16, 'Homeland a pole of power (' + Math.round(me / top * 100) + '%)');
+        else if (me <= top * 0.25) add(-10, 'US-Soviet bipolar dominance (' + Math.round(me / top * 100) + '%)');
+        lowT(12); highT(12); dipHigh(12);
+        relPush('usa', 'russia', 10, -30, 10, 'US-Soviet friendly', 'US-Soviet rivalry');
+        if (state.colonized) {
+            const drive = Math.round(state.independenceDrive || 0);
+            if (drive >= 60) add(18, 'Independence drive high (' + drive + '%)'); else if (drive <= 35) add(-12, 'Independence drive low (' + drive + '%)');
+        }
+    } else if (!isKeyed && year === 1947) {
+        // 영국 제국의 존속: 영국 군사력 우위·인도 독립 열기·영국 안정.
+        ratioPush(P('uk'), P('india'), 2.2, 1.0, 18, 'UK military superior', 'India power parity');
+        if (altOutcome(1945)) add(10, 'Multipolar order (1945)');
+        ratioPush(altStat('uk', 'ind'), 50, 1.1, 0.6, 10, 'UK economy superior', 'UK economy weak');
+        lowT(8);
+        if (state.nationId === 'india') {
+            const d = Math.round(state.independenceDrive || 0);
+            if (d >= 60) add(-20, 'Independence fervor high (' + d + '%)'); else if (d <= 35) add(10, 'Independence fervor low (' + d + '%)');
+            const r = altRel('india', 'uk');
+            if (r >= 20) add(10, 'Friendly with Britain (+' + Math.round(r) + ')'); else if (r <= -30) add(-10, 'Hostile to Britain (' + Math.round(r) + ')');
+        }
+        if (state.nationId === 'uk') stab('uk', 12);
+    } else if (!isKeyed && year === 1948) {
+        // 통일 정부 수립: 남북 우호·미소 우호·낮은 긴장·외교.
+        lowT(14); highT(14); dipHigh(12);
+        relPush('korea', 'north_korea', 10, -40, 14, 'North-South friendly', 'North-South hostile');
+        relPush('usa', 'russia', 10, -30, 10, 'US-Soviet friendly', 'US-Soviet rivalry');
+        if (state.nationId === 'korea' || state.nationId === 'north_korea') stab(state.nationId, 12);
+        if (altOutcome(1945)) add(10, 'Liberation chain (1945)');
+    } else if (!isKeyed && year === 1949) {
+        // 중국 내전의 다른 결말(국민정부 승리): 중일전쟁 종결·낮은 긴장·외교·중국 안정.
+        if (altOutcome(1937)) add(16, 'Sino-Japanese local war ended (1937)');
+        if (altOutcome(1945)) add(10, 'Multipolar order (1945)');
+        if (state.wwiiHappened === false) add(12, 'World War avoided');
+        lowT(10); highT(10); dipHigh(10);
+        relPush('usa', 'russia', 10, -40, 8, 'US-Soviet friendly', 'US-Soviet rivalry');
+        if (state.nationId === 'china') {
+            stab('china', 14);
+            if ((state.stats.army || 0) >= 40) add(10, 'Large National Revolutionary Army (' + Math.round(state.stats.army) + ')');
+        }
+    } else if (!isKeyed && year === 1950) {
+        // 한반도 위기·전쟁 회피: 낮은 긴장·남북 우호·미소 우호·남한 군사력 우세.
+        lowT(18); highT(18); dipHigh(10);
+        relPush('korea', 'north_korea', 0, -50, 14, 'North-South friendly', 'North-South hostile');
+        relPush('usa', 'russia', 5, -35, 10, 'US-Soviet friendly', 'US-Soviet rivalry');
+        ratioPush(P('korea'), P('north_korea'), 1.4, 0.75, 12, 'South Korea military superior', 'North Korea military superior');
+        if (altOutcome(1949)) add(8, 'Nationalist China victory (1949)');
+    } else if (!isKeyed && year === 1956) {
+        // 수에즈, 제국의 승리: 영프 군사력 우위·미국 우호·영국 제국 존속.
+        ratioPush(P('uk') + P('france'), P('egypt'), 2.0, 1.0, 18, 'Anglo-French military superior', 'Egypt power parity');
+        if (altOutcome(1947)) add(14, 'British Empire survives (1947)');
+        const ra = (altRel('uk', 'usa') + altRel('france', 'usa')) / 2;
+        if (ra >= 20) add(10, 'US friendly (+' + Math.round(ra) + ')'); else if (ra <= -20) add(-10, 'US pressure (' + Math.round(ra) + ')');
+        highT(8);
+    } else if (!isKeyed && year === 1958) {
+        // 프랑스 의회 공화정 존속: 프랑스 안정·낮은 긴장·외교.
+        if (altOutcome(1940)) add(14, 'France holds the line (1940)');
+        if (state.nationId === 'france') stab('france', 14);
+        lowT(10); highT(12); dipHigh(10);
+        if (altWarCount('france') > 0) add(-10, 'France at war (' + altWarCount('france') + ' ongoing)');
+        ratioPush(P('france'), P('germany'), 0.7, 0.4, 10, 'France power parity', 'France power weak');
+    } else if (!isKeyed && year === 1961) {
+        // 베를린 위기·장벽 없는 대치: 미소 관계 완화·낮은 긴장·외교.
+        lowT(16); highT(16); dipHigh(12);
+        relPush('usa', 'russia', 0, -35, 14, 'US-Soviet detente', 'US-Soviet rivalry');
+        if (state.nationId === 'germany') stab('germany', 10);
+        if (altOutcome(1958)) add(6, 'French parliamentary republic (1958)');
+    } else if (!isKeyed && year === 1962) {
+        // 쿠바 미사일 위기(핵전쟁의 문턱): 높은 긴장·미소 적대·핵 과잉이면 위기가 극단으로 치닫는다.
+        if (T >= 60) add(22 * (T - 60) / 40 + 5, 'High tension (' + T + ')');
+        else if (T <= 40) add(-(18 * (40 - T) / 40 + 4), 'Low tension (' + T + ')');
+        const usr62 = altRel('usa', 'russia');
+        if (usr62 <= -35) add(16, 'US-Soviet hostility' + '(' + Math.round(usr62) + ')');
+        else if (usr62 >= 10) add(-16, 'US-Soviet friendly' + '(+' + Math.round(usr62) + ')');
+        const un = nationNukes('usa') + nationNukes('russia');
+        if (un >= 6) add(10, 'US-Soviet nuclear surplus (' + un + ' warheads)');
+        const ws = Math.round(state.warSupport === undefined ? 50 : state.warSupport);
+        if (ws >= 70) add(10, 'War support high (' + ws + '%)');
+    } else if (!isKeyed && year === 1964) {
+        // 일본 성장의 정체: 일본 산업 약세·긴장.
+        const ji = Math.round(altStat('japan', 'ind'));
+        if (ji <= 35) add(14, 'Japan\'s industry weak (' + ji + ')'); else if (ji >= 70) add(-12, 'Japan industry boom (' + ji + ')');
+        highT(8);
+        if (state.nationId !== 'japan' && (state.tradePartners || []).includes('japan')) add(6, 'Trades with Japan');
+    } else if (!isKeyed && year === 1969) {
+        // 우주 경쟁의 다른 승자: 본국 기술·산업력.
+        if ((state.stats.ind || 0) >= 45) add(16, 'Homeland industry & tech strong (' + Math.round(state.stats.ind) + ')');
+        else if ((state.stats.ind || 0) <= 32) add(-10, 'Homeland industry & tech lacking (' + Math.round(state.stats.ind) + ')');
+        if (altOutcome(1964)) add(10, 'Japan\'s growth stalls (1964)');
+        if (state.nationId === 'usa' || state.nationId === 'russia') add(-8, 'US-Soviet space race party');
+        lowT(8);
+    } else if (!isKeyed && year === 1978) {
+        // 중국 폐쇄 노선 유지: 대외 개방 미흡·교역망 부족·안정.
+        if (state.nationId === 'china') {
+            const d = Math.round(state.stats.dip || 0);
+            if (d <= 25) add(14, 'Opening limited (diplomacy ' + d + ')'); else if (d >= 45) add(-12, 'Opening trend (diplomacy ' + d + ')');
+            if (state.ideology === 'communist') add(10, 'Homeland communist (closed line)');
+            const tp = (state.tradePartners || []).length;
+            if (tp <= 1) add(10, 'Few trade partners (' + tp + ')'); else if (tp >= 5) add(-10, 'Trade network expanded (' + tp + ')');
+            stab('china', 10);
+        } else {
+            const ci = altStat('china', 'ind');
+            if (ci && ci <= 30) add(12, 'China industry weak (' + Math.round(ci) + ')'); else if (ci >= 55) add(-10, 'China industry growing (' + Math.round(ci) + ')');
+        }
+        highT(8);
+    } else if (!isKeyed && year === 1985) {
+        // 소련 강경 노선 유지: 소련-미국 전력 대등·높은 긴장·소련 안정.
+        ratioPush(P('russia'), P('usa'), 0.8, 0.5, 16, 'USSR-US power parity', 'USSR militarily inferior');
+        if (altOutcome(1978)) add(10, 'China stays closed (1978)');
+        if (T >= 55) add(10, 'High tension (' + T + ')'); else if (T <= 30) add(-8, 'Low tension (' + T + ')');
+        if (state.nationId === 'russia') stab('russia', 12);
+        const ri85 = altStat('russia', 'ind'), ui85 = altStat('usa', 'ind');
+        if (ri85 && ui85 && ri85 <= ui85 * 0.55) add(-10, 'Soviet economy stagnant (' + Math.round(ri85) + ')');
+    } else if (!isKeyed && year === 1987) {
+        // 한국 민주화의 지연: 권위 체제 안정·낮은 민주화 여론·긴장.
+        if (state.nationId === 'korea') {
+            stab('korea', 14);
+            const dem = Math.round((state.popularity && state.popularity.democratic) || 0);
+            if (dem >= 45) add(-14, 'Democratization demand high (' + dem + '%)'); else if (dem <= 25) add(10, 'Democratization demand low (' + dem + '%)');
+        }
+        if (T >= 55) add(10 * (T - 55) / 45 + 3, 'High tension (' + T + ')'); else if (T <= 35) add(-(10 * (35 - T) / 35 + 2), 'Low tension (' + T + ')');
+        dipLow(8);
+        const ki = altStat('korea', 'ind');
+        if (state.nationId !== 'korea' && ki >= 60) add(-8, 'Korea economic growth (' + Math.round(ki) + ')');
+    } else if (!isKeyed && year === 1990) {
+        // 독일 분단 존속: 소련 강경·소련 세력 유지·높은 긴장.
+        if (altOutcome(1985)) add(20, 'Soviet hardline course (1985)');
+        ratioPush(P('russia'), P('usa'), 0.7, 0.4, 16, 'Soviet power holds', 'Soviet power waning');
+        highT(10); lowT(10); dipLow(10);
+        if (state.nationId === 'germany') add(-10, 'Homeland seeks reunification');
+    } else if (!isKeyed && year === 1991) {
+        // 소련 존속·냉전 연장: 소련 전력 유지·공산 체제·낮은 전쟁 피로.
+        if (altOutcome(1985)) add(20, 'Soviet hardline course (1985)');
+        ratioPush(P('russia'), P('usa'), 0.7, 0.4, 18, 'Soviet power intact', 'Soviet power collapsing');
+        if (state.nationId === 'russia') stab('russia', 14);
+        if (T >= 60) add(-10, 'High tension (' + T + ')'); else if (T <= 30) add(8, 'Low tension (' + T + ')');
+        if (state.ideology === 'communist') add(10, 'Homeland communist (USSR survives)');
+        if (altWarCount('russia') > 0) add(-12, 'USSR at war (war fatigue)');
+    } else if (!isKeyed && year === 1997) {
+        // 아시아 위기 회피: 국고·외교 공조·경제 호황·낮은 긴장.
+        const tr = Math.round(state.treasury || 0);
+        if (tr >= 250) add(14, 'Treasury flush (' + tr + ')'); else if (tr <= 0) add(-12, 'Treasury deficit (' + tr + ')');
+        dipHigh(14); econ(12); lowT(10);
+        if (altOutcome(1991)) add(8, 'USSR survives (1991)');
+    } else if (!isKeyed && (year === 2000 || year === 2018)) {
+        // 남북 정상회담의 통일 돌파구: 남북 우호·낮은 긴장·외교.
+        lowT(14); highT(14); dipHigh(12);
+        relPush('korea', 'north_korea', 0, -40, 16, 'North-South friendly', 'North-South hostile');
+        relPush('usa', 'russia', 10, -40, 8, 'US-Soviet friendly', 'US-Soviet rivalry');
+        if (state.nationId === 'korea' || state.nationId === 'north_korea') stab(state.nationId, 10);
+    } else if (!isKeyed && year === 2016) {
+        // 영국, 유럽연합 잔류: 영국 국력·낮은 긴장·외교.
+        ratioPush(P('uk'), P('germany'), 0.9, 0.5, 12, 'UK power superior', 'UK power weak');
+        lowT(12); highT(10); dipHigh(12);
+        if (state.nationId === 'uk' || (state.tradePartners || []).includes('uk')) add(6, 'UK trade & alliance');
+        relPush('uk', 'germany', 20, -20, 10, 'UK-Germany friendly', 'UK-Germany friction');
+        if (state.nationId === 'uk') stab('uk', 12);
+    }
+    const sorted = [...items].sort((a, b) => Math.abs(b.pts) - Math.abs(a.pts));
+    const strong = sorted.filter(x => Math.abs(x.pts) >= 3).slice(0, 2).map(x => x.label);
+    const label = strong.length ? strong.join(' · ') : (sorted.length ? sorted[0].label : 'default conditions');
+    const pct = altClampPct(ALT_SCORE.base + delta);
+    return { year, pct, chance: pct / 100, delta: Math.round(delta), reasons: sorted.map(x => x.label), label };
+}
+function altRollHistory(ev) {
+    const sc = computeAltHistoryScore(ev);
+    return { ok: Math.random() < sc.chance, sc, pct: sc.pct, label: sc.label, basis: altBasisLine(sc) };
+}
+// 1949년 독일 분단/통일 판정도 같은 조건 엔진을 쓴다(통일 = 대체역사 쪽).
+function computeGermanyDivisionScore() {
+    const T = Math.max(0, Math.min(100, Math.round(state.tension || 0)));
+    const items = [];
+    let delta = 0;
+    const add = (pts, label) => { pts = Math.round(pts); if (!pts) return; delta += pts; if (label) items.push({ pts, label }); };
+    if (state.wwiiHappened === false || altOutcome(1939)) add(26, 'World War avoided/postponed');
+    if (altOutcome(1933)) add(18, 'German republic survives (1933)');
+    if (altOutcome(1945)) add(8, 'Multipolar order (1945)');
+    const usr = altRel('usa', 'russia');
+    if (usr >= 10) add(Math.min(1.2, usr / 40) * 14, 'US-Soviet friendly (+' + Math.round(usr) + ')');
+    else if (usr <= -30) add(-Math.min(1.4, -usr / 50) * 14, 'US-Soviet rivalry (' + Math.round(usr) + ')');
+    if (T <= 40) add(12 * (40 - T) / 40 + 3, 'Low tension (' + T + ')');
+    else if (T >= 60) add(-(12 * (T - 60) / 40 + 3), 'High tension (' + T + ')');
+    if ((state.stats.dip || 0) >= 40) add(-10, 'Diplomacy strong (' + Math.round(state.stats.dip) + ')');
+    if (state.nationId === 'germany' && altWarCount('germany') > 0) add(-12, 'Germany at war');
+    const sorted = [...items].sort((a, b) => Math.abs(b.pts) - Math.abs(a.pts));
+    const strong = sorted.filter(x => Math.abs(x.pts) >= 3).slice(0, 2).map(x => x.label);
+    const pct = altClampPct(ALT_SCORE.base + delta);
+    return { pct, chance: pct / 100, delta: Math.round(delta), reasons: sorted.map(x => x.label), label: strong.length ? strong.join(' · ') : (sorted.length ? sorted[0].label : 'default conditions') };
+}
+function announceAltBasis(year, title, roll) {
+    if (!state.altBasis || typeof state.altBasis !== 'object') state.altBasis = {};
+    const line = (roll && roll.basis) || altBasisLine(roll && roll.sc);
+    state.altBasis[year] = { pct: roll ? roll.pct : null, label: roll ? roll.label : '', at: { y: state.year, m: state.month } };
+    addLog('[Alt-history triggered] ' + title + ' · ' + line, 'sky');
+    recordChronicle('[Alt-history] ' + title + ' · ' + line);
+}
 function altOutcome(year) { return !!(state.altOutcomes && state.altOutcomes[year]); }
 // 독일 분단은 중국 결말·대전 여부와 무관하게 1949년에 결과 기준 70/30으로 따로 판정한다.
 // 독일이 독립국이 아니면 분단 결말 자체가 나지 않은 것이지 통일 독일이 아니다.
@@ -5989,7 +6478,10 @@ function rollGermanyDivision() {
     if (state.germanyDivisionOutcome) return state.germanyDivisionOutcome;
     const germanyIndependent = state.nationId === 'germany' ? !state.colonized
         : !!(state.world && state.world.germany && state.world.germany.status === 'independent');
-    state.germanyDivisionOutcome = !germanyIndependent ? 'unresolved' : (Math.random() < 0.3 ? 'unified' : 'divided');
+    if (!germanyIndependent) { state.germanyDivisionOutcome = 'unresolved'; state.germanyDivisionBasis = null; return state.germanyDivisionOutcome; }
+    const gdScore = computeGermanyDivisionScore();
+    state.germanyDivisionBasis = altBasisLine(gdScore);
+    state.germanyDivisionOutcome = Math.random() < gdScore.chance ? 'unified' : 'divided';
     return state.germanyDivisionOutcome;
 }
 function germanyDivisionText() {
@@ -5999,6 +6491,7 @@ function germanyDivisionText() {
     if (state.germanyDivisionOutcome === 'unified') return 'Germany is not divided and remains a unified state.';
     return 'With Germany\'s status changed in this world, whether it is divided remains undecided.';
 }
+function germanyDivisionLine() { return germanyDivisionText() + (state.germanyDivisionBasis ? ' · ' + state.germanyDivisionBasis : ''); }
 function recordAltOutcome(year, isAlt) { if (!state.altOutcomes) state.altOutcomes = {}; state.altOutcomes[year] = !!isAlt; }
 function nationIndependent(id) { return state.nationId === id ? !state.colonized : !!(state.world && state.world[id] && state.world[id].status === 'independent'); }
 const EVENT_MONTHS = { 1910:8, 1914:8, 1915:5, 1917:11, 1918:11, 1936:7, 1937:7, 1939:9, 1940:6, 1941:12, 1943:9, 1945:8, 1947:9, 1948:8, 1949:10, 1950:6, 1961:8, 1962:10, 1991:12, 2001:9, 2003:3, 2011:5, 2014:3, 2021:8, 2022:2, 2023:10, gulf1990:8, desert_storm_1991:2 };
@@ -6031,6 +6524,7 @@ function checkEvents() {
             (ev.year === 1961 && state.germanyDivisionOutcome !== 'divided') ||
             (ev.year === 1990 && state.germanyDivisionOutcome !== 'divided'));
             // 1922년 소련 수립·1933년 나치 집권·1949년 국공내전/독일 분단은 앞 연쇄와 무관하게 결과 기준 70/30으로 따로 판정한다
+        let _altRoll = null;
         if (chainReplaced) {
             recordAltOutcome(evKeyOf(ev), true);
             state.eventStats.replaced++;
@@ -6067,7 +6561,7 @@ function checkEvents() {
             recordAltOutcome(evKeyOf(ev), ev.year !== 1949);
             if (ev.year === 1922) state.ussrOutcome = 'unresolved';
             if (ev.year === 1933) state.naziOutcome = 'unresolved';
-            if (ev.year === 1949) { applyChina1949Unresolved(); rollGermanyDivision(); addLog(`[Germany Division Outcome] ${germanyDivisionText()}`, 'sky'); }
+            if (ev.year === 1949) { applyChina1949Unresolved(); rollGermanyDivision(); addLog(`[Germany Division Outcome] ${germanyDivisionLine()}`, 'sky'); }
             if (ev.year === 1914) setWorldWarFlag('wwi', { happened: false, ended: true, endedYear: 1914 });
             if (ev.year === 1939) setWorldWarFlag('wwii', { happened: false, ended: true, endedYear: 1939 });
             state.eventStats.replaced++;
@@ -6076,7 +6570,7 @@ function checkEvents() {
                 { text: 'Rebuild diplomacy for the new order', eff: { dip: 4, stability: 4, tension: -4 } },
                 { text: 'Exploit the power vacuum to expand armaments', eff: { army: 3, navy: 3, tension: 4 } }
             ]);
-        } else if (Math.random() < 0.3) {
+        } else if ((_altRoll = altRollHistory(ev)).ok) {
             recordAltOutcome(evKeyOf(ev), true);
             if (ev.year === 1914) setWorldWarFlag('wwi', { happened: false, ended: true, endedYear: 1914, austriaOutcome: 'survives', ottomanOutcome: 'survives' });
             if (ev.year === 1939) setWorldWarFlag('wwii', { happened: false, ended: true, endedYear: 1939 });
@@ -6088,14 +6582,15 @@ function checkEvents() {
             if (ev.year === 1936) setRegime('spain', { form: 'republic_survives', civilWar: 'avoided' });
             if (ev.year === 1922) state.ussrOutcome = 'republic';
             if (ev.year === 1933) state.naziOutcome = 'republic';
-            if (ev.year === 1949) { applyChinaUnification(); rollGermanyDivision(); }
+            if (ev.year === 1949) { applyChinaUnification(); rollGermanyDivision(); addLog(`[Germany Division Outcome] ${germanyDivisionLine()}`, 'sky'); }
             const alt = ALT_EVENTS[ev.year];
+            announceAltBasis(evKeyOf(ev), alt ? alt.title : (ev.title + ' — A Different Course'), _altRoll);
             if (alt) {
                 let altTitle = alt.title, altDesc = alt.desc;
                 if (ev.year === 1949) altDesc = `Unlike history, the Chinese civil war ends in a Nationalist victory; the Republic of China rules both the mainland and Taiwan with no division. ${germanyDivisionText()}`;
-                showModal('Alternate History Event', `${ev.year}`, sanitizeRegimeText(altTitle), sanitizeRegimeText(altDesc), contextualizeEventChoices(ev, alt.choices, true));
+                showModal('Alternate History Event', `${ev.year}`, sanitizeRegimeText(altTitle), sanitizeRegimeText(altDesc), contextualizeEventChoices(ev, alt.choices, true), { basis: _altRoll.basis });
             }
-            else showModal('Alternate History Event', `${ev.year}`, sanitizeRegimeText(ev.title) + ' — A Different Course', sanitizeRegimeText(ev.desc) + '\n\nHowever, history flows in an unexpected direction.', contextualizeEventChoices(ev, ev.choices.map(c => ({ text: c.text, eff: { ...(c.eff || {}), tension: -((c.eff || {}).tension || 0) } })), true));
+            else showModal('Alternate History Event', `${ev.year}`, sanitizeRegimeText(ev.title) + ' — A Different Course', sanitizeRegimeText(ev.desc) + '\n\nHowever, history flows in an unexpected direction.', contextualizeEventChoices(ev, ev.choices.map(c => ({ text: c.text, eff: { ...(c.eff || {}), tension: -((c.eff || {}).tension || 0) } })), true), { basis: _altRoll.basis });
         } else {
             recordAltOutcome(evKeyOf(ev), false);
             if (ev.year === 1914) setWorldWarFlag('wwi', { happened: true, ended: false, endedYear: null, startedYear: 1914 });
@@ -6111,7 +6606,7 @@ function checkEvents() {
             if (ev.year === 1945) markWorldWarEnded('wwii', 'Peace in 1945');
             if (ev.year === 1922) state.ussrOutcome = 'ussr';
             if (ev.year === 1933) state.naziOutcome = 'nazi';
-            if (ev.year === 1949) { applyChinaDivision(true); rollGermanyDivision(); } // 팝업 자체가 분단 안내다
+            if (ev.year === 1949) { applyChinaDivision(true); rollGermanyDivision(); addLog(`[Germany Division Outcome] ${germanyDivisionLine()}`, 'sky'); } // 팝업 자체가 분단 안내다
             if (!ev.key && ev.year === 1991) {
                 if (state.nationId === 'russia') { state.ideology = 'democratic'; shiftPopularity('democratic', 30); removeNationFromFactions('russia', true); }
                 else if (state.world.russia && state.world.russia.status === 'independent') { state.world.russia.ideology = 'democratic'; removeNationFromFactions('russia', true); }
@@ -6318,6 +6813,12 @@ function _renderModal(item) {
     document.getElementById('event-year').innerText = yearText;
     document.getElementById('event-title').innerText = sanitizeRegimeText(title);
     renderFoldableText(document.getElementById('event-desc'), sanitizeRegimeText(desc));
+    const basisEl = document.getElementById('event-basis');
+    if (basisEl) {
+        const basisText = (opts && opts.basis) ? String(opts.basis) : '';
+        basisEl.innerText = basisText ? ('🔎 ' + basisText) : '';
+        if (basisText) basisEl.classList.remove('hidden'); else basisEl.classList.add('hidden');
+    }
     const hint = document.getElementById('event-hint');
     const important = opts.important !== undefined ? opts.important
         : (choices.length > 1 && (/War Victory|War Defeat|Peace Agreement|Peace Treaty|Nuclear|Unification|Stalemate|Expedition|Resistance War|War of Resistance/.test(cat) || /Annexation|Korean War|Cuba|Annex|invasion/.test(title)));
@@ -8278,6 +8779,7 @@ function ensureWorld() {
     if (state.provisionalGov === undefined) state.provisionalGov = !!state.colonized;
     if (state.independenceDrive === undefined) state.independenceDrive = state.colonized ? 35 : 0;
     if (state.koreaAnnexationAvoided === undefined) state.koreaAnnexationAvoided = false;
+    if (!state.altBasis || typeof state.altBasis !== 'object') state.altBasis = {};
     // 구세이브: 1949년 이후인데 대만이 없으면 조용히 분단 상태를 복원한다 (국민정부 승리 전개 제외).
     if (state.chinaDivided === undefined) state.chinaDivided = (state.year > 1949 || (state.year === 1949 && (state.month || 1) >= 10)) && !(state.altOutcomes && state.altOutcomes[1949]);
     if (state.china1949Outcome === undefined) state.china1949Outcome = (state.altOutcomes && state.altOutcomes[1949]) ? 'roc' : (chinaDivided() || state.year > 1949 || (state.year === 1949 && (state.month || 1) >= 10)) ? 'prc' : null;
@@ -10414,7 +10916,7 @@ function recordChronicle(text) {
     if (state.chronicle.length > 160) state.chronicle = state.chronicle.slice(-160);
 }
 function chronicleFromLog(t) {
-    if (/^\[(Result|Save|Settings|Load)/.test(t)) return;
+    if (/^\[(Result|Save|Settings|Load|Alt-history triggered)/.test(t)) return;
     if (/fail|Fail|cannot|Cannot|unavailable|Unavailable|eject|Refus|cooldown|Cooldown|supply line|Supply Crisis|captured cit|transport convoy|blockade|Blockade|sortie/.test(t)) return;
     if (/Founding|Declaration of War|War|Surrender|Annex|Puppet|Independen|Unification|Liberation|Provisional Government|Bilateral Alliance|Truce|Armistice|Peace|Nuclear|World War|Great War|dissolv|Dissolv|Republic|democra|Democra|Civil War|Korean War|Cuba|Revolution|uprising|Uprising|Division|Divided|Protectorate|Autonomous|Sovereignty|invasion|Invasion|support participation|joins as|Soviet|Reunification|Unified Germany|Reform and Opening|Financial Crisis|financial crisis/.test(t)) {
         recordChronicle(t.replace(/\s*\([^)]*\)\s*$/, ''));
@@ -10897,6 +11399,8 @@ function loadGame(fromStart) {
     if (!Array.isArray(d.provisionalSupportBoosts)) state.provisionalSupportBoosts = [];
     if (!d.provisionalActionCooldowns || typeof d.provisionalActionCooldowns !== 'object') state.provisionalActionCooldowns = {};
     if (!d.altOutcomes || typeof d.altOutcomes !== 'object') state.altOutcomes = {};
+    if (!d.altBasis || typeof d.altBasis !== 'object') state.altBasis = {};
+    if (d.germanyDivisionBasis === undefined) state.germanyDivisionBasis = null;
     if (!Array.isArray(d.warSupportPledges)) state.warSupportPledges = [];
     state.wars.forEach(w=>{ if(!w.role) w.role='principal'; });
     state.aiWars.forEach(x=>{ if(!x.role) x.role='principal'; });
